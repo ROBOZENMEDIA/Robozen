@@ -1,4 +1,4 @@
-<html>
+html>
 <head><header class="hero">
     <p class="tagline">WELCOME TO THE NEXT GENERATION</p>
 
@@ -539,40 +539,34 @@ img {
         box-shadow:0 0 25px #00eaff88;
     ">
         🚀 START LEARNING
-    </a>
-<a href="arduino.html" class="rgb-button">
-    RGB COLOUR MIXING
+    
+
+        
+<a href="arduino.html" class="arduino-btn">
+    ARDUINO
 </a>
 
 <style>
-.rgb-button {
+.arduino-btn {
     display: inline-block;
-    padding: 16px 30px;
+    padding: 17px 38px;
     color: white;
     background: #050505;
     text-decoration: none;
     font-family: Arial, sans-serif;
     font-weight: bold;
-    letter-spacing: 2px;
-    border: 2px solid transparent;
-    border-radius: 12px;
-    background:
-      linear-gradient(#050505,#050505) padding-box,
-      linear-gradient(90deg,red,blue,cyan,green,red) border-box;
-    background-size: 100% 100%, 300% 100%;
-    animation: rgbGlow 4s linear infinite;
-    box-shadow: 0 0 15px #00e5ff55;
+    letter-spacing: 4px;
+    border: 1px solid #00e5ff;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #00e5ff66;
     transition: 0.3s;
 }
 
-.rgb-button:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 25px #00e5ff;
-}
-
-@keyframes rgbGlow {
-    from { background-position: 0 0, 0% 50%; }
-    to { background-position: 0 0, 300% 50%; }
+.arduino-btn:hover {
+    background: #00e5ff;
+    color: black;
+    box-shadow: 0 0 30px #00e5ff;
+    transform: translateY(-3px);
 }
 </style>
 
