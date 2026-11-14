@@ -13,48 +13,82 @@
 </header>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>/* ROBOZEN FIXED BLACK STORE BUTTON */
+<style>
+/* ROBOZEN PREMIUM NAVIGATION */
 
-#robozen-floating-store {
-    position: fixed !important;
-    top: 45% !important;
-    right: 0 !important;
-    left: auto !important;
-    bottom: auto !important;
+.robozen-nav {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 
-    z-index: 999999 !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 12px !important;
-
-    width: 115px !important;
-    padding: 17px 12px !important;
-
-    background: #050505 !important;
-    background-image: linear-gradient(145deg, #202020, #000000) !important;
-
-    color: #ffffff !important;
-    border: 1px solid #555 !important;
-    border-right: none !important;
-    border-radius: 12px 0 0 12px !important;
-
-    text-decoration: none !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    letter-spacing: 3px !important;
-
-    box-shadow: 0 0 20px rgba(0,0,0,.8) !important;
-    transition: all .3s ease !important;
+    background: rgba(3,3,3,0.97);
+    border-bottom: 1px solid #252525;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
 }
 
-#robozen-floating-store:hover {
-    color: #00d9ff !important;
-    border-color: #00d9ff !important;
-    box-shadow: 0 0 25px rgba(0,217,255,.35) !important;
-    transform: translateX(-5px) !important;
+.nav-logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 4px;
 }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00d9ff;
+}
+
+/* SPECIAL STORE TAB */
+
+.nav-links .store-tab {
+    padding: 12px 23px;
+    color: white;
+    background: linear-gradient(135deg,#252525,#050505);
+    border: 1px solid #555;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0,0,0,.7);
+}
+
+.nav-links .store-tab:hover {
+    color: #00d9ff;
+    border-color: #00d9ff;
+    box-shadow: 0 0 20px rgba(0,217,255,.2);
+}
+
+/* MOBILE NAVIGATION */
+
+@media(max-width:600px) {
+    .robozen-nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+/* ROBOZEN FIXED BLACK STORE BUTTON */
 * {
     box-sizing: border-box;
 }
@@ -300,6 +334,20 @@ img {
 </head>
 
 <body>
+<nav class="robozen-nav">
+
+    <div class="nav-logo">ROBOZEN</div>
+
+    <div class="nav-links">
+        <a href="#store" class="store-tab">STORE</a>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+
+</nav>
+
   <a href="store.html" class="floating-store">
     <span class="store-dot"></span>
     STORE
