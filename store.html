@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBOZEN | Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+    radial-gradient(circle at 15% 20%, rgba(0,140,255,.18), transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(120,0,255,.16), transparent 35%),
+    linear-gradient(135deg,#020204,#090d18,#000);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND GRID */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: rgba(0,0,0,.75);
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #00c8ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #00c8ff;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px 75px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #00c8ff;
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* STORE BUTTON */
+
+.explore {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: #00c8ff;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* PRODUCTS */
+
+.products {
+    padding: 50px 7%;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 30px;
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(20,25,38,.85);
+    border: 1px solid #283447;
+    border-radius: 12px;
+    padding: 30px 20px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #00c8ff;
+    box-shadow: 0 0 20px rgba(0,200,255,.15);
+}
+
+.product-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.card button {
+    margin-top: 20px;
+    padding: 11px 22px;
+    background: transparent;
+    border: 1px solid #00c8ff;
+    color: #00c8ff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+    border-top: 1px solid #222;
+    color: #777;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    nav {
+        padding: 18px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero {
+        padding: 75px 15px;
+    }
+
+    .products {
+        padding: 35px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">ROBOZEN</div>
+    <div>
+        <a href="index.html">HOME</a>
+        <a href="store.html">STORE</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>ROBOZEN <span>STORE</span></h1>
+    <p>
+        Explore the world of robotics.<br>
+        Discover components, tools and innovation.
+    </p>
+    <a href="#products" class="explore">EXPLORE PRODUCTS</a>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <h2>EXPLORE CATEGORIES</h2>
+
+    <div class="product-grid">
+
+        <div class="card">
+            <div class="product-icon">⚡</div>
+            <h3>Arduino Boards</h3>
+            <p>Explore microcontrollers and beginner development boards.</p>
+            <button onclick="comingSoon()">Explore</button>
+        </div>
+
+        <div class="card">
+            <div class="product-icon">◈</div>
+            <h3>Sensors</h3>
+            <p>Discover ultrasonic, IR and other electronic sensors.</p>
+            <button onclick="comingSoon()">Explore</button>
+        </div>
+
+        <div class="card">
+            <div class="product-icon">⚙</div>
+            <h3>Motors</h3>
+            <p>Discover servo motors and DC motors for robotics.</p>
+            <button onclick="comingSoon()">Explore</button>
+        </div>
+
+        <div class="card">
+            <div class="product-icon">▦</div>
+            <h3>Breadboards</h3>
+            <p>Explore boards and components for circuit experiments.</p>
+            <button onclick="comingSoon()">Explore</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 ROBOZEN | LEARN • BUILD • INNOVATE
+</footer>
+
+<script>
+function comingSoon() {
+    alert("Products coming soon! Stay tuned to ROBOZEN.");
+}
+</script>
+
+</body>
+</html>
