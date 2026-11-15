@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROBOZEN AI</title>
+<title>ROBOZEN | Learn</title>
 
 <style>
 * {
@@ -14,559 +14,150 @@
 }
 
 body {
-    background: #212121;
-    color: #fff;
+    background: #050505;
+    color: white;
     font-family: Arial, sans-serif;
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
+    padding: 25px;
 }
 
-.app {
-    display: flex;
-    height: 100vh;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 260px;
-    background: #171717;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
+header {
+    text-align: center;
+    padding: 45px 10px;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 30px;
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, #00eaff, #a000ff, #ff0080);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
-.logo span {
-    color: #00d9ff;
-}
-
-.new-chat {
-    background: transparent;
-    border: 1px solid #444;
-    color: white;
-    padding: 13px;
-    border-radius: 9px;
-    text-align: left;
-    cursor: pointer;
-}
-
-.new-chat:hover {
-    background: #292929;
-}
-
-.history-title {
-    color: #888;
-    font-size: 12px;
-    margin: 30px 5px 12px;
-}
-
-.history {
-    flex: 1;
-    overflow-y: auto;
-}
-
-.history-item {
-    padding: 11px;
-    color: #bbb;
-    font-size: 13px;
-    cursor: pointer;
-    border-radius: 7px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.history-item:hover {
-    background: #292929;
-}
-
-.sidebar-bottom {
-    border-top: 1px solid #333;
-    padding-top: 15px;
-    color: #888;
-    font-size: 12px;
-}
-
-/* MAIN */
-
-.main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.topbar {
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 22px;
-    border-bottom: 1px solid #333;
-}
-
-.topbar h3 {
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.home {
-    color: #aaa;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-/* CHAT */
-
-.chat-area {
-    flex: 1;
-    overflow-y: auto;
-    padding: 25px 18px;
-}
-
-.welcome {
-    max-width: 750px;
-    margin: 15vh auto 0;
-    text-align: center;
-}
-
-.welcome h1 {
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.welcome h1 span {
-    color: #00d9ff;
-}
-
-.welcome p {
+header p {
     color: #999;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.messages {
-    max-width: 750px;
-    margin: 0 auto;
-}
-
-.message {
-    display: flex;
-    margin-bottom: 25px;
-    gap: 12px;
-    align-items: flex-start;
-}
-
-.avatar {
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #087e90;
-    display: grid;
-    place-items: center;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.user .avatar {
-    background: #444;
-}
-
-.content {
-    line-height: 1.7;
-    font-size: 14px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    padding-top: 4px;
-}
-
-.typing {
-    color: #00d9ff;
-    font-size: 13px;
-    padding: 10px 0;
-}
-
-/* SUGGESTIONS */
-
-.suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 35px;
-}
-
-.suggestions button {
-    background: #292929;
-    color: #ddd;
-    border: 1px solid #444;
-    border-radius: 20px;
-    padding: 11px 15px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.suggestions button:hover {
-    background: #383838;
-}
-
-/* INPUT */
-
-.input-section {
-    padding: 15px 18px 22px;
-}
-
-.input-box {
-    max-width: 750px;
-    margin: auto;
-    background: #303030;
-    border: 1px solid #484848;
-    border-radius: 25px;
-    display: flex;
-    align-items: center;
-    padding: 8px 10px 8px 18px;
-}
-
-.input-box textarea {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    resize: none;
-    font-family: Arial;
-    font-size: 14px;
-    padding: 10px 0;
-    max-height: 120px;
-}
-
-.input-box textarea::placeholder {
-    color: #999;
-}
-
-.send {
-    background: #fff;
-    color: #111;
-    border: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 19px;
-}
-
-.send:hover {
-    background: #00d9ff;
-}
-
-.footer {
-    text-align: center;
-    color: #777;
-    font-size: 11px;
     margin-top: 12px;
+    font-size: 14px;
+    letter-spacing: 2px;
 }
 
-/* MOBILE */
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+}
 
-@media(max-width:650px) {
-    .sidebar {
-        display: none;
-    }
+.section-title {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 35px;
+}
 
-    .welcome {
-        margin-top: 12vh;
-    }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
 
-    .welcome h1 {
-        font-size: 27px;
-    }
+.learn-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    text-decoration: none;
+    color: white;
+    background: #080808;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    overflow: hidden;
+    z-index: 1;
+    transition: 0.3s;
+}
 
-    .chat-area {
-        padding: 18px 12px;
-    }
+.learn-button::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+        #00eeff,
+        #7b00ff,
+        #ff008c,
+        #00ff88,
+        #00eeff
+    );
+    animation: rgb 4s linear infinite;
+    z-index: -2;
+}
 
-    .input-section {
-        padding: 10px 10px 15px;
-    }
+.learn-button::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: #080808;
+    border-radius: 13px;
+    z-index: -1;
+}
 
-    .suggestions button {
-        font-size: 11px;
+@keyframes rgb {
+    to {
+        transform: rotate(360deg);
     }
+}
+
+.learn-button span {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.learn-button:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 25px #7300ff55;
+}
+
+.learn-button:hover span {
+    text-shadow: 0 0 12px #00eaff;
+}
+
+footer {
+    text-align: center;
+    color: #555;
+    margin-top: 70px;
+    font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
+<header>
+    <div class="logo">ROBOZEN</div>
+    <p>LEARN TODAY, BUILD TOMORROW</p>
+</header>
 
-    <!-- SIDEBAR -->
+<div class="container">
 
-    <aside class="sidebar">
+    <h2 class="section-title">LEARNING CENTER</h2>
 
-        <div class="logo">ROBOZEN<span> AI</span></div>
+    <div class="cards">
 
-        <button class="new-chat" onclick="newChat()">
-            + New Chat
-        </button>
+        <a href="breadboard.html" class="learn-button">
+            <span>BREADBOARD</span>
+        </a>
 
-        <div class="history-title">YOUR CHATS</div>
+        <a href="arduino.html" class="learn-button">
+            <span>ARDUINO</span>
+        </a>
 
-        <div class="history" id="history"></div>
-
-        <div class="sidebar-bottom">
-            ROBOZEN AI Assistant
-        </div>
-
-    </aside>
-
-    <!-- MAIN CHAT -->
-
-    <main class="main">
-
-        <div class="topbar">
-            <h3>ROBOZEN AI</h3>
-            <a href="index.html" class="home">Home</a>
-        </div>
-
-        <div class="chat-area" id="chatArea">
-
-            <div class="welcome" id="welcome">
-
-                <h1>Hello, I'm <span>ROBOZEN AI</span></h1>
-
-                <p>
-                    Your intelligent assistant.
-                    Ask me about robotics, Arduino,
-                    electronics, coding and more.
-                </p>
-
-                <div class="suggestions">
-
-                    <button onclick="suggest('What is Arduino?')">
-                        What is Arduino?
-                    </button>
-
-                    <button onclick="suggest('Explain breadboards')">
-                        Explain Breadboards
-                    </button>
-
-                    <button onclick="suggest('How do robots work?')">
-                        How Robots Work
-                    </button>
-
-                    <button onclick="suggest('Teach me basic coding')">
-                        Learn Coding
-                    </button>
-
-                </div>
-
-            </div>
-
-            <div class="messages" id="messages"></div>
-
-        </div>
-
-        <!-- INPUT -->
-
-        <div class="input-section">
-
-            <div class="input-box">
-
-                <textarea
-                    id="userInput"
-                    placeholder="Message ROBOZEN AI..."
-                    rows="1"
-                ></textarea>
-
-                <button class="send" onclick="sendMessage()">
-                    ↑
-                </button>
-
-            </div>
-
-            <div class="footer">
-                ROBOZEN AI can make mistakes. Check important information.
-            </div>
-
-        </div>
-
-    </main>
+    </div>
 
 </div>
 
-<script>
-
-const input = document.getElementById("userInput");
-const messages = document.getElementById("messages");
-const welcome = document.getElementById("welcome");
-const chatArea = document.getElementById("chatArea");
-const history = document.getElementById("history");
-
-let chats = [];
-let currentChat = [];
-
-function suggest(text) {
-    input.value = text;
-    sendMessage();
-}
-
-function addMessage(text, sender) {
-
-    const message = document.createElement("div");
-    message.className = "message " + sender;
-
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = sender === "user" ? "YOU" : "R";
-
-    const content = document.createElement("div");
-    content.className = "content";
-    content.textContent = text;
-
-    message.appendChild(avatar);
-    message.appendChild(content);
-
-    messages.appendChild(message);
-
-    chatArea.scrollTop = chatArea.scrollHeight;
-}
-
-function sendMessage() {
-
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    welcome.style.display = "none";
-
-    addMessage(text, "user");
-
-    if (currentChat.length === 0) {
-        chats.push(text);
-        updateHistory();
-    }
-
-    currentChat.push({
-        role: "user",
-        content: text
-    });
-
-    input.value = "";
-
-    getAIResponse();
-}
-
-async function getAIResponse() {
-
-    const typing = document.createElement("div");
-    typing.className = "typing";
-    typing.textContent = "ROBOZEN AI is thinking...";
-    messages.appendChild(typing);
-
-    chatArea.scrollTop = chatArea.scrollHeight;
-
-    try {
-
-        const response = await fetch("/api/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                messages: currentChat
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error("AI server error");
-        }
-
-        const data = await response.json();
-
-        typing.remove();
-
-        const answer = data.reply;
-
-        if (!answer) {
-            throw new Error("No AI response received");
-        }
-
-        addMessage(answer, "bot");
-
-        currentChat.push({
-            role: "assistant",
-            content: answer
-        });
-
-    } catch (error) {
-
-        typing.remove();
-
-        addMessage(
-            "AI connection is not ready. Please connect your secure AI backend to activate real answers.",
-            "bot"
-        );
-
-    }
-
-}
-
-function updateHistory() {
-
-    history.innerHTML = "";
-
-    chats.forEach((chat, index) => {
-
-        const item = document.createElement("div");
-
-        item.className = "history-item";
-        item.textContent = chat;
-
-        item.onclick = () => {
-            alert("This chat is stored only for this session.");
-        };
-
-        history.appendChild(item);
-
-    });
-
-}
-
-function newChat() {
-
-    currentChat = [];
-
-    messages.innerHTML = "";
-
-    welcome.style.display = "block";
-
-    input.value = "";
-
-}
-
-input.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter" && !event.shiftKey) {
-
-        event.preventDefault();
-
-        sendMessage();
-
-    }
-
-});
-
-</script>
+<footer>
+    © 2026 ROBOZEN | Explore. Learn. Create.
+</footer>
 
 </body>
 </html>
-
