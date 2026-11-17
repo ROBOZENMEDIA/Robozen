@@ -508,13 +508,13 @@ section {
     padding:0;
 }
 
-.video-thumb {
-    height:150px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:50px;
-    background:radial-gradient(circle,#123b51,#050b14 70%);
+.video-frame {
+    width:100%;
+    aspect-ratio:9 / 16;
+    max-height:380px;
+    display:block;
+    border:0;
+    background:#050b14;
 }
 
 .video-info {
@@ -522,7 +522,18 @@ section {
 }
 
 .play {
+    display:inline-block;
+    margin-top:12px;
     color:var(--cyan);
+    text-decoration:none;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.play:hover {
+    color:white;
+    text-shadow:0 0 12px var(--cyan);
 }
 
 /* LEARN BUTTONS */
@@ -606,7 +617,6 @@ footer p {
 /* MOBILE */
 
 @media(max-width:800px) {
-
     nav ul {
         position:absolute;
         top:70px;
@@ -639,7 +649,6 @@ footer p {
 }
 
 @media(max-width:450px) {
-
     .hero {
         padding-left:5%;
         padding-right:5%;
@@ -673,7 +682,6 @@ footer p {
 <!-- NAVIGATION -->
 
 <nav>
-
     <a href="#home" class="logo" style="text-decoration:none">
         ROBOZEN<span>1</span>
         <small>AI ROBOTICS LAB</small>
@@ -692,21 +700,17 @@ footer p {
         <li><a href="#learn">LEARN</a></li>
         <li><a href="#videos">VIDEOS</a></li>
     </ul>
-
 </nav>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
-
     <div class="hero-content">
-
         <div class="badge">
             NEXT GENERATION ROBOTICS PLATFORM
         </div>
 
         <h1>ROBOZEN <span>1</span></h1>
-
         <h2>AI Robotics Assistant</h2>
 
         <p>
@@ -716,13 +720,8 @@ footer p {
         </p>
 
         <div class="buttons">
-            <a href="#projects" class="btn primary">
-                EXPLORE PROJECTS
-            </a>
-
-            <a href="#assistant" class="btn secondary">
-                ASK ROBOZEN AI
-            </a>
+            <a href="#projects" class="btn primary">EXPLORE PROJECTS</a>
+            <a href="#assistant" class="btn secondary">ASK ROBOZEN AI</a>
         </div>
 
         <div class="robot">
@@ -732,15 +731,12 @@ footer p {
                 <div class="mouth"></div>
             </div>
         </div>
-
     </div>
-
 </section>
 
 <!-- AI ASSISTANT -->
 
 <section id="assistant">
-
     <div class="section-title">
         <div class="mini">ROBOZEN INTELLIGENCE</div>
         <h2>AI ASSISTANT</h2>
@@ -748,14 +744,12 @@ footer p {
     </div>
 
     <div class="ai-box">
-
         <div class="ai-head">
             <div class="status"></div>
             <span>ROBOZEN 1 AI — READY</span>
         </div>
 
         <div class="chat" id="chat" aria-live="polite">
-
             <div class="message bot">
                 Hello! I am ROBOZEN 1 AI.
 
@@ -764,31 +758,22 @@ footer p {
 
                 Try asking: What is an ultrasonic sensor?
             </div>
-
         </div>
 
         <div class="ai-input">
-
-            <input
-                id="question"
-                type="text"
-                placeholder="Ask ROBOZEN about robotics..."
-                autocomplete="off"
-                onkeydown="if(event.key==='Enter') askAI()"
-            >
+            <input id="question" type="text"
+            placeholder="Ask ROBOZEN about robotics..."
+            autocomplete="off"
+            onkeydown="if(event.key==='Enter') askAI()">
 
             <button onclick="askAI()">SEND</button>
-
         </div>
-
     </div>
-
 </section>
 
 <!-- SEARCH -->
 
 <section id="search">
-
     <div class="section-title">
         <div class="mini">SMART SEARCH</div>
         <h2>FIND A PROJECT</h2>
@@ -796,21 +781,16 @@ footer p {
     </div>
 
     <div class="search">
-        <input
-            id="searchBox"
-            type="search"
-            placeholder="Search Arduino, servo, ultrasonic, robot..."
-            oninput="searchProjects()"
-        >
+        <input id="searchBox" type="search"
+        placeholder="Search Arduino, servo, ultrasonic, robot..."
+        oninput="searchProjects()">
         <span>⌕</span>
     </div>
-
 </section>
 
 <!-- PROJECTS -->
 
 <section id="projects">
-
     <div class="section-title">
         <div class="mini">ROBOTICS DATABASE</div>
         <h2>PROJECT LAB</h2>
@@ -822,95 +802,68 @@ footer p {
         <div class="card project">
             <div class="icon">🤖</div>
             <h3>Obstacle Avoiding Robot</h3>
-            <p>
-                Arduino, ultrasonic sensor and motor driver
-                robot that detects obstacles.
-            </p>
+            <p>Arduino, ultrasonic sensor and motor driver robot that detects obstacles.</p>
             <span class="tag">ARDUINO UNO</span>
         </div>
 
         <div class="card project">
             <div class="icon">🦾</div>
             <h3>Robotic Arm</h3>
-            <p>
-                Explore servo-based robotic arm concepts
-                and joystick control.
-            </p>
+            <p>Explore servo-based robotic arm concepts and joystick control.</p>
             <span class="tag">SERVO</span>
         </div>
 
         <div class="card project">
             <div class="icon">📡</div>
             <h3>ESP8266 Wi-Fi Robot</h3>
-            <p>
-                Discover smartphone-controlled robotics
-                using wireless technology.
-            </p>
+            <p>Discover smartphone-controlled robotics using wireless technology.</p>
             <span class="tag">ESP8266</span>
         </div>
 
         <div class="card project">
             <div class="icon">🚨</div>
             <h3>Fire Detection Robot</h3>
-            <p>
-                Learn how sensors can detect fire-related
-                signals in a demonstration project.
-            </p>
+            <p>Learn how sensors can detect fire-related signals in a demonstration project.</p>
             <span class="tag">SAFETY ROBOT</span>
         </div>
 
         <div class="card project">
             <div class="icon">👁️</div>
             <h3>Robot Eyes</h3>
-            <p>
-                Explore servo-based scanning and
-                ultrasonic distance sensing.
-            </p>
+            <p>Explore servo-based scanning and ultrasonic distance sensing.</p>
             <span class="tag">ULTRASONIC</span>
         </div>
 
         <div class="card project">
             <div class="icon">🎮</div>
             <h3>LCD Game Station</h3>
-            <p>
-                Create interactive Arduino games using
-                joystick, LCD and buzzer.
-            </p>
+            <p>Create interactive Arduino games using joystick, LCD and buzzer.</p>
             <span class="tag">GAMING</span>
         </div>
 
         <div class="card project">
             <div class="icon">💧</div>
             <h3>Smart Water Reminder</h3>
-            <p>
-                Explore reminder systems using sensors
-                and microcontrollers.
-            </p>
+            <p>Explore reminder systems using sensors and microcontrollers.</p>
             <span class="tag">SMART DEVICE</span>
         </div>
 
         <div class="card project">
             <div class="icon">🚗</div>
             <h3>Smart Robot Car</h3>
-            <p>
-                Discover two-wheel robotics using gear motors,
-                motor drivers and sensors.
-            </p>
+            <p>Discover two-wheel robotics using gear motors, motor drivers and sensors.</p>
             <span class="tag">ROBOT CAR</span>
         </div>
-
     </div>
 
     <p id="noResults" style="display:none;text-align:center;color:var(--muted);margin-top:20px">
         No matching projects found.
     </p>
-
 </section>
 
 <!-- COMPONENTS -->
 
 <section id="components">
-
     <div class="section-title">
         <div class="mini">HARDWARE DATABASE</div>
         <h2>COMPONENTS</h2>
@@ -918,7 +871,6 @@ footer p {
     </div>
 
     <div class="grid">
-
         <div class="card component">
             <div class="icon">🔵</div>
             <h3>Arduino UNO</h3>
@@ -966,15 +918,12 @@ footer p {
             <h3>Breadboard</h3>
             <p>Build and test circuits without soldering.</p>
         </div>
-
     </div>
-
 </section>
 
 <!-- LEARN -->
 
 <section id="learn">
-
     <div class="section-title">
         <div class="mini">ROBOZEN ACADEMY</div>
         <h2>LEARN ROBOTICS</h2>
@@ -982,13 +931,11 @@ footer p {
     </div>
 
     <div class="grid">
-
         <div class="card">
             <div class="icon">01</div>
             <h3>Arduino Basics</h3>
             <p>Learn pins, digital signals, sensors and programming.</p>
-            <span class="tag">BEGINNER</span>
-            <br>
+            <span class="tag">BEGINNER</span><br>
             <a href="arduino.html" class="learn-link">EXPLORE ARDUINO →</a>
         </div>
 
@@ -996,8 +943,7 @@ footer p {
             <div class="icon">02</div>
             <h3>Breadboard Basics</h3>
             <p>Understand breadboard connections and circuit building.</p>
-            <span class="tag">BEGINNER</span>
-            <br>
+            <span class="tag">BEGINNER</span><br>
             <a href="breadboard.html" class="learn-link">EXPLORE BREADBOARD →</a>
         </div>
 
@@ -1021,63 +967,79 @@ footer p {
             <p>Discover Wi-Fi connectivity and smart devices.</p>
             <span class="tag">ADVANCED</span>
         </div>
-
     </div>
-
 </section>
 
-<!-- VIDEOS -->
+<!-- ROBOZEN MEDIA: YOUR TWO YOUTUBE VIDEOS -->
 
 <section id="videos">
-
     <div class="section-title">
         <div class="mini">ROBOZEN MEDIA</div>
         <h2>ROBOTICS VIDEOS</h2>
-        <p>Watch, learn and build.</p>
+        <p>Watch, learn and build with ROBOZEN.</p>
     </div>
 
     <div class="grid">
 
+        <!-- VIDEO 1 -->
+
         <div class="card video-card">
-            <div class="video-thumb">▶</div>
+            <iframe
+                class="video-frame"
+                src="https://www.youtube.com/embed/iHh4bAt6LiU"
+                title="ROBOZEN Robotics Video 1"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
             <div class="video-info">
-                <h3>Arduino UNO Explained</h3>
-                <p>Learn the basic parts of an Arduino UNO.</p>
-                <br>
-                <span class="play">WATCH VIDEO</span>
+                <h3>Arduino Robotics Project</h3>
+                <p>Explore this ROBOZEN robotics video and learn more about electronics.</p>
+
+                <a class="play"
+                   href="https://youtube.com/shorts/iHh4bAt6LiU?si=urFdq-bHDEbzYovT"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WATCH ON YOUTUBE →
+                </a>
             </div>
         </div>
 
-        <div class="card video-card">
-            <div class="video-thumb">▶</div>
-            <div class="video-info">
-                <h3>Ultrasonic Sensor</h3>
-                <p>Understand how robots measure distance.</p>
-                <br>
-                <span class="play">WATCH VIDEO</span>
-            </div>
-        </div>
+        <!-- VIDEO 2 -->
 
         <div class="card video-card">
-            <div class="video-thumb">▶</div>
+            <iframe
+                class="video-frame"
+                src="https://www.youtube.com/embed/wAmC9X2J4JY"
+                title="ROBOZEN Robotics Video 2"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
             <div class="video-info">
-                <h3>Servo Motor Control</h3>
-                <p>Discover servo motor applications.</p>
-                <br>
-                <span class="play">WATCH VIDEO</span>
+                <h3>ROBOZEN Robotics Tutorial</h3>
+                <p>Watch another robotics tutorial from the ROBOZEN media collection.</p>
+
+                <a class="play"
+                   href="https://youtube.com/shorts/wAmC9X2J4JY?si=S1xWKi6wIhtMHCE7"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WATCH ON YOUTUBE →
+                </a>
             </div>
         </div>
 
     </div>
-
 </section>
 
 <!-- STATS -->
 
 <section>
-
     <div class="stats">
-
         <div class="stat">
             <strong>20+</strong>
             <span>ROBOT PROJECTS</span>
@@ -1097,26 +1059,20 @@ footer p {
             <strong>24/7</strong>
             <span>AI CHAT INTERFACE</span>
         </div>
-
     </div>
-
 </section>
 
 <!-- FOOTER -->
 
 <footer>
-
     <div class="logo">
         ROBOZEN<span>1</span>
         <small>AI ROBOTICS LAB</small>
     </div>
 
-    <p>
-        Learn Today • Build Tomorrow • Create the Future
-    </p>
+    <p>Learn Today • Build Tomorrow • Create the Future</p>
 
     <div class="social">
-
         <a href="https://www.youtube.com/"
            target="_blank" rel="noopener noreferrer">YouTube</a>
 
@@ -1125,11 +1081,9 @@ footer p {
 
         <a href="https://www.instagram.com/"
            target="_blank" rel="noopener noreferrer">Instagram</a>
-
     </div>
 
     <p>© 2026 ROBOZEN 1. All Rights Reserved.</p>
-
 </footer>
 
 <script>
@@ -1137,7 +1091,6 @@ footer p {
 /* MOBILE MENU */
 
 function toggleMenu() {
-
     const menu = document.getElementById("navMenu");
     const button = document.getElementById("menuButton");
 
@@ -1155,65 +1108,45 @@ function toggleMenu() {
 /* CLOSE MOBILE MENU */
 
 document.querySelectorAll("#navMenu a").forEach(link => {
-
     link.addEventListener("click", () => {
-
-        document.getElementById("navMenu")
-            .classList.remove("active");
-
-        document.getElementById("menuButton")
-            .setAttribute("aria-expanded", "false");
-
+        document.getElementById("navMenu").classList.remove("active");
+        document.getElementById("menuButton").setAttribute("aria-expanded", "false");
         document.getElementById("menuButton").textContent = "☰";
-
     });
-
 });
 
 /* SAFE CHAT MESSAGE */
 
 function addMessage(message, type) {
-
     const chat = document.getElementById("chat");
-
     const div = document.createElement("div");
 
     div.className = "message " + type;
-
     div.textContent = message;
 
     chat.appendChild(div);
-
     chat.scrollTop = chat.scrollHeight;
 }
 
 /* AI ASSISTANT */
 
 function askAI() {
-
     const input = document.getElementById("question");
-
     const question = input.value.trim();
 
     if (!question) return;
 
     addMessage(question, "user");
-
     input.value = "";
 
     const answer = robozenAnswer(question.toLowerCase());
 
     setTimeout(() => {
-
         addMessage(answer, "bot");
-
     }, 400);
-
 }
 
-/* ROBOTICS KNOWLEDGE ENGINE
-   This is a local rule-based chatbot,
-   not a connected online AI service. */
+/* LOCAL ROBOTICS KNOWLEDGE ENGINE */
 
 function robozenAnswer(q) {
 
@@ -1287,31 +1220,25 @@ function robozenAnswer(q) {
 /* PROJECT SEARCH */
 
 function searchProjects() {
-
     const search = document
         .getElementById("searchBox")
         .value.toLowerCase()
         .trim();
 
     const cards = document.querySelectorAll(".project");
-
     let visibleCount = 0;
 
     cards.forEach(card => {
-
         const text = card.innerText.toLowerCase();
-
         const matches = text.includes(search);
 
         card.style.display = matches ? "" : "none";
 
         if (matches) visibleCount++;
-
     });
 
     document.getElementById("noResults").style.display =
         visibleCount === 0 ? "block" : "none";
-
 }
 
 </script>
