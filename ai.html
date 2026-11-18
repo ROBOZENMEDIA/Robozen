@@ -5,39 +5,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="ROBOZEN 1 - Explore robotics, Arduino, electronics and smart projects.">
-<title>ROBOZEN 1 | Robotics Lab</title>
+<meta name="description" content="ROBOZEN 1 - Learn robotics, Arduino, electronics, sensors and smart projects.">
+<title>ROBOZEN 1 | AI Robotics Assistant</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg:#000000;
-    --panel:#0b0b0b;
-    --panel2:#111111;
-    --text:#ffffff;
-    --muted:#999999;
-    --border:#292929;
-    --silver:#c7c7c7;
-}
-
-* {
+*{
     margin:0;
     padding:0;
     box-sizing:border-box;
     scroll-behavior:smooth;
 }
 
-body {
+:root{
+    --bg:#000000;
+    --panel:#080808;
+    --panel2:#101010;
+    --cyan:#00eaff;
+    --blue:#247cff;
+    --purple:#9b5cff;
+    --green:#00ff9d;
+    --text:#ffffff;
+    --muted:#999999;
+    --border:rgba(255,255,255,.12);
+}
+
+body{
     font-family:Poppins,sans-serif;
     background:#000;
     color:var(--text);
     overflow-x:hidden;
 }
 
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+    background-size:45px 45px;
+    z-index:-1;
+}
+
 /* NAVIGATION */
 
-nav {
+nav{
     position:fixed;
     top:0;
     left:0;
@@ -47,108 +62,108 @@ nav {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    background:rgba(0,0,0,.97);
-    border-bottom:1px solid #292929;
+    background:rgba(0,0,0,.94);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.12);
 }
 
-.logo {
+.logo{
     font-family:Orbitron,sans-serif;
     font-weight:900;
     font-size:22px;
     color:white;
     letter-spacing:2px;
-    text-decoration:none;
 }
 
-.logo span {
-    color:#999;
+.logo span{
+    color:var(--cyan);
+    text-shadow:0 0 15px var(--cyan);
 }
 
-.logo small {
+.logo small{
     display:block;
     font-size:7px;
-    color:#777;
+    color:#888;
     letter-spacing:4px;
 }
 
-nav ul {
+nav ul{
     display:flex;
-    gap:23px;
+    gap:25px;
     list-style:none;
 }
 
-nav a {
-    color:#ccc;
+nav a{
+    color:#ddd;
     text-decoration:none;
     font-size:12px;
     transition:.3s;
 }
 
-nav a:hover {
-    color:white;
+nav a:hover{
+    color:var(--cyan);
 }
 
-.menu {
+.menu{
     display:none;
     font-size:27px;
     color:white;
     cursor:pointer;
-    background:none;
-    border:0;
 }
 
 /* HERO */
 
-.hero {
+.hero{
     min-height:100vh;
     display:flex;
     align-items:center;
     justify-content:center;
     padding:130px 7% 70px;
-    position:relative;
 }
 
-.hero-content {
+.hero-content{
     max-width:850px;
     text-align:center;
 }
 
-.badge {
+.badge{
     display:inline-block;
-    padding:9px 18px;
-    border:1px solid #555;
+    padding:8px 17px;
+    border:1px solid #333;
     border-radius:30px;
-    color:#ddd;
-    font-size:11px;
+    color:#ccc;
+    font-size:10px;
     letter-spacing:2px;
-    background:#101010;
+    background:#080808;
     margin-bottom:25px;
 }
 
-.hero h1 {
+.hero h1{
     font-family:Orbitron,sans-serif;
     font-size:clamp(45px,9vw,100px);
     line-height:1;
     letter-spacing:4px;
 }
 
-.hero h1 span {
-    color:#999;
+.hero h1 span{
+    color:var(--cyan);
+    text-shadow:0 0 15px rgba(0,234,255,.5);
 }
 
-.hero h2 {
+.hero h2{
     margin-top:18px;
     font-size:clamp(18px,3vw,30px);
+    color:#ddd;
 }
 
-.hero p {
+.hero p{
     max-width:650px;
     margin:20px auto;
     color:var(--muted);
     line-height:1.8;
 }
 
-.buttons {
+.buttons{
     display:flex;
     justify-content:center;
     gap:15px;
@@ -156,174 +171,287 @@ nav a:hover {
     margin-top:30px;
 }
 
-.btn {
-    display:inline-block;
+.btn{
+    border:none;
+    text-decoration:none;
     padding:13px 25px;
     border-radius:8px;
     font-weight:700;
-    text-decoration:none;
     cursor:pointer;
     transition:.3s;
-    font-size:13px;
+    font-family:Poppins;
 }
 
-.primary {
+.primary{
     background:white;
     color:black;
 }
 
-.secondary {
-    color:white;
-    border:1px solid #555;
-    background:#111;
+.primary:hover{
+    transform:translateY(-4px);
+    background:var(--cyan);
+    box-shadow:0 0 25px rgba(0,234,255,.3);
 }
 
-.btn:hover {
-    transform:translateY(-4px);
-    background:#ccc;
-    color:black;
+.secondary{
+    color:white;
+    border:1px solid #333;
+    background:#080808;
+}
+
+.secondary:hover{
+    border-color:var(--cyan);
+    color:var(--cyan);
 }
 
 /* ROBOT */
 
-.robot {
+.robot{
     width:180px;
     height:180px;
     margin:50px auto 0;
     border-radius:50%;
-    border:1px solid #555;
+    border:1px solid rgba(255,255,255,.2);
     display:flex;
     align-items:center;
     justify-content:center;
     position:relative;
     animation:float 4s ease-in-out infinite;
+    box-shadow:0 0 30px rgba(255,255,255,.04);
 }
 
-.robot::before,
-.robot::after {
+.robot:before,
+.robot:after{
     content:"";
     position:absolute;
-    border:1px solid #292929;
+    border:1px solid rgba(255,255,255,.1);
     border-radius:50%;
 }
 
-.robot::before {
+.robot:before{
     width:230px;
     height:230px;
     animation:spin 8s linear infinite;
 }
 
-.robot::after {
+.robot:after{
     width:270px;
     height:270px;
     border-style:dashed;
     animation:spin 12s linear infinite reverse;
 }
 
-.robot-face {
+.robot-face{
     width:100px;
     height:75px;
-    border:2px solid #ddd;
+    border:2px solid var(--cyan);
     border-radius:22px;
+    box-shadow:0 0 20px rgba(0,234,255,.25);
     position:relative;
 }
 
-.eye {
+.eye{
     width:13px;
     height:13px;
-    background:white;
+    background:var(--cyan);
     border-radius:50%;
     position:absolute;
     top:22px;
+    box-shadow:0 0 12px var(--cyan);
 }
 
-.eye.left {left:23px}
-.eye.right {right:23px}
+.eye.left{left:23px}
+.eye.right{right:23px}
 
-.mouth {
+.mouth{
     position:absolute;
     width:40px;
     height:4px;
-    background:white;
+    background:var(--cyan);
     bottom:18px;
     left:28px;
 }
 
-@keyframes float {
-    50% {transform:translateY(-12px)}
+@keyframes float{
+    50%{transform:translateY(-12px)}
 }
 
-@keyframes spin {
-    to {transform:rotate(360deg)}
+@keyframes spin{
+    to{transform:rotate(360deg)}
 }
 
 /* SECTIONS */
 
-section {
+section{
     padding:90px 7%;
-    scroll-margin-top:75px;
 }
 
-.section-title {
+.section-title{
     text-align:center;
     margin-bottom:45px;
 }
 
-.section-title .mini {
-    color:#aaa;
+.section-title .mini{
+    color:#888;
     font-family:Orbitron,sans-serif;
     font-size:11px;
     letter-spacing:3px;
 }
 
-.section-title h2 {
+.section-title h2{
     font-family:Orbitron,sans-serif;
     font-size:clamp(25px,5vw,42px);
     margin-top:10px;
 }
 
-.section-title p {
+.section-title p{
     color:var(--muted);
     margin-top:10px;
 }
 
-/* AI LINK */
+/* AI ASSISTANT */
 
-.ai-box {
-    max-width:850px;
+.ai-box{
+    max-width:950px;
     margin:auto;
-    padding:35px 25px;
-    text-align:center;
-    background:linear-gradient(145deg,#111,#050505);
-    border:1px solid var(--border);
+    border:1px solid #222;
+    background:#050505;
     border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(255,255,255,.025);
 }
 
-.ai-box h3 {
+.ai-head{
+    padding:17px 22px;
+    border-bottom:1px solid #222;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.status{
+    width:10px;
+    height:10px;
+    background:var(--green);
+    border-radius:50%;
+    box-shadow:0 0 12px var(--green);
+}
+
+.ai-head span{
     font-family:Orbitron,sans-serif;
-    margin-bottom:12px;
+    font-size:12px;
 }
 
-.ai-box p {
-    color:var(--muted);
-    font-size:14px;
+.ai-head small{
+    margin-left:auto;
+    color:#777;
+    font-size:10px;
+}
+
+.chat{
+    height:350px;
+    overflow:auto;
+    padding:25px;
+}
+
+.message{
+    max-width:85%;
+    padding:13px 16px;
+    margin-bottom:14px;
+    border-radius:12px;
+    font-size:13px;
     line-height:1.8;
-    margin-bottom:22px;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+}
+
+.bot{
+    background:#111;
+    border-left:3px solid var(--cyan);
+}
+
+.user{
+    margin-left:auto;
+    background:#171717;
+    border-right:3px solid #777;
+}
+
+.ai-input{
+    display:flex;
+    gap:10px;
+    padding:15px;
+    border-top:1px solid #222;
+}
+
+.ai-input input{
+    flex:1;
+    min-width:0;
+    background:#080808;
+    border:1px solid #292929;
+    border-radius:8px;
+    padding:12px;
+    color:white;
+    outline:none;
+    font-family:Poppins,sans-serif;
+}
+
+.ai-input input:focus{
+    border-color:var(--cyan);
+}
+
+.ai-input button{
+    border:0;
+    padding:0 20px;
+    border-radius:8px;
+    background:white;
+    color:black;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.ai-input button:hover{
+    background:var(--cyan);
+}
+
+/* AI QUICK QUESTIONS */
+
+.quick-questions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:0 15px 15px;
+}
+
+.quick-questions button{
+    background:#0c0c0c;
+    color:#ccc;
+    border:1px solid #252525;
+    padding:8px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:11px;
+    font-family:Poppins;
+    transition:.3s;
+}
+
+.quick-questions button:hover{
+    color:var(--cyan);
+    border-color:var(--cyan);
 }
 
 /* SEARCH */
 
-.search {
+.search{
     max-width:700px;
     margin:0 auto 35px;
     display:flex;
-    background:#090909;
-    border:1px solid var(--border);
+    background:#080808;
+    border:1px solid #222;
     border-radius:12px;
     overflow:hidden;
 }
 
-.search input {
+.search input{
     flex:1;
     min-width:0;
     background:none;
@@ -334,14 +462,14 @@ section {
     font-size:14px;
 }
 
-.search span {
+.search span{
     padding:15px 18px;
-    color:#ccc;
+    color:#aaa;
 }
 
 /* CARDS */
 
-.grid {
+.grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
     gap:20px;
@@ -349,9 +477,9 @@ section {
     margin:auto;
 }
 
-.card {
-    background:linear-gradient(145deg,#111,#050505);
-    border:1px solid var(--border);
+.card{
+    background:linear-gradient(145deg,#0b0b0b,#030303);
+    border:1px solid #202020;
     border-radius:16px;
     padding:25px;
     position:relative;
@@ -359,107 +487,91 @@ section {
     transition:.35s;
 }
 
-.card:hover {
-    transform:translateY(-7px);
-    border-color:#777;
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#555;
+    box-shadow:0 15px 35px rgba(255,255,255,.035);
 }
 
-.card .icon {
-    font-size:40px;
+.card .icon{
+    font-size:38px;
     margin-bottom:17px;
 }
 
-.card h3 {
+.card h3{
     font-family:Orbitron,sans-serif;
-    font-size:16px;
+    font-size:15px;
     margin-bottom:10px;
 }
 
-.card p {
+.card p{
     color:var(--muted);
     font-size:13px;
     line-height:1.7;
 }
 
-.card .tag {
+.card .tag{
     display:inline-block;
     margin-top:18px;
     padding:5px 9px;
     border-radius:5px;
-    background:#202020;
-    color:#ccc;
+    background:#111;
+    border:1px solid #252525;
+    color:#aaa;
     font-size:10px;
 }
 
-.project {
+/* PROJECTS */
+
+.project{
     min-height:230px;
+}
+
+.project h3{
+    color:white;
+}
+
+.project:hover h3{
+    color:var(--cyan);
 }
 
 /* COMPONENTS */
 
-.component {
+.component{
     text-align:center;
 }
 
-.component .icon {
-    font-size:45px;
+.component .icon{
+    font-size:42px;
 }
 
 /* VIDEOS */
 
-.video-card {
+.video-card{
     padding:0;
+    overflow:hidden;
 }
 
-.video-frame {
-    width:100%;
-    aspect-ratio:9 / 16;
-    max-height:380px;
-    display:block;
-    border:0;
-    background:#050505;
+.video-thumb{
+    height:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+    background:radial-gradient(circle,#202020,#050505 70%);
 }
 
-.video-info {
+.video-info{
     padding:20px;
 }
 
-.play {
-    display:inline-block;
-    margin-top:12px;
-    color:#ccc;
-    text-decoration:none;
-    font-size:12px;
-    font-weight:600;
-    letter-spacing:1px;
-}
-
-.play:hover {
-    color:white;
-}
-
-/* LEARN */
-
-.learn-link {
-    display:inline-block;
-    margin-top:15px;
-    color:white;
-    border:1px solid #555;
-    padding:9px 16px;
-    border-radius:7px;
-    text-decoration:none;
-    font-size:12px;
-    transition:.3s;
-}
-
-.learn-link:hover {
-    background:white;
-    color:black;
+.play{
+    color:var(--cyan);
 }
 
 /* STATS */
 
-.stats {
+.stats{
     display:grid;
     grid-template-columns:repeat(4,1fr);
     max-width:1000px;
@@ -467,117 +579,128 @@ section {
     gap:15px;
 }
 
-.stat {
+.stat{
     text-align:center;
     padding:25px 10px;
-    border:1px solid var(--border);
+    border:1px solid #222;
     border-radius:12px;
-    background:#0b0b0b;
+    background:#080808;
 }
 
-.stat strong {
+.stat strong{
     display:block;
     font-family:Orbitron,sans-serif;
     font-size:28px;
-    color:#ddd;
+    color:white;
 }
 
-.stat span {
+.stat span{
     color:var(--muted);
     font-size:11px;
 }
 
 /* FOOTER */
 
-footer {
+footer{
     padding:55px 7%;
-    border-top:1px solid var(--border);
+    border-top:1px solid #222;
     text-align:center;
-    background:#020202;
+    background:#000;
 }
 
-footer .logo {
+footer .logo{
     margin-bottom:15px;
 }
 
-footer p {
+footer p{
     color:var(--muted);
     font-size:12px;
-    margin-top:10px;
 }
 
-.social {
+.social{
     margin:20px 0;
 }
 
-.social a {
+.social a{
     color:#ccc;
     text-decoration:none;
     margin:0 8px;
 }
 
-.social a:hover {
-    color:white;
+.social a:hover{
+    color:var(--cyan);
 }
 
 /* MOBILE */
 
-@media(max-width:800px) {
-    nav ul {
+@media(max-width:800px){
+
+    nav ul{
         position:absolute;
         top:70px;
-        right:15px;
+        right:-100%;
         width:230px;
-        display:none;
         background:#050505;
         flex-direction:column;
         padding:25px;
-        border:1px solid #333;
+        border:1px solid #222;
         border-radius:12px;
+        transition:.3s;
         gap:20px;
     }
 
-    nav ul.active {
-        display:flex;
+    nav ul.active{
+        right:15px;
     }
 
-    .menu {
+    .menu{
         display:block;
     }
 
-    .stats {
+    .stats{
         grid-template-columns:repeat(2,1fr);
     }
 
-    section {
+    section{
         padding:70px 5%;
     }
 }
 
-@media(max-width:450px) {
-    .hero {
+@media(max-width:450px){
+
+    .hero{
         padding-left:5%;
         padding-right:5%;
     }
 
-    .hero h1 {
+    .hero h1{
         font-size:42px;
     }
 
-    .robot {
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .robot{
         transform:scale(.85);
     }
 
-    .stats {
-        grid-template-columns:1fr 1fr;
+    .chat{
+        height:320px;
+        padding:15px;
     }
-}
 
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        scroll-behavior:auto !important;
-        animation:none !important;
-        transition:none !important;
+    .message{
+        max-width:95%;
+        font-size:12px;
+    }
+
+    .ai-input{
+        padding:10px;
+    }
+
+    .ai-input button{
+        padding:0 14px;
     }
 }
 </style>
@@ -588,48 +711,47 @@ footer p {
 <!-- NAVIGATION -->
 
 <nav>
-    <a href="#home" class="logo">
-        ROBOZEN<span>1</span>
-        <small>ROBOTICS LAB</small>
-    </a>
 
-    <button class="menu" id="menuButton"
-    aria-label="Toggle menu"
-    aria-expanded="false"
-    aria-controls="navMenu"
-    onclick="toggleMenu()">☰</button>
+    <div class="logo">
+        ROBOZEN<span>1</span>
+        <small>AI ROBOTICS LAB</small>
+    </div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
 
     <ul id="navMenu">
-        <li><a href="#home">HOME</a></li>
-        <li><a href="ai.html">AI ASSISTANT</a></li>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="#assistant">AI ASSISTANT</a></li>
         <li><a href="#projects">PROJECTS</a></li>
         <li><a href="#components">COMPONENTS</a></li>
         <li><a href="#learn">LEARN</a></li>
         <li><a href="#videos">VIDEOS</a></li>
     </ul>
+
 </nav>
+
 
 <!-- HERO -->
 
 <section class="hero" id="home">
+
     <div class="hero-content">
 
-        <div class="badge">
-            NEXT GENERATION ROBOTICS PLATFORM
-        </div>
+        <div class="badge">ROBOTICS • ELECTRONICS • TECHNOLOGY</div>
 
         <h1>ROBOZEN <span>1</span></h1>
-        <h2>Learn Robotics. Build the Future.</h2>
+
+        <h2>AI Robotics Assistant</h2>
 
         <p>
-            Learn robotics. Build smart machines. Explore Arduino,
-            ESP8266, ESP32, sensors, motors and futuristic projects
-            with ROBOZEN 1.
+            Learn robotics. Explore electronics. Discover Arduino,
+            ESP8266, ESP32, sensors, motors and innovative projects.
+            Start learning and build your future with ROBOZEN 1.
         </p>
 
         <div class="buttons">
             <a href="#projects" class="btn primary">EXPLORE PROJECTS</a>
-            <a href="ai.html" class="btn secondary">ASK ROBOZEN AI</a>
+            <a href="#assistant" class="btn secondary">ASK ROBOZEN AI</a>
         </div>
 
         <div class="robot">
@@ -639,12 +761,16 @@ footer p {
                 <div class="mouth"></div>
             </div>
         </div>
+
     </div>
+
 </section>
 
-<!-- AI ASSISTANT LINK -->
+
+<!-- AI ASSISTANT -->
 
 <section id="assistant">
+
     <div class="section-title">
         <div class="mini">ROBOZEN INTELLIGENCE</div>
         <h2>AI ASSISTANT</h2>
@@ -652,39 +778,92 @@ footer p {
     </div>
 
     <div class="ai-box">
-        <h3>MEET ROBOZEN AI</h3>
-        <p>
-            Have questions about Arduino, sensors, electronics or robotics?
-            Visit the ROBOZEN AI Assistant page and explore.
-        </p>
-        <a href="ai.html" class="btn primary">OPEN AI ASSISTANT</a>
+
+        <div class="ai-head">
+            <div class="status"></div>
+            <span>ROBOZEN 1 — ASSISTANT</span>
+            <small>KNOWLEDGE MODE</small>
+        </div>
+
+        <div class="chat" id="chat">
+
+            <div class="message bot">
+Hello! I am ROBOZEN 1, your robotics learning assistant.
+
+I can help you understand robotics, Arduino, electronics, sensors, motors, coding and project ideas.
+
+Ask me any robotics question to begin!
+            </div>
+
+            <div class="message bot">
+Try asking:
+
+• What is Arduino?
+• How does a breadboard work?
+• Explain an ultrasonic sensor.
+• What is PWM?
+• How does a servo motor work?
+• Give me a robotics project idea.
+            </div>
+
+        </div>
+
+        <div class="quick-questions">
+            <button onclick="quickAsk('What is Arduino?')">Arduino</button>
+            <button onclick="quickAsk('How does a breadboard work?')">Breadboard</button>
+            <button onclick="quickAsk('Explain ultrasonic sensor')">Ultrasonic</button>
+            <button onclick="quickAsk('What is a servo motor?')">Servo Motor</button>
+            <button onclick="quickAsk('Give me a robotics project idea')">Project Idea</button>
+            <button onclick="quickAsk('What is ESP32?')">ESP32</button>
+        </div>
+
+        <div class="ai-input">
+            <input
+                id="question"
+                placeholder="Ask ROBOZEN about robotics..."
+                onkeydown="if(event.key==='Enter')askAI()"
+            >
+            <button onclick="askAI()">SEND</button>
+        </div>
+
     </div>
+
+    <p style="text-align:center;color:#666;font-size:11px;margin-top:15px;">
+        ROBOZEN 1 uses a built-in knowledge system. It is not connected to a live AI service.
+    </p>
+
 </section>
+
 
 <!-- SEARCH -->
 
-<section id="search">
+<section>
+
     <div class="section-title">
         <div class="mini">SMART SEARCH</div>
         <h2>FIND A PROJECT</h2>
-        <p>Search for your favourite robotics projects.</p>
     </div>
 
     <div class="search">
-        <input id="searchBox" type="search"
-        placeholder="Search Arduino, servo, ultrasonic, robot..."
-        oninput="searchProjects()">
+        <input
+            id="searchBox"
+            placeholder="Search Arduino, servo, ultrasonic, robot..."
+            onkeyup="searchProjects()"
+        >
         <span>⌕</span>
     </div>
+
 </section>
+
 
 <!-- PROJECTS -->
 
 <section id="projects">
+
     <div class="section-title">
         <div class="mini">ROBOTICS DATABASE</div>
         <h2>PROJECT LAB</h2>
-        <p>Build your next machine.</p>
+        <p>Explore ideas and learn how robotics works.</p>
     </div>
 
     <div class="grid" id="projectGrid">
@@ -692,69 +871,92 @@ footer p {
         <div class="card project">
             <div class="icon">🤖</div>
             <h3>Obstacle Avoiding Robot</h3>
-            <p>Arduino, ultrasonic sensor and motor driver robot that detects obstacles.</p>
+            <p>
+                Learn how sensors help a robot detect objects
+                and make movement decisions.
+            </p>
             <span class="tag">ARDUINO UNO</span>
         </div>
 
         <div class="card project">
             <div class="icon">🦾</div>
             <h3>Robotic Arm</h3>
-            <p>Explore servo-based robotic arm concepts and joystick control.</p>
+            <p>
+                Explore robotic arm movement, joints,
+                servos and mechanical design.
+            </p>
             <span class="tag">SERVO</span>
         </div>
 
         <div class="card project">
             <div class="icon">📡</div>
             <h3>ESP8266 Wi-Fi Robot</h3>
-            <p>Discover smartphone-controlled robotics using wireless technology.</p>
+            <p>
+                Learn about Wi-Fi technology and
+                smartphone-controlled robotics.
+            </p>
             <span class="tag">ESP8266</span>
         </div>
 
         <div class="card project">
             <div class="icon">🚨</div>
-            <h3>Fire Detection Robot</h3>
-            <p>Learn how sensors can detect fire-related signals in a demonstration project.</p>
-            <span class="tag">SAFETY ROBOT</span>
+            <h3>Fire Detection System</h3>
+            <p>
+                Discover how sensors detect environmental
+                changes and activate alerts.
+            </p>
+            <span class="tag">SENSOR SYSTEM</span>
         </div>
 
         <div class="card project">
             <div class="icon">👁️</div>
             <h3>Robot Eyes</h3>
-            <p>Explore servo-based scanning and ultrasonic distance sensing.</p>
+            <p>
+                Explore distance sensing and servo-based
+                scanning concepts.
+            </p>
             <span class="tag">ULTRASONIC</span>
         </div>
 
         <div class="card project">
             <div class="icon">🎮</div>
             <h3>LCD Game Station</h3>
-            <p>Create interactive Arduino games using joystick, LCD and buzzer.</p>
+            <p>
+                Learn how displays, buttons and programming
+                create interactive electronics projects.
+            </p>
             <span class="tag">GAMING</span>
         </div>
 
         <div class="card project">
             <div class="icon">💧</div>
             <h3>Smart Water Reminder</h3>
-            <p>Explore reminder systems using sensors and microcontrollers.</p>
+            <p>
+                Explore reminders, sensors, displays and
+                simple smart-device concepts.
+            </p>
             <span class="tag">SMART DEVICE</span>
         </div>
 
         <div class="card project">
             <div class="icon">🚗</div>
             <h3>Smart Robot Car</h3>
-            <p>Discover two-wheel robotics using gear motors, motor drivers and sensors.</p>
+            <p>
+                Discover how wheels, motors, sensors and
+                controllers work together.
+            </p>
             <span class="tag">ROBOT CAR</span>
         </div>
 
     </div>
 
-    <p id="noResults" style="display:none;text-align:center;color:var(--muted);margin-top:20px">
-        No matching projects found.
-    </p>
 </section>
+
 
 <!-- COMPONENTS -->
 
 <section id="components">
+
     <div class="section-title">
         <div class="mini">HARDWARE DATABASE</div>
         <h2>COMPONENTS</h2>
@@ -766,174 +968,152 @@ footer p {
         <div class="card component">
             <div class="icon">🔵</div>
             <h3>Arduino UNO</h3>
-            <p>Microcontroller board for robotics and electronics.</p>
+            <p>Microcontroller board for robotics, electronics and programming.</p>
         </div>
 
         <div class="card component">
             <div class="icon">📶</div>
             <h3>ESP8266</h3>
-            <p>Wi-Fi enabled microcontroller for IoT projects.</p>
+            <p>Wi-Fi capable microcontroller used in IoT projects.</p>
         </div>
 
         <div class="card component">
             <div class="icon">📏</div>
             <h3>HC-SR04</h3>
-            <p>Ultrasonic distance sensor for measuring distance.</p>
+            <p>Ultrasonic sensor used to measure distance.</p>
         </div>
 
         <div class="card component">
             <div class="icon">⚙️</div>
             <h3>Servo Motor</h3>
-            <p>Precision motor for robot arms and mechanisms.</p>
+            <p>Motor designed for controlled angular positioning.</p>
         </div>
 
         <div class="card component">
             <div class="icon">🎛️</div>
             <h3>Joystick</h3>
-            <p>Interactive control for robotic systems.</p>
+            <p>Input controller for interactive robotic systems.</p>
         </div>
 
         <div class="card component">
             <div class="icon">🔊</div>
             <h3>Buzzer</h3>
-            <p>Create alerts, sounds and robotic signals.</p>
+            <p>Creates sound alerts, tones and electronic signals.</p>
         </div>
 
         <div class="card component">
-            <div class="icon">💡</div>
-            <h3>RGB LED</h3>
-            <p>Create lighting using red, green and blue.</p>
+            <div class="icon">🔴</div>
+            <h3>LED</h3>
+            <p>Light-emitting diode used for indicators and lighting projects.</p>
         </div>
 
         <div class="card component">
             <div class="icon">🔌</div>
             <h3>Breadboard</h3>
-            <p>Build and test circuits without soldering.</p>
+            <p>Build and test simple circuits without soldering.</p>
         </div>
 
     </div>
+
 </section>
+
 
 <!-- LEARN -->
 
 <section id="learn">
+
     <div class="section-title">
         <div class="mini">ROBOZEN ACADEMY</div>
         <h2>LEARN ROBOTICS</h2>
-        <p>Start learning electronics and robotics.</p>
+        <p>Start from the basics and explore new technologies.</p>
     </div>
 
     <div class="grid">
 
         <div class="card">
-            <div class="icon">01</div>
+            <div class="icon">1</div>
             <h3>Arduino Basics</h3>
-            <p>Learn pins, digital signals, sensors and programming.</p>
-            <span class="tag">BEGINNER</span><br>
-            <a href="arduino.html" class="learn-link">EXPLORE ARDUINO →</a>
+            <p>Learn pins, digital signals, analog sensors and programming.</p>
+            <span class="tag">BEGINNER</span>
         </div>
 
         <div class="card">
-            <div class="icon">02</div>
-            <h3>Breadboard Basics</h3>
-            <p>Understand breadboard connections and circuit building.</p>
-            <span class="tag">BEGINNER</span><br>
-            <a href="breadboard.html" class="learn-link">EXPLORE BREADBOARD →</a>
-        </div>
-
-        <div class="card">
-            <div class="icon">03</div>
+            <div class="icon">2</div>
             <h3>Sensors</h3>
-            <p>Understand ultrasonic, IR and other sensors.</p>
-            <span class="tag">INTERMEDIATE</span>
+            <p>Understand ultrasonic, IR, light and other sensors.</p>
+            <span class="tag">SENSORS</span>
         </div>
 
         <div class="card">
-            <div class="icon">04</div>
+            <div class="icon">3</div>
             <h3>Motors & Servos</h3>
-            <p>Explore motor drivers, gear motors and servo control.</p>
-            <span class="tag">INTERMEDIATE</span>
+            <p>Learn about motor movement, drivers and servo control.</p>
+            <span class="tag">MOTION</span>
         </div>
 
         <div class="card">
-            <div class="icon">05</div>
+            <div class="icon">4</div>
             <h3>IoT Robotics</h3>
-            <p>Discover Wi-Fi connectivity and smart devices.</p>
-            <span class="tag">ADVANCED</span>
+            <p>Explore Wi-Fi, connected devices and smart robotics.</p>
+            <span class="tag">TECHNOLOGY</span>
         </div>
 
     </div>
+
 </section>
+
 
 <!-- VIDEOS -->
 
 <section id="videos">
+
     <div class="section-title">
         <div class="mini">ROBOZEN MEDIA</div>
         <h2>ROBOTICS VIDEOS</h2>
-        <p>Watch, learn and build with ROBOZEN.</p>
+        <p>Watch, learn and explore.</p>
     </div>
 
     <div class="grid">
 
-        <!-- FIRST VIDEO: BREADBOARD -->
-
         <div class="card video-card">
-            <iframe
-                class="video-frame"
-                src="https://www.youtube.com/embed/iHh4bAt6LiU"
-                title="Breadboard Basics - ROBOZEN"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-            </iframe>
-
+            <div class="video-thumb">▶</div>
             <div class="video-info">
-                <h3>Breadboard Basics</h3>
-                <p>Learn about breadboard connections and how to build basic electronic circuits.</p>
-
-                <a class="play"
-                   href="https://youtube.com/shorts/iHh4bAt6LiU?si=urFdq-bHDEbzYovT"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    WATCH ON YOUTUBE →
-                </a>
+                <h3>Arduino UNO Explained</h3>
+                <p>Learn the basic parts and functions of Arduino UNO.</p>
+                <br>
+                <span class="play">WATCH VIDEO →</span>
             </div>
         </div>
 
-        <!-- SECOND VIDEO: ARDUINO -->
+        <div class="card video-card">
+            <div class="video-thumb">▶</div>
+            <div class="video-info">
+                <h3>Ultrasonic Sensor</h3>
+                <p>Discover how ultrasonic sensors measure distance.</p>
+                <br>
+                <span class="play">WATCH VIDEO →</span>
+            </div>
+        </div>
 
         <div class="card video-card">
-            <iframe
-                class="video-frame"
-                src="https://www.youtube.com/embed/wAmC9X2J4JY"
-                title="Arduino Basics - ROBOZEN"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-            </iframe>
-
+            <div class="video-thumb">▶</div>
             <div class="video-info">
-                <h3>Arduino Basics</h3>
-                <p>Discover Arduino and its role in electronics and robotics projects.</p>
-
-                <a class="play"
-                   href="https://youtube.com/shorts/wAmC9X2J4JY?si=S1xWKi6wIhtMHCE7"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    WATCH ON YOUTUBE →
-                </a>
+                <h3>Servo Motor</h3>
+                <p>Understand servo movement and control.</p>
+                <br>
+                <span class="play">WATCH VIDEO →</span>
             </div>
         </div>
 
     </div>
+
 </section>
+
 
 <!-- STATS -->
 
 <section>
+
     <div class="stats">
 
         <div class="stat">
@@ -948,16 +1128,18 @@ footer p {
 
         <div class="stat">
             <strong>10+</strong>
-            <span>ROBOTICS GAMES</span>
+            <span>ROBOTICS IDEAS</span>
         </div>
 
         <div class="stat">
             <strong>24/7</strong>
-            <span>AI ASSISTANT ACCESS</span>
+            <span>ASSISTANT ACCESS</span>
         </div>
 
     </div>
+
 </section>
+
 
 <!-- FOOTER -->
 
@@ -965,78 +1147,348 @@ footer p {
 
     <div class="logo">
         ROBOZEN<span>1</span>
-        <small>ROBOTICS LAB</small>
+        <small>AI ROBOTICS LAB</small>
     </div>
 
-    <p>Learn Today • Build Tomorrow • Create the Future</p>
+    <p>
+        Learn Today • Build Tomorrow • Create the Future
+    </p>
 
     <div class="social">
-        <a href="https://www.youtube.com/"
-           target="_blank" rel="noopener noreferrer">YouTube</a>
-
-        <a href="https://github.com/"
-           target="_blank" rel="noopener noreferrer">GitHub</a>
-
-        <a href="https://www.instagram.com/"
-           target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">GitHub</a>
+        <a href="#">Instagram</a>
     </div>
 
     <p>© 2026 ROBOZEN 1. All Rights Reserved.</p>
 
 </footer>
 
+
 <script>
 
 /* MOBILE MENU */
 
-function toggleMenu() {
-    const menu = document.getElementById("navMenu");
-    const button = document.getElementById("menuButton");
-
-    menu.classList.toggle("active");
-
-    button.setAttribute(
-        "aria-expanded",
-        menu.classList.contains("active")
-    );
-
-    button.textContent =
-        menu.classList.contains("active") ? "×" : "☰";
+function toggleMenu(){
+    document.getElementById("navMenu").classList.toggle("active");
 }
 
-/* CLOSE MENU AFTER CLICK */
 
-document.querySelectorAll("#navMenu a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navMenu").classList.remove("active");
-        document.getElementById("menuButton").setAttribute("aria-expanded", "false");
-        document.getElementById("menuButton").textContent = "☰";
-    });
-});
+/* QUICK QUESTIONS */
+
+function quickAsk(question){
+    document.getElementById("question").value=question;
+    askAI();
+}
+
+
+/* AI ASSISTANT */
+
+function askAI(){
+
+    const input=document.getElementById("question");
+    const chat=document.getElementById("chat");
+
+    const question=input.value.trim();
+
+    if(!question)return;
+
+    chat.innerHTML+=`
+        <div class="message user">
+            ${escapeHTML(question)}
+        </div>
+    `;
+
+    input.value="";
+
+    chat.scrollTop=chat.scrollHeight;
+
+    const answer=robozenAnswer(question.toLowerCase());
+
+    setTimeout(()=>{
+
+        chat.innerHTML+=`
+            <div class="message bot">
+                ${escapeHTML(answer)}
+            </div>
+        `;
+
+        chat.scrollTop=chat.scrollHeight;
+
+    },350);
+}
+
+
+/* ROBOZEN KNOWLEDGE ENGINE */
+
+function robozenAnswer(q){
+
+    /* GREETINGS */
+
+    if(q.includes("hello")||q.includes("hi")||q.includes("hey")){
+        return "Hello! Welcome to ROBOZEN 1. I am your robotics learning assistant. Ask me about Arduino, electronics, sensors, motors, coding or project ideas!";
+    }
+
+
+    /* ARDUINO */
+
+    if(q.includes("arduino")){
+        return "Arduino UNO is a beginner-friendly microcontroller board used to create interactive electronics and robotics projects. It can read information from sensors and control outputs such as LEDs, buzzers, displays and motors through suitable circuits. Arduino is programmed using the Arduino IDE, commonly with C/C++-based code. It is a great starting point for learning robotics.";
+    }
+
+
+    /* BREADBOARD */
+
+    if(q.includes("breadboard")){
+        return "A breadboard is a reusable board for building electronic circuits without soldering. On a typical breadboard, groups of holes in the middle are electrically connected in rows, while the long side rails are commonly used for power distribution. It helps students test circuits, LEDs, resistors, sensors and Arduino connections easily.";
+    }
+
+
+    /* LED */
+
+    if(q.includes("led")||q.includes("light emitting diode")){
+        return "An LED, or Light Emitting Diode, produces light when current flows through it in the correct direction. LEDs have polarity: the anode is positive and the cathode is negative. A suitable current-limiting resistor is normally used when connecting an LED to a circuit.";
+    }
+
+
+    /* RESISTOR */
+
+    if(q.includes("resistor")){
+        return "A resistor is an electronic component that limits or controls current and creates voltage drops in circuits. Resistance is measured in ohms (Ω). Resistors are commonly used to protect LEDs, create voltage dividers and set circuit conditions.";
+    }
+
+
+    /* OHM'S LAW */
+
+    if(q.includes("ohm")||q.includes("voltage")||q.includes("current")){
+        return "Ohm's Law describes the relationship between voltage, current and resistance: V = I × R. Voltage is measured in volts, current in amperes and resistance in ohms. This principle helps us understand how electrical circuits behave.";
+    }
+
+
+    /* ULTRASONIC */
+
+    if(q.includes("ultrasonic")||q.includes("hc-sr04")||q.includes("distance sensor")){
+        return "The HC-SR04 ultrasonic sensor estimates distance using sound waves. The TRIG pin sends a short ultrasonic pulse, and the ECHO pin indicates how long the reflected signal takes to return. Distance can be estimated using the travel time of sound. It is commonly explored in obstacle-detection and robot-car projects.";
+    }
+
+
+    /* SERVO */
+
+    if(q.includes("servo")){
+        return "A servo motor provides controlled angular positioning. Many hobby servos can move through a range close to 0–180 degrees, depending on the model. Servos are used in robotic arms, steering mechanisms and moving robot parts. Arduino can control compatible servos using the Servo library.";
+    }
+
+
+    /* DC MOTOR */
+
+    if(q.includes("dc motor")||q.includes("gear motor")){
+        return "A DC motor converts electrical energy into rotational motion. Gear motors combine a motor with gears to reduce speed and increase torque. They are widely used in robot cars. A suitable motor driver is required because motors generally need more current than a microcontroller pin can supply.";
+    }
+
+
+    /* MOTOR DRIVER */
+
+    if(q.includes("motor driver")||q.includes("l298")){
+        return "A motor driver is an electronic interface that allows a microcontroller to control a motor's movement. Depending on the driver, it can control direction and speed. Common examples include L298N and TB6612FNG. Always check the motor driver's voltage, current ratings and wiring requirements.";
+    }
+
+
+    /* ESP8266 */
+
+    if(q.includes("esp8266")){
+        return "ESP8266 is a microcontroller platform with Wi-Fi capability. It is useful for Internet of Things projects, wireless monitoring, web-controlled devices and connected robots. It can communicate with devices and networks using wireless technology.";
+    }
+
+
+    /* ESP32 */
+
+    if(q.includes("esp32")){
+        return "ESP32 is a powerful microcontroller family with features such as Wi-Fi and Bluetooth on many models. It is popular in IoT, automation, sensor monitoring and robotics. Different ESP32 boards have different pins and features, so checking the specific board is important.";
+    }
+
+
+    /* IR SENSOR */
+
+    if(q.includes("ir sensor")||q.includes("infrared")){
+        return "An infrared sensor uses infrared light to detect objects or changes in infrared radiation, depending on its type. Reflective IR sensors are often used in line-following robots and object detection. Results depend on distance, surface color, lighting and sensor design.";
+    }
+
+
+    /* RGB LED */
+
+    if(q.includes("rgb")){
+        return "An RGB LED combines red, green and blue light in one component. By adjusting the brightness of each color, it can create many different colors. Arduino can control RGB LEDs using suitable pins and current-limiting resistors.";
+    }
+
+
+    /* BUZZER */
+
+    if(q.includes("buzzer")){
+        return "A buzzer is an electronic sound-producing component. Some buzzers produce a fixed tone when powered, while others can generate different tones through a control signal. They are used for alerts, reminders and feedback in electronic projects.";
+    }
+
+
+    /* JOYSTICK */
+
+    if(q.includes("joystick")){
+        return "An electronic joystick module usually contains two potentiometers for X and Y position and sometimes a push button. Arduino can read the analog values to control movement, menu selection, robotic arms or other interactive projects.";
+    }
+
+
+    /* LCD */
+
+    if(q.includes("lcd")||q.includes("display")){
+        return "An LCD is a display module used to show information such as text, numbers and sensor readings. Common Arduino LCDs include 16x2 displays. Some use an I2C adapter to reduce the number of wires needed.";
+    }
+
+
+    /* TINKERCAD */
+
+    if(q.includes("tinkercad")){
+        return "Tinkercad Circuits is an online learning and simulation tool where beginners can explore electronic circuits and some Arduino projects virtually. It allows you to experiment with components and understand circuit behavior before building a physical project.";
+    }
+
+
+    /* PROGRAMMING */
+
+    if(q.includes("program")||q.includes("coding")||q.includes("code")){
+        return "Arduino programming usually includes setup() and loop(). The setup() function runs once when the board starts, while loop() repeats continuously. Programs use variables, conditions, functions and commands to read inputs and control outputs.";
+    }
+
+
+    /* PWM */
+
+    if(q.includes("pwm")){
+        return "PWM stands for Pulse Width Modulation. It rapidly switches a digital signal on and off while changing the proportion of time it stays on. This technique can control brightness of compatible LEDs and speed of motors using suitable electronics.";
+    }
+
+
+    /* ROBOTICS */
+
+    if(q.includes("robotics")||q.includes("robot")){
+        return "Robotics combines mechanical design, electronics, programming, sensors and control systems. A robot can collect information from its environment, process it and perform actions. Beginners can start by learning Arduino, basic circuits, sensors and motor control.";
+    }
+
+
+    /* PROJECT IDEAS */
+
+    if(q.includes("project idea")||q.includes("ideas")||q.includes("what can i build")){
+        return "Here are some beginner robotics project ideas: LED traffic light, automatic night light, ultrasonic distance meter, servo-controlled mechanism, joystick-controlled system, simple sensor alarm and a basic robot car. Start with one small project and gradually add more features.";
+    }
+
+
+    /* ROBOT CAR */
+
+    if(q.includes("robot car")||q.includes("car")){
+        return "A robot car is a mobile robotics project built using a chassis, wheels, motors, a controller and a motor driver. Additional sensors can help it detect surroundings. You can explore manual control, sensor-based movement and wireless control as separate learning stages.";
+    }
+
+
+    /* SENSOR */
+
+    if(q.includes("sensor")){
+        return "A sensor is a component that detects a physical condition and converts it into a signal a system can read. Examples include ultrasonic sensors for distance, temperature sensors for heat, light sensors for brightness and IR sensors for infrared detection.";
+    }
+
+
+    /* CAPACITOR */
+
+    if(q.includes("capacitor")){
+        return "A capacitor stores electrical energy in an electric field. Capacitors are used in circuits for filtering, smoothing voltage changes, timing and temporarily storing charge. Their capacitance is measured in farads, commonly microfarads or nanofarads for small electronic circuits.";
+    }
+
+
+    /* BATTERY */
+
+    if(q.includes("battery")||q.includes("power supply")){
+        return "A battery provides electrical energy to a circuit. Different electronic components require different voltage and current levels. Always check the ratings of the controller, sensors and motors and use an appropriate power source. Avoid short circuits and damaged batteries.";
+    }
+
+
+    /* MICROCONTROLLER */
+
+    if(q.includes("microcontroller")){
+        return "A microcontroller is a compact computer on a chip that includes a processor, memory and input/output features. It can be programmed to read sensors, process information and control electronic devices. Arduino boards and ESP boards are popular platforms for learning.";
+    }
+
+
+    /* BEGINNER */
+
+    if(q.includes("beginner")||q.includes("start learning")||q.includes("start robotics")){
+        return "A good beginner learning path is: 1. Understand voltage, current and resistance. 2. Learn breadboard connections. 3. Explore LEDs and resistors. 4. Learn Arduino basics. 5. Try simple sensors. 6. Explore motors and servos. 7. Build a small robotics project. Learn one concept at a time.";
+    }
+
+
+    /* THANKS */
+
+    if(q.includes("thank")){
+        return "You're welcome! Keep exploring, learning and building. ROBOZEN 1 is here to help you understand robotics step by step.";
+    }
+
+
+    /* HELP */
+
+    if(q.includes("help")){
+        return "I can help you learn about Arduino, breadboards, LEDs, resistors, voltage, current, sensors, ultrasonic modules, servo motors, DC motors, motor drivers, ESP8266, ESP32, RGB LEDs, buzzers, LCD displays, programming and robotics project ideas. Ask me a question!";
+    }
+
+
+    /* DEFAULT */
+
+    return "I am ROBOZEN 1, your robotics learning assistant. I currently have built-in knowledge about Arduino, breadboards, LEDs, resistors, sensors, motors, ESP8266, ESP32, programming and beginner projects. Try asking a more specific question about one of these topics.";
+}
+
+
+/* SECURITY */
+
+function escapeHTML(text){
+
+    return text
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
 
 /* PROJECT SEARCH */
 
-function searchProjects() {
-    const search = document
+function searchProjects(){
+
+    const search=document
         .getElementById("searchBox")
-        .value.toLowerCase()
-        .trim();
+        .value.toLowerCase();
 
-    const cards = document.querySelectorAll(".project");
-    let visibleCount = 0;
+    const cards=document.querySelectorAll(".project");
 
-    cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        const matches = text.includes(search);
+    cards.forEach(card=>{
 
-        card.style.display = matches ? "" : "none";
+        const text=card.innerText.toLowerCase();
 
-        if (matches) visibleCount++;
+        if(text.includes(search)){
+            card.style.display="";
+        }else{
+            card.style.display="none";
+        }
+
+    });
+}
+
+
+/* CLOSE MOBILE MENU */
+
+document.querySelectorAll("nav a").forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        document
+            .getElementById("navMenu")
+            .classList.remove("active");
+
     });
 
-    document.getElementById("noResults").style.display =
-        visibleCount === 0 ? "block" : "none";
-}
+});
 
 </script>
 
