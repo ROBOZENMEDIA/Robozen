@@ -1,183 +1,159 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>ROBOZEN1 | Founded by Safwan</title>  
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Safwan">  
+<meta name="description" content="ROBOZEN1, founded by Safwan, is a robotics learning website. Explore Arduino, sensors, electronics and robotics projects.">  
+<meta name="keywords" content="ROBOZEN1, Safwan, Robotics, Arduino, Sensors, Electronics">  
+<meta name="robots" content="index, follow">  
 
-    <!-- Google SEO -->
-    <title>ROBOZEN1 | Founded by Safwan</title>
-    <meta name="author" content="Safwan">
-    <meta name="description" content="ROBOZEN1, founded by Safwan, is a robotics learning website. Explore Arduino, sensors, electronics and robotics projects.">
-    <meta name="keywords" content="ROBOZEN1, Safwan, Robotics, Arduino, Sensors, Electronics">
-    <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://robozen1safwan.netlify.app/">  
 
-    <link rel="canonical" href="https://robozen1safwan.netlify.app/">
+<meta property="og:title" content="ROBOZEN1 | Founded by Safwan">  
+<meta property="og:description" content="Learn Today, Build Tomorrow! Explore the world of robotics with ROBOZEN1.">  
+<meta property="og:url" content="https://robozen1safwan.netlify.app/">  
+<meta property="og:type" content="website">  
 
-    <!-- Google and Social Sharing -->
-    <meta property="og:title" content="ROBOZEN1 | Founded by Safwan">
-    <meta property="og:description" content="Learn Today, Build Tomorrow! Explore the world of robotics with ROBOZEN1.">
-    <meta property="og:url" content="https://robozen1safwan.netlify.app/">
-    <meta property="og:type" content="website">
+<script type="application/ld+json">  
+{  
+  "@context": "https://schema.org",  
+  "@type": "WebSite",  
+  "name": "ROBOZEN1",  
+  "url": "https://robozen1safwan.netlify.app/",  
+  "description": "Robotics learning website founded by Safwan.",  
+  "creator": {  
+    "@type": "Person",  
+    "name": "Safwan"  
+  }  
+}  
+</script>  
 
-    <!-- Website Creator Information -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "ROBOZEN1",
-      "alternateName": "ROBOZEN1 - Founded by Safwan",
-      "url": "https://robozen1safwan.netlify.app/",
-      "description": "Robotics learning website founded by Safwan. Learn Arduino, sensors, electronics and robotics.",
-      "creator": {
-        "@type": "Person",
-        "name": "Safwan"
-      }
-    }
-    </script>
+<style>  
+    * {  
+        margin: 0;  
+        padding: 0;  
+        box-sizing: border-box;  
+    }  
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    body {  
+        background: #050505;  
+        color: white;  
+        font-family: Arial, sans-serif;  
+        text-align: center;  
+    }  
 
-        body {
-            background: #050505;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
+    header {  
+        padding: 25px 15px;  
+        border-bottom: 1px solid #222;  
+    }  
 
-        header {
-            padding: 25px 15px;
-            border-bottom: 1px solid #222;
-        }
+    .logo {  
+        font-size: 38px;  
+        font-weight: bold;  
+        letter-spacing: 4px;  
+        background: linear-gradient(90deg, #00eaff, #a855f7, #00ff88);  
+        -webkit-background-clip: text;  
+        color: transparent;  
+    }  
 
-        .logo {
-            font-size: 38px;
-            font-weight: bold;
-            letter-spacing: 4px;
-            background: linear-gradient(90deg, #00eaff, #a855f7, #00ff88);
-            -webkit-background-clip: text;
-            color: transparent;
-        }
+    .founder {  
+        color: #aaa;  
+        margin-top: 12px;  
+        font-size: 14px;  
+    }  
 
-        .founder {
-            color: #aaa;
-            margin-top: 12px;
-            font-size: 14px;
-        }
+    nav {  
+        display: flex;  
+        justify-content: center;  
+        flex-wrap: wrap;  
+        gap: 12px;  
+        padding: 18px;  
+        background: #101010;  
+    }  
 
-        nav {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 18px;
-            background: #101010;
-        }
+    nav a {  
+        color: white;  
+        text-decoration: none;  
+        padding: 12px 22px;  
+        border: 1px solid #333;  
+        border-radius: 8px;  
+        transition: 0.3s;  
+    }  
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 12px 22px;
-            border: 1px solid #333;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
+    nav a:hover {  
+        border-color: #00eaff;  
+        color: #00eaff;  
+        box-shadow: 0 0 15px #00eaff55;  
+    }  
 
-        nav a:hover {
-            border-color: #00eaff;
-            color: #00eaff;
-            box-shadow: 0 0 15px #00eaff55;
-        }
+    main {  
+        padding: 100px 20px;  
+    }  
 
-        main {
-            padding: 100px 20px;
-        }
+    h1 {  
+        font-size: clamp(32px, 7vw, 60px);  
+        margin-bottom: 20px;  
+    }  
 
-        h1 {
-            font-size: clamp(32px, 7vw, 60px);
-            margin-bottom: 20px;
-        }
+    .highlight {  
+        color: #00eaff;  
+    }  
 
-        .highlight {
-            color: #00eaff;
-        }
+    main p {  
+        color: #aaa;  
+        font-size: 17px;  
+        line-height: 1.8;  
+        max-width: 650px;  
+        margin: auto;  
+    }  
 
-        main p {
-            color: #aaa;
-            font-size: 17px;
-            line-height: 1.8;
-            max-width: 650px;
-            margin: auto;
-        }
+    .button {  
+        display: inline-block;  
+        margin-top: 30px;  
+        padding: 14px 30px;  
+        background: #00d9ff;  
+        color: black;  
+        text-decoration: none;  
+        border-radius: 8px;  
+        font-weight: bold;  
+    }  
 
-        .button {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 14px 30px;
-            background: #00d9ff;
-            color: black;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-        }
+    footer {  
+        border-top: 1px solid #222;  
+        padding: 25px;  
+        color: #888;  
+        font-size: 13px;  
+    }  
+</style>
 
-        footer {
-            border-top: 1px solid #222;
-            padding: 25px;
-            color: #888;
-            font-size: 13px;
-        }
+</head>  <body>  <header>  
+    <div class="logo">ROBOZEN1</div>  
+    <div class="founder">Founded by Safwan</div>  
+</header>  
 
-        @media (max-width: 600px) {
-            .logo {
-                font-size: 30px;
-            }
+<nav>  
+    <a href="index.html">Home</a>  
+    <a href="learn.html">Learn</a>  
+    <a href="store.html">Store</a>  
+</nav>  
 
-            main {
-                padding: 75px 18px;
-            }
+<main>  
+    <h1>Welcome to <span class="highlight">ROBOZEN1</span></h1>  
 
-            nav a {
-                padding: 10px 16px;
-            }
-        }
-    </style>
-</head>
+    <p>  
+        Learn Today, Build Tomorrow!  
+        Discover robotics, Arduino, sensors,  
+        electronics and exciting technology projects.  
+    </p>  
 
-<body>
+    <a href="learn.html" class="button">Start Learning</a>  
+</main>  
 
-    <header>
-        <div class="logo">ROBOZEN1</div>
-        <div class="founder">Founded by Safwan</div>
-    </header>
+<footer>  
+    <p>ROBOZEN1 © 2026 | Founded by Safwan</p>  
+    <p>Learn Today, Build Tomorrow!</p>  
+</footer>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="learn.html">Learn</a>
-        <a href="store.html">Store</a>
-    </nav>
-
-    <main>
-        <h1>Welcome to <span class="highlight">ROBOZEN1</span></h1>
-
-        <p>
-            Learn Today, Build Tomorrow!
-            Discover robotics, Arduino, sensors,
-            electronics and exciting technology projects.
-        </p>
-
-        <a href="learn.html" class="button">Start Learning</a>
-    </main>
-
-    <footer>
-        <p>ROBOZEN1 © 2026 | Founded by Safwan</p>
-        <p>Learn Today, Build Tomorrow!</p>
-    </footer>
-
-</body>
-</html>
+</body>  
+</html>  
