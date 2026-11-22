@@ -2,421 +2,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROBOZEN 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <!-- Google SEO -->
+    <title>ROBOZEN1 | Founded by Safwan</title>
+    <meta name="author" content="Safwan">
+    <meta name="description" content="ROBOZEN1, founded by Safwan, is a robotics learning website. Explore Arduino, sensors, electronics and robotics projects.">
+    <meta name="keywords" content="ROBOZEN1, Safwan, Robotics, Arduino, Sensors, Electronics">
+    <meta name="robots" content="index, follow">
 
-:root {
-    --rgb: #00eaff;
-}
+    <link rel="canonical" href="https://robozen1safwan.netlify.app/">
 
-html {
-    scroll-behavior: smooth;
-}
+    <!-- Google and Social Sharing -->
+    <meta property="og:title" content="ROBOZEN1 | Founded by Safwan">
+    <meta property="og:description" content="Learn Today, Build Tomorrow! Explore the world of robotics with ROBOZEN1.">
+    <meta property="og:url" content="https://robozen1safwan.netlify.app/">
+    <meta property="og:type" content="website">
 
-body {
-    background: #050505;
-    color: white;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-/* RGB ANIMATION */
-@keyframes rgbMove {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 300% 50%; }
-}
-
-@keyframes rgbGlow {
-    0%, 100% { box-shadow: 0 0 10px #00eaff; }
-    33% { box-shadow: 0 0 15px #a000ff; }
-    66% { box-shadow: 0 0 15px #ff00cc; }
-}
-
-/* HEADER */
-header {
-    width: 100%;
-    padding: 20px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #080808;
-    border-bottom: 1px solid #252525;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-/* LOGO */
-.logo {
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: 3px;
-
-    background: linear-gradient(
-        90deg,
-        #00eaff,
-        #a000ff,
-        #ff00cc,
-        #00ff88,
-        #00eaff
-    );
-
-    background-size: 300%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: rgbMove 5s linear infinite;
-}
-
-/* MENU */
-nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-nav a {
-    color: #ddd;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    padding: 10px 0;
-    transition: 0.3s;
-}
-
-nav a:hover,
-nav a.active {
-    color: var(--rgb);
-    text-shadow: 0 0 12px var(--rgb);
-}
-
-/* HOME */
-.hero {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 50px 20px;
-}
-
-.hero h1 {
-    font-size: clamp(35px, 8vw, 68px);
-    font-weight: 900;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
-
-    background: linear-gradient(
-        90deg,
-        #00eaff,
-        #a000ff,
-        #ff00cc,
-        #00ff88,
-        #00eaff
-    );
-
-    background-size: 300%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: rgbMove 5s linear infinite;
-}
-
-.hero h2 {
-    color: var(--rgb);
-    font-size: 21px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    max-width: 650px;
-    color: #aaa;
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-/* RGB LINE */
-.rgb-line {
-    width: 150px;
-    height: 3px;
-    border-radius: 10px;
-    margin: 25px auto;
-
-    background: linear-gradient(
-        90deg,
-        #00eaff,
-        #a000ff,
-        #ff00cc,
-        #00ff88,
-        #00eaff
-    );
-
-    background-size: 300%;
-    animation: rgbMove 4s linear infinite;
-}
-
-/* BUTTON */
-.main-btn {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 14px 32px;
-    color: white;
-    text-decoration: none;
-    background: #101010;
-    border: 1px solid var(--rgb);
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    animation: rgbGlow 4s infinite;
-    transition: 0.3s;
-}
-
-.main-btn:hover {
-    background: var(--rgb);
-    color: black;
-    transform: translateY(-4px);
-}
-
-/* ABOUT ROBOZEN */
-.about {
-    padding: 75px 20px;
-    text-align: center;
-    background: #090909;
-    border-top: 1px solid #222;
-    border-bottom: 1px solid #222;
-}
-
-.about h2 {
-    font-size: 30px;
-    color: var(--rgb);
-    margin-bottom: 20px;
-}
-
-.about p {
-    max-width: 700px;
-    margin: auto;
-    color: #aaa;
-    font-size: 15px;
-    line-height: 2;
-}
-
-/* EXPLORE */
-.explore {
-    padding: 65px 20px;
-    text-align: center;
-}
-
-.explore h2 {
-    font-size: 28px;
-    margin-bottom: 30px;
-}
-
-.feature-box {
-    max-width: 700px;
-    margin: 18px auto;
-    padding: 25px;
-    background: #101010;
-    border: 1px solid #252525;
-    border-left: 3px solid var(--rgb);
-    border-radius: 8px;
-    text-align: left;
-    transition: 0.3s;
-}
-
-.feature-box:hover {
-    transform: translateY(-4px);
-    border-color: var(--rgb);
-}
-
-.feature-box h3 {
-    color: var(--rgb);
-    margin-bottom: 12px;
-}
-
-.feature-box p {
-    color: #999;
-    line-height: 1.8;
-}
-
-/* FOOTER */
-footer {
-    padding: 25px;
-    text-align: center;
-    color: #777;
-    background: #050505;
-    border-top: 1px solid #222;
-    font-size: 13px;
-    line-height: 2;
-}
-
-/* MOBILE */
-@media(max-width: 600px) {
-    header {
-        flex-direction: column;
-        gap: 18px;
-        padding: 18px 10px;
+    <!-- Website Creator Information -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ROBOZEN1",
+      "alternateName": "ROBOZEN1 - Founded by Safwan",
+      "url": "https://robozen1safwan.netlify.app/",
+      "description": "Robotics learning website founded by Safwan. Learn Arduino, sensors, electronics and robotics.",
+      "creator": {
+        "@type": "Person",
+        "name": "Safwan"
+      }
     }
+    </script>
 
-    nav {
-        justify-content: center;
-        gap: 22px;
-        flex-wrap: wrap;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    nav a {
-        font-size: 12px;
-    }
+        body {
+            background: #050505;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
 
-    .hero {
-        min-height: 70vh;
-    }
+        header {
+            padding: 25px 15px;
+            border-bottom: 1px solid #222;
+        }
 
-    .hero h1 {
-        letter-spacing: 2px;
-    }
-}
-</style>
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #00eaff, #a855f7, #00ff88);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .founder {
+            color: #aaa;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px;
+            background: #101010;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            border-color: #00eaff;
+            color: #00eaff;
+            box-shadow: 0 0 15px #00eaff55;
+        }
+
+        main {
+            padding: 100px 20px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 7vw, 60px);
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #00eaff;
+        }
+
+        main p {
+            color: #aaa;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 30px;
+            background: #00d9ff;
+            color: black;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 30px;
+            }
+
+            main {
+                padding: 75px 18px;
+            }
+
+            nav a {
+                padding: 10px 16px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- MAIN NAVIGATION -->
-<header>
-
-    <div class="logo">ROBOZEN</div>
+    <header>
+        <div class="logo">ROBOZEN1</div>
+        <div class="founder">Founded by Safwan</div>
+    </header>
 
     <nav>
-        <a href="index.html" class="active">HOME</a>
-        <a href="learn.html">LEARN</a>
-        <a href="store.html">STORE</a>
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="store.html">Store</a>
     </nav>
 
-</header>
+    <main>
+        <h1>Welcome to <span class="highlight">ROBOZEN1</span></h1>
 
-<!-- HOME SECTION -->
-<section class="hero">
-
-    <h1>WELCOME TO ROBOZEN</h1>
-
-    <h2>Learn Today, Build Tomorrow!</h2>
-
-    <div class="rgb-line"></div>
-
-    <p>
-        Explore the future of robotics, electronics
-        and innovation. Discover new technologies,
-        develop creative ideas and turn your imagination
-        into reality with ROBOZEN.
-    </p>
-
-    <a href="learn.html" class="main-btn">
-        EXPLORE LEARNING
-    </a>
-
-</section>
-
-<!-- ABOUT SECTION INSIDE HOME -->
-<section class="about">
-
-    <h2>ABOUT ROBOZEN</h2>
-
-    <div class="rgb-line"></div>
-
-    <p>
-        ROBOZEN is a robotics and technology learning
-        platform created for beginners, students and
-        technology enthusiasts.
-
-        Our mission is to make robotics and electronics
-        easier to understand through simple explanations,
-        practical projects and creative learning.
-
-        Learn about Arduino, breadboards, sensors,
-        robotics and future technologies.
-
-        We believe every great innovation starts with
-        curiosity, creativity and learning.
-
-        Join ROBOZEN and explore the technology of tomorrow.
-    </p>
-
-</section>
-
-<!-- EXPLORE SECTION -->
-<section class="explore">
-
-    <h2>EXPLORE ROBOZEN</h2>
-
-    <div class="rgb-line"></div>
-
-    <div class="feature-box">
-        <h3>LEARN</h3>
         <p>
-            Discover robotics lessons, Arduino,
-            breadboards, electronics and practical projects.
+            Learn Today, Build Tomorrow!
+            Discover robotics, Arduino, sensors,
+            electronics and exciting technology projects.
         </p>
-    </div>
 
-    <div class="feature-box">
-        <h3>STORE</h3>
-        <p>
-            Explore our technology and robotics store section.
-        </p>
-    </div>
+        <a href="learn.html" class="button">Start Learning</a>
+    </main>
 
-    <div class="feature-box">
-        <h3>INNOVATION</h3>
-        <p>
-            Get inspired to create, experiment and
-            discover the future of technology.
-        </p>
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <p>© 2026 ROBOZEN. All Rights Reserved.</p>
-    <p>Learn Today, Build Tomorrow!</p>
-</footer>
-
-<!-- AUTOMATIC RGB COLOUR CHANGER -->
-<script>
-
-const colors = [
-    "#00eaff",
-    "#a000ff",
-    "#ff00cc",
-    "#00ff88",
-    "#ffb000",
-    "#ff3344"
-];
-
-let colorIndex = 0;
-
-setInterval(function() {
-
-    colorIndex = (colorIndex + 1) % colors.length;
-
-    document.documentElement.style.setProperty(
-        "--rgb",
-        colors[colorIndex]
-    );
-
-}, 1800);
-
-</script>
+    <footer>
+        <p>ROBOZEN1 © 2026 | Founded by Safwan</p>
+        <p>Learn Today, Build Tomorrow!</p>
+    </footer>
 
 </body>
 </html>
