@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROBOZEN 1</title>
+
+<title>ROBOZEN | Learn</title>
 
 <style>
 * {
@@ -15,10 +16,6 @@
 
 :root {
     --rgb: #00eaff;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
@@ -54,7 +51,6 @@ header {
     z-index: 1000;
 }
 
-/* LOGO */
 .logo {
     font-size: 27px;
     font-weight: 900;
@@ -76,10 +72,9 @@ header {
     animation: rgbMove 5s linear infinite;
 }
 
-/* MENU */
+/* NAVIGATION */
 nav {
     display: flex;
-    align-items: center;
     gap: 25px;
 }
 
@@ -89,7 +84,6 @@ nav a {
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 1px;
-    padding: 10px 0;
     transition: 0.3s;
 }
 
@@ -99,22 +93,16 @@ nav a.active {
     text-shadow: 0 0 12px var(--rgb);
 }
 
-/* HOME */
+/* HERO */
 .hero {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    padding: 85px 20px 55px;
     text-align: center;
-    padding: 50px 20px;
 }
 
 .hero h1 {
-    font-size: clamp(35px, 8vw, 68px);
+    font-size: clamp(35px, 7vw, 60px);
     font-weight: 900;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
+    letter-spacing: 3px;
 
     background: linear-gradient(
         90deg,
@@ -134,128 +122,141 @@ nav a.active {
 
 .hero h2 {
     color: var(--rgb);
-    font-size: 21px;
-    margin-bottom: 20px;
+    font-size: 20px;
+    margin-top: 20px;
 }
 
 .hero p {
     max-width: 650px;
-    color: #aaa;
-    font-size: 15px;
+    margin: 20px auto;
+    color: #999;
     line-height: 1.9;
+    font-size: 15px;
 }
 
 /* RGB LINE */
 .rgb-line {
-    width: 150px;
+    width: 140px;
     height: 3px;
-    border-radius: 10px;
     margin: 25px auto;
+    border-radius: 10px;
 
     background: linear-gradient(
         90deg,
         #00eaff,
         #a000ff,
         #ff00cc,
-        #00ff88,
-        #00eaff
+        #00ff88
     );
 
     background-size: 300%;
     animation: rgbMove 4s linear infinite;
 }
 
-/* BUTTON */
-.main-btn {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 14px 32px;
-    color: white;
-    text-decoration: none;
+/* SEARCH */
+.search-area {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 17px 20px;
     background: #101010;
-    border: 1px solid var(--rgb);
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    animation: rgbGlow 4s infinite;
+    border: 1px solid #333;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-size: 15px;
     transition: 0.3s;
 }
 
-.main-btn:hover {
-    background: var(--rgb);
-    color: black;
-    transform: translateY(-4px);
+.search-area input:focus {
+    border-color: var(--rgb);
+    box-shadow: 0 0 12px #00eaff44;
 }
 
-/* ABOUT ROBOZEN */
-.about {
-    padding: 75px 20px;
+/* LEARNING SECTION */
+.learning {
+    padding: 45px 20px 85px;
     text-align: center;
-    background: #090909;
-    border-top: 1px solid #222;
-    border-bottom: 1px solid #222;
 }
 
-.about h2 {
-    font-size: 30px;
-    color: var(--rgb);
-    margin-bottom: 20px;
+.learning h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
 }
 
-.about p {
-    max-width: 700px;
+.learning-subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* LESSON CARDS */
+.lesson-container {
+    max-width: 850px;
     margin: auto;
-    color: #aaa;
-    font-size: 15px;
-    line-height: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
 }
 
-/* EXPLORE */
-.explore {
-    padding: 65px 20px;
-    text-align: center;
-}
-
-.explore h2 {
-    font-size: 28px;
-    margin-bottom: 30px;
-}
-
-.feature-box {
-    max-width: 700px;
-    margin: 18px auto;
-    padding: 25px;
+.lesson-card {
+    display: block;
+    padding: 35px 25px;
+    text-align: left;
     background: #101010;
     border: 1px solid #252525;
     border-left: 3px solid var(--rgb);
-    border-radius: 8px;
-    text-align: left;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
     transition: 0.3s;
 }
 
-.feature-box:hover {
-    transform: translateY(-4px);
+.lesson-card:hover {
+    transform: translateY(-6px);
     border-color: var(--rgb);
+    box-shadow: 0 0 18px #00eaff33;
 }
 
-.feature-box h3 {
+.lesson-card h3 {
     color: var(--rgb);
-    margin-bottom: 12px;
+    font-size: 21px;
+    margin-bottom: 15px;
 }
 
-.feature-box p {
+.lesson-card p {
     color: #999;
     line-height: 1.8;
+    font-size: 14px;
+}
+
+.lesson-card span {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--rgb);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* NO RESULTS */
+#noResults {
+    display: none;
+    color: #888;
+    margin-top: 30px;
 }
 
 /* FOOTER */
 footer {
     padding: 25px;
     text-align: center;
-    color: #777;
-    background: #050505;
+    background: #080808;
     border-top: 1px solid #222;
+    color: #777;
     font-size: 13px;
     line-height: 2;
 }
@@ -264,7 +265,7 @@ footer {
 @media(max-width: 600px) {
     header {
         flex-direction: column;
-        gap: 18px;
+        gap: 20px;
         padding: 18px 10px;
     }
 
@@ -278,12 +279,12 @@ footer {
         font-size: 12px;
     }
 
-    .hero {
-        min-height: 70vh;
+    .lesson-container {
+        grid-template-columns: 1fr;
     }
 
-    .hero h1 {
-        letter-spacing: 2px;
+    .hero {
+        padding-top: 65px;
     }
 }
 </style>
@@ -291,108 +292,146 @@ footer {
 
 <body>
 
-<!-- MAIN NAVIGATION -->
+<!-- HEADER -->
 <header>
 
     <div class="logo">ROBOZEN</div>
 
     <nav>
-        <a href="index.html" class="active">HOME</a>
-        <a href="learn.html">LEARN</a>
+        <a href="index.html">HOME</a>
+        <a href="link.html" class="active">LEARN</a>
         <a href="store.html">STORE</a>
     </nav>
 
 </header>
 
-<!-- HOME SECTION -->
+<!-- HERO -->
 <section class="hero">
 
-    <h1>WELCOME TO ROBOZEN</h1>
+    <h1>ROBOZEN LEARN</h1>
 
     <h2>Learn Today, Build Tomorrow!</h2>
 
     <div class="rgb-line"></div>
 
     <p>
-        Explore the future of robotics, electronics
-        and innovation. Discover new technologies,
-        develop creative ideas and turn your imagination
-        into reality with ROBOZEN.
-    </p>
-
-    <a href="learn.html" class="main-btn">
-        EXPLORE LEARNING
-    </a>
-
-</section>
-
-<!-- ABOUT SECTION INSIDE HOME -->
-<section class="about">
-
-    <h2>ABOUT ROBOZEN</h2>
-
-    <div class="rgb-line"></div>
-
-    <p>
-        ROBOZEN is a robotics and technology learning
-        platform created for beginners, students and
-        technology enthusiasts.
-
-        Our mission is to make robotics and electronics
-        easier to understand through simple explanations,
-        practical projects and creative learning.
-
-        Learn about Arduino, breadboards, sensors,
-        robotics and future technologies.
-
-        We believe every great innovation starts with
-        curiosity, creativity and learning.
-
-        Join ROBOZEN and explore the technology of tomorrow.
+        Welcome to the ROBOZEN learning centre.
+        Explore robotics, electronics and technology
+        through simple lessons. Start learning,
+        develop your knowledge and build your ideas.
     </p>
 
 </section>
 
-<!-- EXPLORE SECTION -->
-<section class="explore">
+<!-- SEARCH -->
+<div class="search-area">
 
-    <h2>EXPLORE ROBOZEN</h2>
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search lessons... (Arduino, Breadboard)"
+        onkeyup="searchLessons()"
+    >
+
+</div>
+
+<!-- LEARNING -->
+<section class="learning">
+
+    <h2>EXPLORE LEARNING</h2>
 
     <div class="rgb-line"></div>
 
-    <div class="feature-box">
-        <h3>LEARN</h3>
-        <p>
-            Discover robotics lessons, Arduino,
-            breadboards, electronics and practical projects.
-        </p>
+    <p class="learning-subtitle">
+        Choose a topic and start your learning journey.
+    </p>
+
+    <div class="lesson-container" id="lessonContainer">
+
+        <!-- BREADBOARD -->
+        <a href="breadboard.html"
+           class="lesson-card"
+           data-search="breadboard electronics circuit connections">
+
+            <h3>BREADBOARD</h3>
+
+            <p>
+                Understand breadboard basics, positive
+                and negative rails, connections and
+                how electronic circuits work.
+            </p>
+
+            <span>START LEARNING →</span>
+
+        </a>
+
+        <!-- ARDUINO -->
+        <a href="arduino.html"
+           class="lesson-card"
+           data-search="arduino microcontroller programming robotics">
+
+            <h3>ARDUINO</h3>
+
+            <p>
+                Discover Arduino, its uses, basic
+                programming, components and robotics
+                applications.
+            </p>
+
+            <span>START LEARNING →</span>
+
+        </a>
+
     </div>
 
-    <div class="feature-box">
-        <h3>STORE</h3>
-        <p>
-            Explore our technology and robotics store section.
-        </p>
-    </div>
-
-    <div class="feature-box">
-        <h3>INNOVATION</h3>
-        <p>
-            Get inspired to create, experiment and
-            discover the future of technology.
-        </p>
-    </div>
+    <p id="noResults">
+        No matching lessons found. Try another search.
+    </p>
 
 </section>
 
 <!-- FOOTER -->
 <footer>
+
     <p>© 2026 ROBOZEN. All Rights Reserved.</p>
+
     <p>Learn Today, Build Tomorrow!</p>
+
 </footer>
 
-<!-- AUTOMATIC RGB COLOUR CHANGER -->
+<!-- SEARCH FUNCTION -->
 <script>
+
+function searchLessons() {
+
+    let input = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    let cards = document.querySelectorAll(".lesson-card");
+
+    let found = 0;
+
+    cards.forEach(function(card) {
+
+        let keywords = card.dataset.search.toLowerCase();
+
+        if (keywords.includes(input)) {
+            card.style.display = "block";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        found === 0 ? "block" : "none";
+
+}
+
+/* AUTOMATIC RGB COLOUR CHANGER */
 
 const colors = [
     "#00eaff",
