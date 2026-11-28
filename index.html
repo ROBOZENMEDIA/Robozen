@@ -28,7 +28,6 @@ body {
     overflow-x: hidden;
 }
 
-/* RGB ANIMATION */
 @keyframes rgbMove {
     0% { background-position: 0% 50%; }
     100% { background-position: 300% 50%; }
@@ -59,16 +58,8 @@ header {
     font-size: 27px;
     font-weight: 900;
     letter-spacing: 3px;
-
-    background: linear-gradient(
-        90deg,
-        #00eaff,
-        #a000ff,
-        #ff00cc,
-        #00ff88,
-        #00eaff
-    );
-
+    background: linear-gradient(90deg,
+        #00eaff, #a000ff, #ff00cc, #00ff88, #00eaff);
     background-size: 300%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -115,16 +106,8 @@ nav a.active {
     font-weight: 900;
     letter-spacing: 4px;
     margin-bottom: 20px;
-
-    background: linear-gradient(
-        90deg,
-        #00eaff,
-        #a000ff,
-        #ff00cc,
-        #00ff88,
-        #00eaff
-    );
-
+    background: linear-gradient(90deg,
+        #00eaff, #a000ff, #ff00cc, #00ff88, #00eaff);
     background-size: 300%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -151,16 +134,8 @@ nav a.active {
     height: 3px;
     border-radius: 10px;
     margin: 25px auto;
-
-    background: linear-gradient(
-        90deg,
-        #00eaff,
-        #a000ff,
-        #ff00cc,
-        #00ff88,
-        #00eaff
-    );
-
+    background: linear-gradient(90deg,
+        #00eaff, #a000ff, #ff00cc, #00ff88, #00eaff);
     background-size: 300%;
     animation: rgbMove 4s linear infinite;
 }
@@ -222,6 +197,7 @@ nav a.active {
     margin-bottom: 30px;
 }
 
+/* FEATURE BOX */
 .feature-box {
     display: block;
     max-width: 700px;
@@ -306,18 +282,16 @@ footer {
 
 <!-- MAIN NAVIGATION -->
 <header>
-
     <div class="logo">ROBOZEN</div>
 
     <nav>
         <a href="index.html" class="active">HOME</a>
-        <a href="link.html">LEARN</a>
+        <a href="learn.html">LEARN</a>
         <a href="store.html">STORE</a>
     </nav>
-
 </header>
 
-<!-- HOME SECTION -->
+<!-- HOME -->
 <section class="hero">
 
     <h1>WELCOME TO ROBOZEN</h1>
@@ -333,13 +307,13 @@ footer {
         into reality with ROBOZEN.
     </p>
 
-    <a href="link.html" class="main-btn">
+    <a href="learn.html" class="main-btn">
         EXPLORE LEARNING
     </a>
 
 </section>
 
-<!-- ABOUT SECTION -->
+<!-- ABOUT -->
 <section class="about">
 
     <h2>ABOUT ROBOZEN</h2>
@@ -366,16 +340,15 @@ footer {
 
 </section>
 
-<!-- EXPLORE SECTION -->
+<!-- EXPLORE -->
 <section class="explore">
 
     <h2>EXPLORE ROBOZEN</h2>
 
     <div class="rgb-line"></div>
 
-    <!-- LEARN -->
-    <a href="link.html" class="feature-box">
-
+    <!-- LEARN CARD -->
+    <a href="learn.html" class="feature-box">
         <h3>LEARN</h3>
 
         <p>
@@ -386,12 +359,10 @@ footer {
         <span class="feature-link">
             EXPLORE LEARNING →
         </span>
-
     </a>
 
-    <!-- STORE -->
+    <!-- STORE CARD -->
     <a href="store.html" class="feature-box">
-
         <h3>STORE</h3>
 
         <p>
@@ -401,19 +372,16 @@ footer {
         <span class="feature-link">
             VISIT STORE →
         </span>
-
     </a>
 
     <!-- INNOVATION -->
     <div class="feature-box">
-
         <h3>INNOVATION</h3>
 
         <p>
             Get inspired to create, experiment and
             discover the future of technology.
         </p>
-
     </div>
 
 </section>
@@ -426,7 +394,6 @@ footer {
 
 <!-- AUTOMATIC RGB COLOUR CHANGER -->
 <script>
-
 const colors = [
     "#00eaff",
     "#a000ff",
@@ -439,16 +406,13 @@ const colors = [
 let colorIndex = 0;
 
 setInterval(function() {
-
     colorIndex = (colorIndex + 1) % colors.length;
 
     document.documentElement.style.setProperty(
         "--rgb",
         colors[colorIndex]
     );
-
 }, 1800);
-
 </script>
 
 </body>
