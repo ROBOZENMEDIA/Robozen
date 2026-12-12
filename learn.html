@@ -1,40 +1,83 @@
 
-<div class="robotics-container">
-    <a href="link.html" class="robotics-btn">
-        ROBOTICS <span>→</span>
-    </a>
+<div class="robozen-section">
+
+    <div class="robozen-watermark">ROBOZEN</div>
+
+    <div class="buttons-container">
+        <a href="link.html" class="premium-btn">
+            ROBOTICS <span>→</span>
+        </a>
+
+        <a href="wifi.html" class="premium-btn">
+            WI-FI <span>→</span>
+        </a>
+    </div>
+
 </div>
 
 <style>
-.robotics-container {
+.robozen-section {
+    position: relative;
+    overflow: hidden;
+    background: #050505;
+    padding: 35px 15px;
+    border-radius: 12px;
+}
+
+.robozen-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(35px, 12vw, 75px);
+    font-weight: 900;
+    letter-spacing: 7px;
+    color: rgba(0, 217, 255, 0.07);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.buttons-container {
+    position: relative;
+    z-index: 1;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.premium-btn {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     width: 100%;
-    padding: 35px 15px;
-}
-
-.robotics-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-    padding: 15px 35px;
-    background: #111;
+    max-width: 320px;
+    padding: 16px 24px;
+    background: #090909;
     color: white;
-    border: 1px solid #333;
-    border-radius: 8px;
+    border: 1px solid #303030;
+    border-radius: 9px;
     text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
     letter-spacing: 1.5px;
-    transition: 0.3s;
+    box-sizing: border-box;
+    transition: 0.3s ease;
 }
 
-.robotics-btn:hover {
+.premium-btn span {
+    color: #00d9ff;
+    font-size: 20px;
+}
+
+.premium-btn:hover {
     background: #00d9ff;
-    color: #000;
+    color: black;
     border-color: #00d9ff;
+    box-shadow: 0 0 20px #00d9ff66;
+}
+
+.premium-btn:hover span {
+    color: black;
 }
 </style>
-
