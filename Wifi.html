@@ -1,1 +1,301 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn how Wi-Fi sensing can detect human movement by analysing changes in wireless signals. Explore this technology with ROBOZEN.">
+<meta name="author" content="Safwan">
+<title>Wi-Fi Movement Detection | ROBOZEN</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #03060c;
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    padding: 22px 8%;
+    border-bottom: 1px solid #142b40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #00cfff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #008cff;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 65px;
+    background: radial-gradient(ellipse at center, #092441 0%, #03060c 65%);
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #00cfff;
+    text-shadow: 0 0 20px #0077ff;
+}
+
+.hero p {
+    color: #b8c8d8;
+    max-width: 650px;
+    margin: auto;
+}
+
+.signal {
+    margin: 40px auto 0;
+    width: 160px;
+    height: 100px;
+    position: relative;
+}
+
+.signal span {
+    position: absolute;
+    border: 3px solid #00cfff;
+    border-bottom: none;
+    border-radius: 100px 100px 0 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: pulse 2s infinite;
+}
+
+.signal span:nth-child(1) {
+    width: 45px;
+    height: 25px;
+    bottom: 0;
+}
+
+.signal span:nth-child(2) {
+    width: 90px;
+    height: 55px;
+    bottom: 0;
+    animation-delay: .3s;
+}
+
+.signal span:nth-child(3) {
+    width: 140px;
+    height: 85px;
+    bottom: 0;
+    animation-delay: .6s;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: .4; }
+    50% { opacity: 1; }
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 45px 22px;
+}
+
+.section {
+    background: #080f19;
+    border: 1px solid #12334c;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 20px #00182b;
+}
+
+h2 {
+    color: #00cfff;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+p {
+    color: #c3d0dc;
+    margin-bottom: 12px;
+}
+
+.highlight {
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.step {
+    background: #0c1c2b;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #164565;
+}
+
+.step h3 {
+    color: #00cfff;
+    margin-bottom: 8px;
+}
+
+.notice {
+    border-left: 4px solid #00cfff;
+    padding: 15px;
+    background: #091b29;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid #12334c;
+    color: #8095a8;
+}
+
+footer span {
+    color: #00cfff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ROBOZEN</div>
+    <a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+    <h1>Can Wi-Fi Detect<br><span>Human Movement?</span></h1>
+    <p>
+        Discover how wireless signals can help detect movement
+        without using a traditional camera.
+    </p>
+
+    <div class="signal">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="section">
+        <h2>What Is Wi-Fi Sensing?</h2>
+        <p>
+            Wi-Fi sensing is an emerging technology that analyses
+            changes in wireless signals to detect movement and
+            activity in an environment.
+        </p>
+        <p>
+            Wi-Fi signals travel through a room. When a person moves,
+            their body can affect the signals travelling around them.
+            Specialised systems can analyse these changes.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>How Does It Work?</h2>
+        <div class="steps">
+
+            <div class="step">
+                <h3>01. Wi-Fi Signals</h3>
+                <p>
+                    A Wi-Fi transmitter sends wireless signals
+                    through the surrounding environment.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>02. Movement</h3>
+                <p>
+                    When a person moves, the wireless signal
+                    patterns can change.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>03. Signal Analysis</h3>
+                <p>
+                    A specialised receiver and software analyse
+                    changes in the received signals.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>04. Movement Detection</h3>
+                <p>
+                    The system may identify movement or activity
+                    based on those signal changes.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Does It Need a Camera?</h2>
+        <p>
+            Wi-Fi sensing can detect certain types of movement
+            without relying on a traditional camera.
+        </p>
+        <p>
+            However, it needs compatible hardware, specialised
+            software and signal analysis. It does not mean every
+            ordinary Wi-Fi router can automatically see people.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>Where Can It Be Used?</h2>
+        <p><span class="highlight">Smart Homes:</span>
+        Detecting activity in rooms.</p>
+        <p><span class="highlight">Smart Buildings:</span>
+        Understanding room occupancy.</p>
+        <p><span class="highlight">Research:</span>
+        Studying movement through wireless signals.</p>
+        <p><span class="highlight">Connected Devices:</span>
+        Exploring new ways for devices to understand their surroundings.</p>
+    </section>
+
+    <section class="section">
+        <h2>Important Fact</h2>
+        <div class="notice">
+            Wi-Fi sensing analyses wireless signal changes.
+            Its accuracy depends on the hardware, environment
+            and technology being used. Privacy and consent
+            are important when deploying these systems.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Explore Technology. Discover Tomorrow.</p>
+    <p><span>ROBOZEN</span> | Founded by Safwan</p>
+</footer>
+
+</body>
+</html>
+
