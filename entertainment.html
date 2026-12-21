@@ -5,243 +5,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ROBOZEN ENTERTAINMENT | Open World</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;overflow:hidden;background:#02050b;
- color:white;font-family:Arial,sans-serif;
-}
+body{margin:0;background:#030914;color:white;font-family:Arial;overflow:hidden}
+button{background:#071d30;color:white;border:1px solid #00dfff;border-radius:9px;padding:9px;font-weight:bold;font-size:11px}
+button:active{background:#087a9b}
 canvas{display:block;touch-action:none}
-#topbar{
- position:absolute;top:10px;left:12px;right:12px;
- display:flex;justify-content:space-between;
- align-items:center;pointer-events:none;z-index:5;
-}
-.logo{
- font-weight:900;letter-spacing:3px;font-size:20px;
- color:#00eaff;text-shadow:0 0 15px #00eaff;
-}
-.panel{
- background:rgba(3,12,25,.9);
- border:1px solid #00dfff88;
- padding:10px;border-radius:12px;
-}
-#controls{
- position:absolute;bottom:12px;right:10px;
- display:flex;flex-direction:column;align-items:flex-end;
- gap:7px;z-index:8;
-}
-.control-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.gamebtn{
- background:#071728ee;color:white;
- border:1px solid #00dfff;
- padding:11px 12px;border-radius:10px;
- font-size:11px;font-weight:bold;
- box-shadow:0 0 12px #00dfff33;
-}
-.gamebtn:active{background:#006c89}
-#joystick{
- position:absolute;left:18px;bottom:24px;
- width:125px;height:125px;border-radius:50%;
- background:#00cfff18;border:2px solid #00dfff;
- box-shadow:0 0 20px #00dfff33;
- z-index:10;touch-action:none;
-}
-#stick{
- position:absolute;left:36px;top:36px;
- width:49px;height:49px;border-radius:50%;
- background:linear-gradient(135deg,#00eaff,#1265bb);
- border:2px solid white;
- box-shadow:0 0 15px #00dfff;
- pointer-events:none;
-}
-#lookHint{
- position:absolute;left:50%;bottom:165px;
- transform:translateX(-50%);
- color:#00eaff;font-size:10px;
- letter-spacing:1px;z-index:5;
- pointer-events:none;
-}
-#message{
- position:absolute;top:65px;left:50%;
- transform:translateX(-50%);
- background:#071727ee;border:1px solid #00eaff;
- border-radius:12px;padding:12px 16px;
- width:max-content;max-width:85%;
- text-align:center;display:none;z-index:20;
-}
-#dialogue{
- position:absolute;left:50%;bottom:155px;
- transform:translateX(-50%);
- width:min(340px,85%);
- padding:15px;background:#071525f5;
- border:1px solid #00eaff;border-radius:14px;
- text-align:center;display:none;z-index:30;
-}
-#settings{
- position:absolute;top:55px;right:10px;
- width:160px;font-size:11px;z-index:10;
-}
-#settings input{width:100%}
-#modeLabel{
- position:absolute;top:65px;left:12px;
- font-size:10px;color:#00eaff;z-index:5;
-}
-#exitMarket{display:none}
-#shopLabel{
- position:absolute;top:43%;left:50%;
- transform:translate(-50%,-50%);
- padding:12px;background:#061525ed;
- border:1px solid #00eaff;border-radius:10px;
- display:none;z-index:10;
-}
+#top{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:5;pointer-events:none;font-weight:bold}
+.logo{font-size:20px;letter-spacing:3px;color:#00eaff}
+#stats,#mission{position:absolute;top:48px;left:10px;background:#061523ed;border:1px solid #00dfff66;border-radius:9px;padding:9px;font-size:11px;line-height:1.8;z-index:5}
+#mission{top:158px;max-width:190px;display:none}
+#controls{position:absolute;bottom:12px;right:10px;z-index:8;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.line{display:flex;gap:5px}
+#joy{position:absolute;bottom:20px;left:15px;width:115px;height:115px;border:2px solid #00dfff;border-radius:50%;background:#00dfff20;z-index:8;touch-action:none}
+#knob{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#00cfff;border:2px solid white}
+#message{display:none;position:absolute;top:115px;left:50%;transform:translateX(-50%);z-index:20;background:#061523;border:1px solid #00dfff;padding:12px;border-radius:10px;text-align:center;width:85%}
+#dialog{display:none;position:absolute;bottom:145px;left:50%;transform:translateX(-50%);width:88%;max-width:370px;background:#071829;border:1px solid #00dfff;border-radius:13px;padding:14px;text-align:center;z-index:30}
+#dialog p{font-size:13px;line-height:1.5}
+#dialogButtons{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#map,#panel{display:none;position:absolute;inset:0;z-index:50;background:#030b17;padding:15px;overflow:auto}
+#map canvas{width:min(95vw,500px);height:auto;aspect-ratio:1;margin:10px auto;border:1px solid #00dfff;border-radius:10px}
+#map input{width:65%;padding:10px;background:#102235;color:white;border:1px solid #00dfff;border-radius:8px}
+#panel{z-index:60}
+#panelContent{max-width:500px;margin:20px auto;background:#071829;border:1px solid #00dfff;border-radius:14px;padding:18px}
+#panelContent h2{color:#00eaff}
+#panelContent p{line-height:1.6;font-size:14px}
+#panelContent button{margin:4px}
+#closePanel{float:right}
+#settings{position:absolute;top:110px;right:10px;z-index:7;background:#061523ed;padding:8px;border-radius:8px;font-size:10px}
+#settings input{width:90px}
+#quality{position:absolute;top:165px;right:10px;z-index:7;background:#061523ed;padding:6px;border-radius:8px;font-size:10px}
+#quality select{background:#102235;color:white;border:1px solid #00dfff;padding:4px}
 @media(max-width:600px){
- #joystick{width:115px;height:115px}
- #stick{left:31px;top:31px}
- .gamebtn{padding:9px;font-size:10px}
- #controls{max-width:65%}
- #settings{width:130px}
+ button{padding:8px;font-size:9px}
+ #controls{max-width:70%}
+ #stats{font-size:10px}
 }
 </style>
 </head>
-
 <body>
 
-<div id="topbar">
+<div id="top">
  <div class="logo">ROBOZEN</div>
- <div class="panel">OPEN WORLD</div>
+ <div>OPEN WORLD 4D EXPERIENCE</div>
 </div>
 
-<div id="modeLabel">MODE: CITY EXPLORATION</div>
-<div id="message"></div>
-<div id="shopLabel">ROBOZEN PHONE MARKET</div>
-
-<div id="settings" class="panel">
- <b>MOVEMENT SENSITIVITY</b>
- <input id="sensitivity" type="range" min="0.5" max="2.5" step=".1" value="1">
- <div id="sensitivityValue">1.0</div>
- <button class="gamebtn" onclick="toggleSettings()">HIDE</button>
+<div id="stats">
+ COINS: <b id="coins">500</b><br>
+ LEARNING POINTS: <b id="points">0</b><br>
+ HUNGER: <b id="hunger">100</b>%<br>
+ SCHOOL: <b id="school">NOT ENROLLED</b><br>
+ VEHICLE: <b id="vehicle">ON FOOT</b>
 </div>
 
-<div id="dialogue">
- <b id="npcName">NPC</b>
- <p id="npcText">Hello!</p>
- <button class="gamebtn" onclick="closeDialogue()">CLOSE</button>
+<div id="mission">
+ <b>ACTIVE MISSION</b>
+ <div id="missionText">Explore the city.</div>
 </div>
 
-<div id="lookHint">DRAG RIGHT SIDE TO LOOK</div>
-
-<div id="joystick">
- <div id="stick"></div>
+<div id="settings">
+ LOOK SENSITIVITY<br>
+ <input type="range" id="sensitivity" min=".4" max="2.5" step=".1" value="1">
 </div>
+
+<div id="quality">
+ GRAPHICS
+ <select id="qualitySelect" onchange="setQuality(this.value)">
+  <option value="low">LOW</option>
+  <option value="medium" selected>MEDIUM</option>
+  <option value="high">HIGH</option>
+ </select>
+</div>
+
+<div id="joy"><div id="knob"></div></div>
 
 <div id="controls">
- <div class="control-row">
-  <button class="gamebtn" onclick="setMode('city')">CITY</button>
-  <button class="gamebtn" onclick="setMode('police')">POLICE MODE</button>
+ <div class="line">
+  <button onclick="openMap()">MAP</button>
+  <button onclick="interact()">INTERACT</button>
  </div>
- <div class="control-row">
-  <button class="gamebtn" onclick="interact()">TALK / ENTER</button>
-  <button class="gamebtn" id="exitMarket" onclick="exitMarket()">EXIT MARKET</button>
+ <div class="line">
+  <button onclick="drive()">DRIVE / EXIT</button>
+  <button onclick="openProfile()">PROFILE</button>
  </div>
- <div class="control-row">
-  <button class="gamebtn" onclick="goHome()">HOME</button>
+ <div class="line">
+  <button onclick="friendly()">GREET NPC</button>
+  <button onclick="setMode()">POLICE TAG</button>
+ </div>
+ <div class="line">
+  <button onclick="boardBus()">BOARD BUS / EXIT</button>
+  <button onclick="openMarket()">MARKET</button>
+ </div>
+ <div class="line">
+  <button onclick="openHome()">HOME</button>
+  <button onclick="toggleWeather()">WEATHER</button>
+ </div>
+</div>
+
+<div id="message"></div>
+<div id="dialog">
+ <b id="dialogTitle">NPC</b>
+ <p id="dialogText"></p>
+ <div id="dialogButtons"></div>
+ <button onclick="closeDialog()">CLOSE</button>
+</div>
+
+<div id="map">
+ <h2 style="color:#00eaff">ROBOZEN CITY MAP</h2>
+ <input id="search" placeholder="Search location">
+ <button onclick="searchPlace()">GO</button>
+ <canvas id="mapCanvas" width="500" height="500"></canvas>
+ <p id="mapInfo">Select a location to travel.</p>
+ <button onclick="closeMap()">CLOSE MAP</button>
+</div>
+
+<div id="panel">
+ <div id="panelContent">
+  <button id="closePanel" onclick="closePanel()">CLOSE</button>
+  <h2 id="panelTitle">ROBOZEN</h2>
+  <div id="panelBody"></div>
  </div>
 </div>
 
 <script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
- }
-}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
 </script>
 
 <script type="module">
 import * as THREE from "three";
 
-/* ---------------- WORLD SETUP ---------------- */
-
+/* WORLD */
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x07111d);
-scene.fog=new THREE.Fog(0x07111d,65,220);
+scene.background=new THREE.Color(0x071321);
+scene.fog=new THREE.Fog(0x071321,100,260);
 
-const camera=new THREE.PerspectiveCamera(
- 65,innerWidth/innerHeight,.1,600
-);
-
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,600);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0x9acbff,0x263344,2));
-
+scene.add(new THREE.HemisphereLight(0xc9e8ff,0x243448,2));
 const sun=new THREE.DirectionalLight(0xffffff,2.2);
-sun.position.set(40,65,30);
+sun.position.set(30,70,30);
 sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
 scene.add(sun);
 
-const material=(color,roughness=.8)=>new THREE.MeshStandardMaterial({
- color,roughness
-});
-
-/* ---------------- CITY GROUND ---------------- */
+const material=c=>new THREE.MeshStandardMaterial({color:c});
 
 const ground=new THREE.Mesh(
  new THREE.PlaneGeometry(400,400),
- material(0x304438)
+ material(0x31513e)
 );
 ground.rotation.x=-Math.PI/2;
 ground.receiveShadow=true;
 scene.add(ground);
 
-/* ---------------- ROADS ---------------- */
-
 function road(x,z,w,d){
  const r=new THREE.Mesh(
-  new THREE.BoxGeometry(w,.12,d),
-  material(0x171d27)
+  new THREE.BoxGeometry(w,.1,d),
+  material(0x1a202a)
  );
- r.position.set(x,.06,z);
+ r.position.set(x,.05,z);
+ r.receiveShadow=true;
  scene.add(r);
 
- if(w>d){
-  for(let p=-w/2+3;p<w/2;p+=7){
+ // Road lane markings
+ if(d>10){
+  for(let a=-w/2+5;a<w/2-5;a+=12){
    const line=new THREE.Mesh(
-    new THREE.BoxGeometry(3,.03,.12),
-    material(0xd6d6d6)
+    new THREE.BoxGeometry(4,.025,.18),
+    material(0xd8d8b0)
    );
-   line.position.set(x+p,.14,z);
+   line.position.set(x+a,.12,z);
+   scene.add(line);
+  }
+ }else{
+  for(let a=-d/2+5;a<d/2-5;a+=12){
+   const line=new THREE.Mesh(
+    new THREE.BoxGeometry(.18,.025,4),
+    material(0xd8d8b0)
+   );
+   line.position.set(x,.12,z+a);
    scene.add(line);
   }
  }
 }
+
 road(0,0,400,12);
 road(0,0,12,400);
-road(45,35,110,9);
-road(-50,-40,110,9);
-road(80,-50,100,9);
-road(-85,55,100,9);
+road(50,40,100,9);
+road(-55,-40,110,9);
+road(90,-50,90,9);
+road(-85,60,100,9);
 
-/* ---------------- BUILDINGS ---------------- */
+/* PLACES */
+const places={
+ "Phone Market":{x:-12,z:12,type:"market"},
+ "School":{x:75,z:-35,type:"school"},
+ "Arduino Centre":{x:20,z:25,type:"arduino"},
+ "Robotics Centre":{x:-35,z:-10,type:"robotics"},
+ "Sensors Centre":{x:45,z:50,type:"sensors"},
+ "Mall":{x:-85,z:25,type:"mall"},
+ "Hospital":{x:95,z:30,type:"hospital"},
+ "Restaurant":{x:10,z:-65,type:"food"},
+ "Bus Stop":{x:15,z:35,type:"bus"},
+ "Hotel":{x:0,z:100,type:"hotel"},
+ "Green Valley":{x:-90,z:-75,type:"park"}
+};
 
-function building(x,z,w,h,d,color=0x263a54){
+function building(name,x,z,w,h,d,color){
  const g=new THREE.Group();
-
  const body=new THREE.Mesh(
   new THREE.BoxGeometry(w,h,d),material(color)
  );
  body.position.y=h/2;
  body.castShadow=true;
+ body.receiveShadow=true;
  g.add(body);
 
  const roof=new THREE.Mesh(
-  new THREE.BoxGeometry(w+.4,.5,d+.4),
-  material(0x07111c)
+  new THREE.BoxGeometry(w+.5,.5,d+.5),material(0x08111d)
  );
  roof.position.y=h+.2;
  g.add(roof);
@@ -249,791 +239,982 @@ function building(x,z,w,h,d,color=0x263a54){
  for(let y=2;y<h-1;y+=3){
   for(let xx=-w/2+1;xx<w/2;xx+=3){
    const win=new THREE.Mesh(
-    new THREE.BoxGeometry(1.1,1.3,.08),
+    new THREE.BoxGeometry(1.1,1.2,.08),
     new THREE.MeshStandardMaterial({
-     color:0x00cfff,emissive:0x003344
+     color:0x00cfff,
+     emissive:0x003344
     })
    );
    win.position.set(xx,y,d/2+.05);
    g.add(win);
   }
  }
-
- g.position.set(x,0,z);
- scene.add(g);
- return g;
-}
-
-function sign(text,x,z,color=0x00dfff){
- const g=new THREE.Group();
- const board=new THREE.Mesh(
-  new THREE.BoxGeometry(12,2,.3),
-  new THREE.MeshStandardMaterial({
-   color:0x071523,emissive:color,
-   emissiveIntensity:.3
-  })
- );
- board.position.y=5;
- g.add(board);
- g.position.set(x,0,z);
- scene.add(g);
- return g;
-}
-
-/* MAIN CITY */
-building(20,-25,13,16,12,0x233d5b);
-building(40,-35,14,20,12,0x293c50);
-building(-25,25,14,12,12,0x34435a);
-building(-45,-25,15,18,13,0x263b55);
-building(65,10,15,15,13,0x293c50);
-building(-65,40,17,14,15,0x25384b);
-building(70,55,18,23,14,0x263a55);
-building(-75,-55,17,16,15,0x2b4055);
-building(5,65,16,14,14,0x30435b);
-
-/* EXTRA LOCATIONS */
-building(-85,25,22,18,18,0x344c70);
-sign("ROBOZEN MALL",-85,15);
-
-building(95,30,20,14,18,0x344e56);
-sign("HOSPITAL",95,20);
-
-building(-90,-75,22,12,18,0x315b43);
-sign("GREEN VALLEY",-90,-85);
-
-building(100,-70,22,16,18,0x46556b);
-sign("AIRPORT CITY",100,-80);
-
-building(0,100,25,18,20,0x344d66);
-sign("ROBOZEN HOTEL",0,88);
-
-building(20,25,12,10,12,0x12445a);
-sign("ARDUINO CENTRE",20,18);
-
-building(-35,-10,12,10,12,0x164c50);
-sign("ROBOTICS CENTRE",-35,-17);
-
-building(45,50,12,10,12,0x294b65);
-sign("SENSORS CENTRE",45,43);
-
-/* ---------------- TREES ---------------- */
-
-function tree(x,z){
- const g=new THREE.Group();
-
- const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.3,.4,3,8),
-  material(0x765035)
- );
- trunk.position.y=1.5;
- g.add(trunk);
-
- const leaves=new THREE.Mesh(
-  new THREE.SphereGeometry(1.8,10,8),
-  material(0x167b50)
- );
- leaves.position.y=4;
- g.add(leaves);
-
  g.position.set(x,0,z);
  scene.add(g);
 }
 
-for(let i=0;i<55;i++){
- tree((Math.random()-.5)*180,(Math.random()-.5)*180);
+for(const [name,p] of Object.entries(places)){
+ if(name==="Phone Market")continue;
+ const c=p.type==="school"?0x244b72:
+ p.type==="arduino"?0x155b61:
+ p.type==="robotics"?0x24546a:
+ p.type==="sensors"?0x31516e:0x34455b;
+ building(name,p.x,p.z,15,12,13,c);
 }
 
-/* ---------------- PLAYER MODEL ---------------- */
+/* MARKET INTERIOR */
+const marketX=-12,marketZ=12;
+const marketGroup=new THREE.Group();
+scene.add(marketGroup);
 
-function character(color=0x168cff){
+function marketBox(w,h,d,x,y,z,color){
+ const m=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  new THREE.MeshStandardMaterial({color,roughness:.7})
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ marketGroup.add(m);
+ return m;
+}
+
+marketBox(16,.3,16,0,.15,0,0x263b4c);
+marketBox(16,8,.5,0,4,-8,0x16364b);
+marketBox(.5,8,16,-8,4,0,0x16364b);
+marketBox(.5,8,16,8,4,0,0x16364b);
+marketBox(5,8,.5,-5.5,4,8,0x16364b);
+marketBox(5,8,.5,5.5,4,8,0x16364b);
+
+const glassMaterial=new THREE.MeshStandardMaterial({
+ color:0x39dfff,
+ transparent:true,
+ opacity:.45,
+ metalness:.4,
+ roughness:.2
+});
+
+const marketDoorLeft=new THREE.Mesh(
+ new THREE.BoxGeometry(3,5,.2),glassMaterial
+);
+marketDoorLeft.position.set(-1.5,2.7,8);
+marketGroup.add(marketDoorLeft);
+
+const marketDoorRight=new THREE.Mesh(
+ new THREE.BoxGeometry(3,5,.2),glassMaterial
+);
+marketDoorRight.position.set(1.5,2.7,8);
+marketGroup.add(marketDoorRight);
+
+for(let row=0;row<3;row++){
+ const z=-4+row*4;
+ marketBox(1,2.5,2,-5,1.4,z,0x102b40);
+ for(let i=0;i<3;i++){
+  marketBox(.6,1.1,.15,-5,3,z-0.6+i*.6,
+   [0x00dfff,0x9b63dd,0x18e0a0][i]);
+ }
+}
+
+marketBox(4,1.2,1.5,4,.7,-5,0x071827);
+marketBox(1,.3,.7,4,1.5,-5,0x00dfff);
+
+for(let x=-5;x<=5;x+=5){
+ const light=new THREE.PointLight(0x48dfff,1.5,12);
+ light.position.set(x,6,0);
+ marketGroup.add(light);
+}
+marketGroup.position.set(marketX,0,marketZ);
+
+let marketOpen=false;
+function updateMarketDoor(){
+ const distance=Math.hypot(
+  player.position.x-marketX,
+  player.position.z-(marketZ+10)
+ );
+ const shouldOpen=distance<6;
+ marketOpen=shouldOpen;
+ const offset=marketOpen?2.5:0;
+ marketDoorLeft.position.x=THREE.MathUtils.lerp(
+  marketDoorLeft.position.x,-1.5-offset,.15
+ );
+ marketDoorRight.position.x=THREE.MathUtils.lerp(
+  marketDoorRight.position.x,1.5+offset,.15
+ );
+}
+
+/* PLAYER */
+function makePerson(color=0x168bff){
  const g=new THREE.Group();
-
- const skin=material(0xd7a078);
  const shirt=material(color);
- const pants=material(0x172438);
- const shoes=material(0x080d16);
+ const skin=material(0xd6a078);
 
  const body=new THREE.Mesh(
-  new THREE.BoxGeometry(1,1.5,.55),shirt
+  new THREE.BoxGeometry(1,1.4,.55),shirt
  );
- body.position.y=2.25;
+ body.position.y=2.2;
+ body.castShadow=true;
  g.add(body);
 
  const head=new THREE.Mesh(
-  new THREE.SphereGeometry(.43,16,12),skin
+  new THREE.SphereGeometry(.4,14,12),skin
  );
- head.position.y=3.35;
+ head.position.y=3.2;
  g.add(head);
 
  const hair=new THREE.Mesh(
-  new THREE.SphereGeometry(.44,12,8),
-  material(0x17120f)
+  new THREE.SphereGeometry(.41,12,8,0,Math.PI*2,0,Math.PI/2),
+  material(0x19130f)
  );
- hair.scale.set(1,.5,1);
- hair.position.y=3.63;
+ hair.position.y=3.35;
  g.add(hair);
 
+ const legs=[];
  const arms=[];
- for(const side of [-1,1]){
-  const arm=new THREE.Mesh(
-   new THREE.BoxGeometry(.28,1.15,.3),shirt
+ for(const s of [-1,1]){
+  const leg=new THREE.Mesh(
+   new THREE.BoxGeometry(.4,1.1,.4),material(0x17263b)
   );
-  arm.position.set(side*.7,2.3,0);
+  leg.position.set(s*.27,1.1,0);
+  g.add(leg);
+  legs.push(leg);
+
+  const arm=new THREE.Mesh(
+   new THREE.BoxGeometry(.3,1.1,.3),skin
+  );
+  arm.position.set(s*.7,2.25,0);
   g.add(arm);
   arms.push(arm);
  }
-
- const legs=[];
- for(const side of [-1,1]){
-  const leg=new THREE.Group();
-
-  const part=new THREE.Mesh(
-   new THREE.BoxGeometry(.4,1.1,.42),pants
-  );
-  part.position.y=-.5;
-  leg.add(part);
-
-  const shoe=new THREE.Mesh(
-   new THREE.BoxGeometry(.43,.23,.65),shoes
-  );
-  shoe.position.set(0,-1.08,.1);
-  leg.add(shoe);
-
-  leg.position.set(side*.27,1.55,0);
-  g.add(leg);
-  legs.push(leg);
- }
-
  g.userData={legs,arms};
  return g;
 }
 
-const player=character();
+const player=makePerson();
 scene.add(player);
 player.position.set(0,0,8);
 
-/* ---------------- NPC SYSTEM ---------------- */
-
 const npcs=[];
-const names=[
- "Alex","Daniel","Ryan","Maya","Sara","Noah",
- "Ayaan","Zara","Adam","Lina","David","Emma",
- "Leo","Mia","Arun","Riya","Sam","Nina",
- "Shopkeeper","Police Officer","Engineer","Student",
- "Teacher","Conductor","Doctor","Driver",
- "Customer","Security","Scientist","Visitor"
-];
-
-const conversations=[
- "Welcome to ROBOZEN CITY!",
- "Have you visited the technology park?",
- "I am going to the phone market.",
- "The robotics centre is amazing!",
- "Do you like exploring this city?",
- "There are many places to discover here.",
- "Welcome! Have a great day.",
- "You can learn Arduino at the learning centre.",
- "The public bus stop is nearby.",
- "Our school has a robotics club!"
-];
-
-function createNPC(index,x,z,color){
- const npc=character(color||[
-  0xe44c59,0x22aaff,0x9c60dc,0xe7a92b,
-  0x19a875,0xe6e6e6
- ][index%6]);
-
- npc.scale.setScalar(.85);
- npc.position.set(x,0,z);
- npc.userData.npcName=names[index%names.length];
- npc.userData.isPolice=false;
- npc.userData.isConductor=false;
- npc.userData.isShopkeeper=false;
-
- npc.userData.dialogue=conversations[index%conversations.length];
- npc.userData.target=new THREE.Vector3(
-  x+(Math.random()-.5)*18,
-  0,
-  z+(Math.random()-.5)*18
- );
-
- scene.add(npc);
- npcs.push(npc);
- return npc;
+function addNPC(name,x,z,role="resident",color=0xd34c69){
+ const n=makePerson(color);
+ n.position.set(x,0,z);
+ n.userData.name=name;
+ n.userData.role=role;
+ scene.add(n);
+ npcs.push(n);
+ return n;
 }
 
-for(let i=0;i<30;i++){
- createNPC(
-  i,
-  (Math.random()-.5)*110,
-  (Math.random()-.5)*110
- );
+addNPC("Mr. Rahim",-12,17,"shopkeeper",0x13a6a0);
+addNPC("School Principal",75,-24,"principal",0x9b63dd);
+addNPC("Arduino Instructor",20,33,"arduino",0x1a9b6c);
+addNPC("Robotics Instructor",-35,-2,"robotics",0x2388bc);
+addNPC("Sensors Instructor",45,58,"sensors",0xb27a27);
+addNPC("Restaurant Owner",10,-58,"restaurant",0xc47a33);
+addNPC("Bus Conductor",22,35,"conductor",0x228b55);
+
+for(let i=0;i<24;i++){
+ addNPC("City Resident "+(i+1),
+ (Math.random()-.5)*130,
+ (Math.random()-.5)*130,
+ "resident",0x7777bb+Math.floor(Math.random()*0x333333));
 }
 
-/* ---------------- SHOPKEEPER ---------------- */
-
-const shopkeeper=createNPC(18,-10,10,0x11bb88);
-shopkeeper.userData.isShopkeeper=true;
-shopkeeper.userData.npcName="Phone Shopkeeper";
-shopkeeper.userData.dialogue="Welcome! Have a look at our phones.";
-
-/* ---------------- POLICE NPC ---------------- */
-
-const police=createNPC(19,15,15,0x183dff);
-police.userData.isPolice=true;
-police.userData.npcName="Police Officer";
-
-/* ---------------- SCHOOL ---------------- */
-
-building(75,-35,25,13,20,0x28618b);
-sign("ROBOZEN PUBLIC SCHOOL",75,-47);
-
-const schoolDoor=new THREE.Mesh(
- new THREE.BoxGeometry(3,4,.3),
- material(0x101c2b)
-);
-schoolDoor.position.set(75,2,-24.8);
-scene.add(schoolDoor);
-
-const students=[];
-for(let i=0;i<7;i++){
- const student=createNPC(
-  i,
-  65+i*3,
-  -17,
-  0xe7e7e7
- );
- student.userData.npcName="Student";
- students.push(student);
+/* HOMES */
+const homes=[];
+for(let i=0;i<6;i++){
+ const x=-65+i*25,z=90;
+ building("HOME",x,z,10,7,10,0x65504a);
+ homes.push(addNPC("Home Resident "+(i+1),x,z+7,"home",0xc58b62));
 }
 
-const teacher=createNPC(12,75,-18,0x8d57d8);
-teacher.userData.npcName="School Teacher";
-
-/* ---------------- PUBLIC BUS AND CARS ---------------- */
-
-function createVehicle(x,z,color,bus=false){
- const group=new THREE.Group();
-
- const length=bus?12:5;
- const width=bus?3:2.5;
+/* VEHICLES */
+function createCar(x,z,color,busVehicle=false){
+ const g=new THREE.Group();
+ const length=busVehicle?12:5;
+ const width=busVehicle?3:2.5;
 
  const body=new THREE.Mesh(
-  new THREE.BoxGeometry(width,bus?3.5:1.5,length),
+  new THREE.BoxGeometry(width,busVehicle?3:1.4,length),
   material(color)
  );
- body.position.y=bus?2:1.1;
- group.add(body);
+ body.position.y=busVehicle?2:1;
+ body.castShadow=true;
+ g.add(body);
 
  const glass=new THREE.Mesh(
-  new THREE.BoxGeometry(width+.05,bus?1.3:.7,length*.75),
+  new THREE.BoxGeometry(width+.05,1,length*.7),
   new THREE.MeshStandardMaterial({
-   color:0x82dfff,
-   transparent:true,
-   opacity:.65,
-   metalness:.3
+   color:0x70dfff,transparent:true,opacity:.7
   })
  );
- glass.position.y=bus?3.05:1.9;
- group.add(glass);
+ glass.position.y=busVehicle?3:1.9;
+ g.add(glass);
 
- for(const side of [-1,1]){
-  for(const end of [-1,1]){
+ for(const s of [-1,1]){
+  for(const e of [-1,1]){
    const wheel=new THREE.Mesh(
-    new THREE.CylinderGeometry(.55,.55,.3,16),
-    material(0x090b10)
+    new THREE.CylinderGeometry(.5,.5,.3,12),
+    material(0x080b10)
    );
    wheel.rotation.z=Math.PI/2;
-   wheel.position.set(
-    side*(width/2+.05),.65,end*(length*.35)
-   );
-   group.add(wheel);
+   wheel.position.set(s*1.3,.5,e*length*.35);
+   g.add(wheel);
   }
  }
-
- group.position.set(x,0,z);
- scene.add(group);
- return group;
+ g.position.set(x,0,z);
+ scene.add(g);
+ return g;
 }
 
 const cars=[
- createVehicle(12,8,0xe42d3d),
- createVehicle(-18,8,0x1b78e8),
- createVehicle(25,-8,0xcccccc),
- createVehicle(-30,-8,0x222222),
- createVehicle(48,18,0x18a878)
+ createCar(12,8,0xd52c40),
+ createCar(-18,8,0x176ed5),
+ createCar(26,-8,0xcccccc),
+ createCar(-30,-8,0x202020)
 ];
+const bus=createCar(15,35,0xe4ae22,true);
 
-const publicBus=createVehicle(15,35,0xe5b82b,true);
-sign("PUBLIC BUS STOP",15,27,0xffd500);
+let driving=false;
+let activeCar=cars[0];
+let ridingBus=false;
+let busRoute=[];
+let busRouteIndex=0;
+let busDestination="";
 
-const conductor=createNPC(23,22,35,0x168b57);
-conductor.userData.isConductor=true;
-conductor.userData.npcName="Bus Conductor";
-conductor.userData.dialogue="Welcome! This bus is going around ROBOZEN CITY.";
+/* GAME STATE */
+let coins=500,points=0,hunger=100,schoolEnrolled=false;
+let delivery=null,deliveryCustomer=null;
+let policeMode=false;
+let travelTarget=null;
+let completedEvents=[],visited=[];
+let greetings=0;
 
-/* ---------------- MARKET INTERIOR ---------------- */
+function updateUI(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("points").textContent=points;
+ document.getElementById("hunger").textContent=Math.floor(hunger);
+ document.getElementById("school").textContent=
+  schoolEnrolled?"ENROLLED":"NOT ENROLLED";
+ document.getElementById("vehicle").textContent=
+  ridingBus?"PUBLIC BUS":driving?"DRIVING":"ON FOOT";
+}
+updateUI();
 
-const market=new THREE.Group();
-market.position.set(300,0,300);
-market.visible=false;
-
-const floor=new THREE.Mesh(
- new THREE.BoxGeometry(28,.3,25),
- material(0x293b4c)
-);
-floor.position.y=-.1;
-market.add(floor);
-
-function marketWall(x,y,z,w,h,d){
- const m=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),
-  material(0x172a3c)
- );
- m.position.set(x,y,z);
- market.add(m);
+function say(s){
+ const m=document.getElementById("message");
+ m.textContent=s;
+ m.style.display="block";
+ clearTimeout(window.msgTimer);
+ window.msgTimer=setTimeout(()=>m.style.display="none",2600);
 }
 
-marketWall(0,5,-12.5,28,10,.5);
-marketWall(-14,5,0,.5,10,25);
-marketWall(14,5,0,.5,10,25);
-marketWall(0,5,12.5,28,10,.5);
+function openDialog(title,text,buttons=[]){
+ document.getElementById("dialogTitle").textContent=title;
+ document.getElementById("dialogText").textContent=text;
+ const box=document.getElementById("dialogButtons");
+ box.innerHTML="";
+ for(const b of buttons){
+  const el=document.createElement("button");
+  el.textContent=b.label;
+  el.onclick=b.action;
+  box.appendChild(el);
+ }
+ document.getElementById("dialog").style.display="block";
+}
+window.closeDialog=()=>document.getElementById("dialog").style.display="none";
 
-const marketLight=new THREE.PointLight(0x00dfff,100,35);
-marketLight.position.set(0,8,0);
-market.add(marketLight);
+/* SCHOOL */
+function schoolAdmission(){
+ if(schoolEnrolled){
+  openDialog("ROBOZEN SCHOOL","Welcome back! Choose a class.",[
+   {label:"ROBOTICS LESSON",action:()=>lesson("Robotics")},
+   {label:"SCIENCE LESSON",action:()=>lesson("Science")},
+   {label:"ELECTRONICS LESSON",action:()=>lesson("Electronics")}
+  ]);
+  return;
+ }
+ openDialog("SCHOOL ADMISSION",
+ "School admission fee: 300 coins. Pay the fee to enrol and unlock lessons.",[
+  {label:"PAY 300 COINS",action:()=>{
+   if(coins<300){say("Not enough coins. Try a delivery job.");return}
+   coins-=300;
+   schoolEnrolled=true;
+   updateUI();
+   say("Admission successful! You are enrolled.");
+   closeDialog();
+  }}
+ ]);
+}
+function lesson(type){
+ if(!schoolEnrolled){say("You must enrol first.");return}
+ points+=20;
+ updateUI();
+ openDialog("CLASSROOM",
+ "You completed a "+type+" lesson and earned 20 learning points.",[]);
+}
 
-function shelf(x,z){
- const s=new THREE.Mesh(
-  new THREE.BoxGeometry(5,2,1.3),
-  material(0x101b29)
+/* ROBOTICS EVENTS */
+function joinEvent(type){
+ const title=type==="arduino"?"Arduino Exhibition":
+ type==="robotics"?"Robotics Competition":"Sensors Demonstration";
+ if(completedEvents.includes(type)){
+  say("You have already completed this event.");
+  return;
+ }
+ openDialog(title,"Welcome! Explore the demonstration and join the event.",[
+  {label:"JOIN EVENT",action:()=>{
+   completedEvents.push(type);
+   points+=50;
+   updateUI();
+   say("Event completed! +50 learning points");
+   closeDialog();
+  }}
+ ]);
+}
+
+/* MARKET SHOPPING */
+function market(){
+ openDialog("ROBOZEN PHONE MARKET",
+ "Welcome! Browse phones, electronics and accessories.",[
+  {label:"BUY FOOD - 30",action:buyFood},
+  {label:"BUY PHONE - 100",action:()=>buyItem("Phone",100)},
+  {label:"BUY ELECTRONICS - 80",action:()=>buyItem("Electronics",80)},
+  {label:"BUY ACCESSORY - 50",action:()=>buyItem("Accessory",50)}
+ ]);
+}
+function openMarket(){
+ const distance=Math.hypot(
+  player.position.x-marketX,
+  player.position.z-(marketZ+10)
  );
- s.position.set(x,1,z);
- market.add(s);
+ if(distance>10){
+  travelTarget=new THREE.Vector3(marketX,0,marketZ+10);
+  say("Navigation to Phone Market started.");
+  return;
+ }
+ market();
+}
+function buyFood(){
+ if(coins<30){say("Not enough coins.");return}
+ coins-=30;
+ hunger=Math.min(100,hunger+45);
+ updateUI();
+ say("Food purchased. Hunger restored.");
+ closeDialog();
+}
+function buyItem(name,cost){
+ if(coins<cost){say("Not enough coins.");return}
+ coins-=cost;
+ updateUI();
+ say(name+" purchased.");
+ closeDialog();
+}
 
- for(let i=0;i<3;i++){
-  const phone=new THREE.Mesh(
-   new THREE.BoxGeometry(.65,1.15,.12),
-   new THREE.MeshStandardMaterial({
-    color:[0x111111,0x168aff,0x9c52ff][i],
-    metalness:.5,roughness:.3
-   })
-  );
-  phone.position.set(x-1.5+i*1.5,2.55,z);
-  market.add(phone);
+/* RESTAURANT */
+function restaurant(){
+ openDialog("RESTAURANT","Welcome! Would you like a meal?",[
+  {label:"BUY MEAL - 40",action:()=>{
+   if(coins<40){say("Not enough coins.");return}
+   coins-=40;
+   hunger=Math.min(100,hunger+65);
+   updateUI();
+   say("Meal purchased!");
+   closeDialog();
+  }}
+ ]);
+}
+
+/* DELIVERY JOBS */
+function takeOrder(n){
+ if(delivery){
+  say("Finish your current delivery first.");
+  return;
+ }
+ deliveryCustomer=n;
+ const choices=homes.filter(h=>h!==n);
+ const target=choices[Math.floor(Math.random()*choices.length)];
+ delivery={target,reward:120};
+ document.getElementById("mission").style.display="block";
+ document.getElementById("missionText").textContent=
+  "Deliver a package to "+target.userData.name;
+ say("Order collected! Find the customer's home on the map.");
+ closeDialog();
+}
+
+/* NPC INTERACTION */
+function nearestNPC(){
+ let best=null,dist=Infinity;
+ for(const n of npcs){
+  const d=player.position.distanceTo(n.position);
+  if(d<dist){dist=d;best=n}
+ }
+ return dist<7?best:null;
+}
+
+function interact(){
+ if(driving||ridingBus){
+  say("Exit your vehicle before interacting.");
+  return;
+ }
+ const n=nearestNPC();
+ if(n){
+  const role=n.userData.role;
+  if(role==="principal"){schoolAdmission();return}
+  if(["arduino","robotics","sensors"].includes(role)){
+   joinEvent(role);return;
+  }
+  if(role==="shopkeeper"){market();return}
+  if(role==="restaurant"){restaurant();return}
+  if(role==="home"){
+   openDialog(n.userData.name,
+    "Hello! I have a package that needs to be delivered.",[
+    {label:"TAKE DELIVERY ORDER",action:()=>takeOrder(n)}
+   ]);
+   return;
+  }
+  if(role==="conductor"){
+   openDialog("BUS CONDUCTOR",
+    "Welcome aboard! Go to the bus and board it to travel.",[
+    {label:"HOW TO TRAVEL",action:()=>{
+     say("Board the bus, open the map and select a destination.");
+     closeDialog();
+    }}
+   ]);
+   return;
+  }
+  openDialog(n.userData.name,
+   "Hello! Welcome to ROBOZEN CITY. What would you like to do?",[
+   {label:"TALK",action:()=>{
+    points+=5;
+    updateUI();
+    say("+5 learning points for talking");
+    closeDialog();
+   }}
+  ]);
+  return;
+ }
+ checkLocation();
+}
+
+function friendly(){
+ const n=nearestNPC();
+ if(!n){say("Move closer to an NPC.");return}
+ greetings++;
+ points+=2;
+ updateUI();
+ say("Friendly greeting with "+n.userData.name+"! +2 points");
+}
+
+/* LOCATION REWARDS */
+function checkLocation(){
+ let found=null;
+ for(const [name,p] of Object.entries(places)){
+  if(Math.hypot(player.position.x-p.x,player.position.z-p.z)<12)
+   found=name;
+ }
+ if(found&&!visited.includes(found)){
+  visited.push(found);
+  points+=20;
+  updateUI();
+  say("New place explored! +20 points");
+ }
+ if(delivery&&player.position.distanceTo(delivery.target.position)<8){
+  coins+=delivery.reward;
+  delivery=null;
+  updateUI();
+  document.getElementById("mission").style.display="none";
+  say("Delivery completed! +120 coins");
  }
 }
 
-shelf(-7,-5);
-shelf(0,-5);
-shelf(7,-5);
-shelf(-7,5);
-shelf(7,5);
+/* CAR DRIVING */
+function drive(){
+ if(ridingBus){say("Exit the bus first.");return}
+ if(driving){
+  player.visible=true;
+  driving=false;
+  player.position.copy(activeCar.position);
+  player.position.x+=3;
+  say("Exited vehicle.");
+  updateUI();
+  return;
+ }
+ let nearest=null,dist=Infinity;
+ for(const c of cars){
+  const d=player.position.distanceTo(c.position);
+  if(d<dist){dist=d;nearest=c}
+ }
+ if(dist>8){say("Move close to a car first.");return}
+ activeCar=nearest;
+ driving=true;
+ player.visible=false;
+ say("You are driving! Use the joystick to move.");
+ updateUI();
+}
 
-const marketShopkeeper=character(0x00bb88);
-marketShopkeeper.position.set(0,0,-9);
-market.add(marketShopkeeper);
+/* BUS BOARDING AND ROUTE */
+function boardBus(){
+ if(driving){say("Exit your car first.");return}
+ if(ridingBus){
+  ridingBus=false;
+  player.visible=true;
+  player.position.copy(bus.position);
+  player.position.x+=4;
+  busRoute=[];
+  say("You exited the bus.");
+  updateUI();
+  return;
+ }
+ if(player.position.distanceTo(bus.position)>12){
+  say("Go to the bus stop and approach the bus.");
+  travelTarget=new THREE.Vector3(15,0,35);
+  return;
+ }
+ ridingBus=true;
+ player.visible=false;
+ travelTarget=null;
+ say("Welcome aboard! Select a destination on the map.");
+ updateUI();
+}
 
-const marketSign=new THREE.Mesh(
- new THREE.BoxGeometry(12,2,.3),
- new THREE.MeshStandardMaterial({
-  color:0x071523,emissive:0x00bfff
+function startBusRoute(destination){
+ if(!ridingBus)return;
+
+ busDestination=destination.name;
+
+ // Waypoints guide the bus via the city's main road corridors.
+ // This is a simplified road route, not full GPS pathfinding.
+ busRoute=[
+  new THREE.Vector3(bus.position.x,0,0),
+  new THREE.Vector3(0,0,0),
+  new THREE.Vector3(destination.x,0,0),
+  new THREE.Vector3(destination.x,0,destination.z)
+ ];
+ busRouteIndex=0;
+ say("Bus route started: "+busDestination);
+}
+
+function moveBusRoute(dt){
+ if(!ridingBus||busRoute.length===0)return;
+
+ const target=busRoute[busRouteIndex];
+ const dx=target.x-bus.position.x;
+ const dz=target.z-bus.position.z;
+ const distance=Math.hypot(dx,dz);
+
+ if(distance<2){
+  busRouteIndex++;
+  if(busRouteIndex>=busRoute.length){
+   busRoute=[];
+   say("Bus reached "+busDestination+". Exit the bus to explore.");
+  }
+  return;
+ }
+
+ const speed=12;
+ bus.position.x+=(dx/distance)*speed*dt;
+ bus.position.z+=(dz/distance)*speed*dt;
+ bus.rotation.y=Math.atan2(dx,dz);
+ player.position.copy(bus.position);
+}
+
+/* POLICE TAG MODE */
+function setMode(){
+ policeMode=!policeMode;
+ say(policeMode?
+  "Playful police tag mode ON":
+  "Police tag mode OFF");
+}
+
+/* MAP */
+const mapEl=document.getElementById("map");
+const mapCanvas=document.getElementById("mapCanvas");
+const ctx=mapCanvas.getContext("2d");
+
+function drawMap(){
+ ctx.clearRect(0,0,500,500);
+ ctx.fillStyle="#081827";
+ ctx.fillRect(0,0,500,500);
+
+ const X=x=>250+x*1.7;
+ const Y=z=>250+z*1.7;
+
+ ctx.strokeStyle="#64778b";
+ ctx.lineWidth=9;
+ ctx.beginPath();
+ ctx.moveTo(0,250);
+ ctx.lineTo(500,250);
+ ctx.moveTo(250,0);
+ ctx.lineTo(250,500);
+ ctx.stroke();
+
+ for(const [name,p] of Object.entries(places)){
+  ctx.fillStyle="#00eaff";
+  ctx.beginPath();
+  ctx.arc(X(p.x),Y(p.z),6,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle="white";
+  ctx.font="10px Arial";
+  ctx.fillText(name,X(p.x)+7,Y(p.z)-5);
+ }
+
+ for(const h of homes){
+  ctx.fillStyle="#ffb34e";
+  ctx.beginPath();
+  ctx.arc(X(h.position.x),Y(h.position.z),5,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ ctx.fillStyle="#ff3434";
+ ctx.beginPath();
+ ctx.arc(X(player.position.x),Y(player.position.z),7,0,Math.PI*2);
+ ctx.fill();
+
+ if(delivery){
+  ctx.fillStyle="#ffb34e";
+  ctx.beginPath();
+  ctx.arc(X(delivery.target.position.x),
+   Y(delivery.target.position.z),9,0,Math.PI*2);
+  ctx.fill();
+ }
+}
+
+function openMap(){
+ mapEl.style.display="block";
+ drawMap();
+}
+function closeMap(){mapEl.style.display="none"}
+
+function chooseDestination(name,x,z){
+ if(ridingBus){
+  startBusRoute({name,x,z});
+ }else{
+  travelTarget=new THREE.Vector3(x,0,z);
+  say("Navigation started: "+name);
+ }
+ closeMap();
+}
+
+function searchPlace(){
+ const q=document.getElementById("search").value.toLowerCase();
+ let found=Object.entries(places).find(
+  ([name])=>name.toLowerCase().includes(q)
+ );
+ if(!found){
+  found=homes.map(h=>[
+   h.userData.name,
+   {x:h.position.x,z:h.position.z}
+  ]).find(([name])=>name.toLowerCase().includes(q));
+ }
+ if(!found){
+  document.getElementById("mapInfo").textContent="Location not found.";
+  return;
+ }
+ chooseDestination(found[0],found[1].x,found[1].z);
+}
+
+mapCanvas.addEventListener("click",e=>{
+ const r=mapCanvas.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width*500;
+ const z=(e.clientY-r.top)/r.height*500;
+ chooseDestination(
+  "Selected Destination",
+  (x-250)/1.7,
+  (z-250)/1.7
+ );
+});
+
+/* PROFILE AND HOME */
+function openPanel(title,body){
+ document.getElementById("panelTitle").textContent=title;
+ document.getElementById("panelBody").innerHTML=body;
+ document.getElementById("panel").style.display="block";
+}
+function closePanel(){
+ document.getElementById("panel").style.display="none";
+}
+function openProfile(){
+ openPanel("PLAYER PROFILE",`
+  <p>Coins: ${coins}</p>
+  <p>Learning points: ${points}</p>
+  <p>School: ${schoolEnrolled?"Enrolled":"Not enrolled"}</p>
+  <p>Places visited: ${visited.length}</p>
+  <p>Robotics events completed: ${completedEvents.length}</p>
+  <p>Friendly greetings: ${greetings}</p>
+  <p>Delivery: ${delivery?"Active":"None"}</p>
+  <p>Current transport: ${ridingBus?"Bus":driving?"Car":"Walking"}</p>
+ `);
+}
+function openHome(){
+ openPanel("ROBOZEN ENTERTAINMENT",`
+  <p>Explore the city, visit robotics centres, attend events, earn coins and learn new things.</p>
+  <button onclick="closePanel();openMap()">WORLD MAP</button>
+  <button onclick="closePanel();openProfile()">PROFILE</button>
+  <button onclick="closePanel();goHome()">RETURN TO START</button>
+ `);
+}
+function goHome(){
+ ridingBus=false;
+ driving=false;
+ busRoute=[];
+ player.visible=true;
+ player.position.set(0,0,8);
+ travelTarget=null;
+ updateUI();
+ closePanel();
+ say("Returned to city starting area.");
+}
+
+/* WEATHER AND 4D-STYLE VISUAL EFFECTS */
+let rainy=false;
+const rainGeometry=new THREE.BufferGeometry();
+const rainPositions=[];
+for(let i=0;i<500;i++){
+ rainPositions.push(
+  (Math.random()-.5)*250,
+  Math.random()*60,
+  (Math.random()-.5)*250
+ );
+}
+rainGeometry.setAttribute(
+ "position",
+ new THREE.Float32BufferAttribute(rainPositions,3)
+);
+const rain=new THREE.Points(
+ rainGeometry,
+ new THREE.PointsMaterial({
+  color:0x8bdcff,
+  size:.16,
+  transparent:true,
+  opacity:.7
  })
 );
-marketSign.position.set(0,7,-12);
-market.add(marketSign);
+rain.visible=false;
+scene.add(rain);
 
-scene.add(market);
-
-/* SHOP OUTSIDE */
-building(-10,12,12,9,10,0x123e58);
-sign("PHONE SHOP",-10,5);
-
-/* ---------------- MOBILE JOYSTICK ---------------- */
-
-const joystick=document.getElementById("joystick");
-const stick=document.getElementById("stick");
-
-let joyX=0;
-let joyY=0;
-let joyPointer=null;
-
-function resetJoystick(){
- joyX=0;
- joyY=0;
- stick.style.transform="translate(0px,0px)";
+function toggleWeather(){
+ rainy=!rainy;
+ rain.visible=rainy;
+ scene.fog.color.set(rainy?0x182c3c:0x071321);
+ scene.background.set(rainy?0x182c3c:0x071321);
+ sun.intensity=rainy?1:2.2;
+ say(rainy?"Rainy weather enabled":"Clear weather enabled");
 }
 
-function moveJoystick(e){
- const rect=joystick.getBoundingClientRect();
- const cx=rect.left+rect.width/2;
- const cy=rect.top+rect.height/2;
-
- let dx=e.clientX-cx;
- let dy=e.clientY-cy;
- const max=rect.width*.34;
- const length=Math.hypot(dx,dy);
-
- if(length>max){
-  dx=dx/length*max;
-  dy=dy/length*max;
+function updateRain(dt){
+ if(!rainy)return;
+ const a=rain.geometry.attributes.position;
+ for(let i=0;i<a.count;i++){
+  let y=a.getY(i)-35*dt;
+  if(y<0)y=50+Math.random()*10;
+  a.setY(i,y);
  }
-
- joyX=dx/max;
- joyY=dy/max;
- stick.style.transform=`translate(${dx}px,${dy}px)`;
+ a.needsUpdate=true;
 }
 
-joystick.addEventListener("pointerdown",e=>{
- e.preventDefault();
- joyPointer=e.pointerId;
- joystick.setPointerCapture(e.pointerId);
- moveJoystick(e);
-});
-
-joystick.addEventListener("pointermove",e=>{
- if(e.pointerId===joyPointer)moveJoystick(e);
-});
-
-function releaseJoystick(e){
- if(e.pointerId!==joyPointer)return;
- joyPointer=null;
- resetJoystick();
+/* QUALITY SETTINGS */
+function setQuality(value){
+ if(value==="low"){
+  renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled=false;
+ }else if(value==="medium"){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;
+ }else{
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+ }
+ renderer.setSize(innerWidth,innerHeight);
+ say("Graphics quality: "+value.toUpperCase());
 }
-joystick.addEventListener("pointerup",releaseJoystick);
-joystick.addEventListener("pointercancel",releaseJoystick);
 
-/* ---------------- CAMERA LOOK ---------------- */
+/* MOBILE JOYSTICK */
+let joyX=0,joyY=0,joyActive=false;
+const joy=document.getElementById("joy");
+const knob=document.getElementById("knob");
 
-let cameraYaw=0;
-let cameraPitch=.35;
-let lookPointer=null;
-let lastLookX=0;
-let lastLookY=0;
+function joystick(e){
+ const r=joy.getBoundingClientRect();
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+ const max=43,len=Math.hypot(x,y);
+ if(len>max){x=x/len*max;y=y/len*max}
+ joyX=x/max;
+ joyY=y/max;
+ knob.style.transform=`translate(${x}px,${y}px)`;
+}
 
+joy.addEventListener("pointerdown",e=>{
+ joyActive=true;
+ joy.setPointerCapture(e.pointerId);
+ joystick(e);
+});
+joy.addEventListener("pointermove",e=>{
+ if(joyActive)joystick(e);
+});
+function resetJoy(){
+ joyActive=false;
+ joyX=joyY=0;
+ knob.style.transform="translate(0,0)";
+}
+joy.addEventListener("pointerup",resetJoy);
+joy.addEventListener("pointercancel",resetJoy);
+
+/* CAMERA LOOK */
+let lookX=0,lastX=0,lookActive=false;
 renderer.domElement.addEventListener("pointerdown",e=>{
- if(e.pointerType!=="touch")return;
- if(e.clientX<innerWidth*.4)return;
-
- lookPointer=e.pointerId;
- lastLookX=e.clientX;
- lastLookY=e.clientY;
+ if(e.clientX<innerWidth*.45)return;
+ lookActive=true;
+ lastX=e.clientX;
 });
-
 renderer.domElement.addEventListener("pointermove",e=>{
- if(e.pointerId!==lookPointer)return;
-
- const dx=e.clientX-lastLookX;
- const dy=e.clientY-lastLookY;
-
- cameraYaw-=dx*.006;
- cameraPitch+=dy*.004;
-
- cameraPitch=THREE.MathUtils.clamp(cameraPitch,.08,1.05);
-
- lastLookX=e.clientX;
- lastLookY=e.clientY;
+ if(!lookActive)return;
+ lookX-=(e.clientX-lastX)*.008*
+  Number(document.getElementById("sensitivity").value);
+ lastX=e.clientX;
 });
+renderer.domElement.addEventListener("pointerup",()=>lookActive=false);
+renderer.domElement.addEventListener("pointercancel",()=>lookActive=false);
 
-function releaseLook(e){
- if(e.pointerId===lookPointer)lookPointer=null;
-}
-renderer.domElement.addEventListener("pointerup",releaseLook);
-renderer.domElement.addEventListener("pointercancel",releaseLook);
-
-/* ---------------- KEYBOARD ---------------- */
-
+/* KEYBOARD */
 const keys={};
-
 window.addEventListener("keydown",e=>{
  keys[e.key.toLowerCase()]=true;
 });
-
 window.addEventListener("keyup",e=>{
  keys[e.key.toLowerCase()]=false;
 });
 
-/* ---------------- SENSITIVITY ---------------- */
+/* HUNGER */
+setInterval(()=>{
+ hunger=Math.max(0,hunger-1);
+ if(hunger===0)say("You are hungry! Visit a restaurant or market.");
+ updateUI();
+},12000);
 
-const sensitivity=document.getElementById("sensitivity");
-
-sensitivity.addEventListener("input",()=>{
- document.getElementById("sensitivityValue").textContent=
- Number(sensitivity.value).toFixed(1);
-});
-
-/* ---------------- INTERACTION ---------------- */
-
-let insideMarket=false;
-let mode="city";
-let dialogueNPC=null;
-
-function message(text){
- const el=document.getElementById("message");
- el.textContent=text;
- el.style.display="block";
- clearTimeout(window.msgTimer);
- window.msgTimer=setTimeout(()=>el.style.display="none",2600);
-}
-
-function nearestNPC(){
- let best=null;
- let distance=6;
-
- for(const npc of npcs){
-  const d=player.position.distanceTo(npc.position);
-  if(d<distance){
-   distance=d;
-   best=npc;
-  }
- }
- return best;
-}
-
-window.interact=function(){
- if(insideMarket){
-  message("Welcome to ROBOZEN Phone Market!");
-  return;
- }
-
- const npc=nearestNPC();
-
- if(npc){
-  dialogueNPC=npc;
-  document.getElementById("npcName").textContent=
-   npc.userData.npcName;
-
-  document.getElementById("npcText").textContent=
-   npc.userData.dialogue;
-
-  document.getElementById("dialogue").style.display="block";
-  return;
- }
-
- const shopDistance=player.position.distanceTo(
-  new THREE.Vector3(-10,0,12)
- );
-
- if(shopDistance<13){
-  enterMarket();
-  return;
- }
-
- const schoolDistance=player.position.distanceTo(
-  new THREE.Vector3(75,0,-35)
- );
-
- if(schoolDistance<18){
-  message("Welcome to ROBOZEN PUBLIC SCHOOL!");
-  return;
- }
-
- message("Find a nearby NPC, shop or school to interact.");
-};
-
-window.closeDialogue=function(){
- document.getElementById("dialogue").style.display="none";
- dialogueNPC=null;
-};
-
-window.enterMarket=function(){
- insideMarket=true;
- market.visible=true;
-
- player.position.set(300,0,300);
-
- document.getElementById("exitMarket").style.display="block";
- document.getElementById("shopLabel").style.display="block";
-
- message("You entered ROBOZEN Phone Market!");
-};
-
-window.exitMarket=function(){
- insideMarket=false;
- market.visible=false;
-
- player.position.set(-10,0,24);
-
- document.getElementById("exitMarket").style.display="none";
- document.getElementById("shopLabel").style.display="none";
-
- message("You left the phone market.");
-};
-
-window.setMode=function(newMode){
- mode=newMode;
-
- document.getElementById("modeLabel").textContent=
- mode==="police"?
- "MODE: POLICE CHASE / TAG":
- "MODE: CITY EXPLORATION";
-
- message(mode==="police"?
- "Police chase mode activated! Avoid being tagged.":
- "City exploration activated.");
-};
-
-window.toggleSettings=function(){
- const p=document.getElementById("settings");
- p.style.display=p.style.display==="none"?"block":"none";
-};
-
-window.goHome=function(){
- location.href="index.html";
-};
-
-/* ---------------- POLICE CHASE ---------------- */
-
-let policeCooldown=0;
-
-function updatePolice(delta){
- if(mode!=="police"||insideMarket)return;
-
- policeCooldown-=delta;
-
- const distance=police.position.distanceTo(player.position);
-
- if(distance>2.3){
-  const direction=new THREE.Vector3()
-   .subVectors(player.position,police.position);
-  direction.y=0;
-  direction.normalize();
-
-  police.position.addScaledVector(direction,delta*3.1);
-  police.rotation.y=Math.atan2(direction.x,direction.z);
- }
-
- if(distance<2.3&&policeCooldown<=0){
-  policeCooldown=4;
-  player.position.set(0,0,8);
-  message("POLICE TAGGED YOU! Back to city checkpoint.");
- }
-}
-
-/* ---------------- NPC WALKING ---------------- */
-
-function updateNPCs(delta,time){
- for(const npc of npcs){
-  if(npc.userData.isPolice&&mode==="police")continue;
-
-  if(npc===dialogueNPC)continue;
-
-  const target=npc.userData.target;
-  const direction=new THREE.Vector3()
-   .subVectors(target,npc.position);
-
-  direction.y=0;
-
-  if(direction.length()<1.5){
-   npc.userData.target.set(
-    npc.position.x+(Math.random()-.5)*20,
-    0,
-    npc.position.z+(Math.random()-.5)*20
-   );
-  }else{
-   direction.normalize();
-   npc.position.addScaledVector(direction,delta*1.25);
-   npc.rotation.y=Math.atan2(direction.x,direction.z);
-
-   npc.userData.legs[0].rotation.x=Math.sin(time*5)*.4;
-   npc.userData.legs[1].rotation.x=-Math.sin(time*5)*.4;
-  }
- }
-}
-
-/* ---------------- PLAYER AND CAMERA ---------------- */
-
+/* ANIMATION */
 const clock=new THREE.Clock();
 
 function animate(){
  requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);
 
- const delta=Math.min(clock.getDelta(),.05);
- const time=clock.elapsedTime;
+ const forward=
+  (keys.w||keys.arrowup?1:0)-
+  (keys.s||keys.arrowdown?1:0)-joyY;
+ const side=
+  (keys.d||keys.arrowright?1:0)-
+  (keys.a||keys.arrowleft?1:0)+joyX;
 
- let x=joyX;
- let z=joyY;
+ const target=ridingBus?bus:(driving?activeCar:player);
+ const speed=ridingBus?0:(driving?19:8);
+ let moving=false;
 
- if(keys.w||keys.arrowup)z-=1;
- if(keys.s||keys.arrowdown)z+=1;
- if(keys.a||keys.arrowleft)x-=1;
- if(keys.d||keys.arrowright)x+=1;
+ if(!ridingBus&&travelTarget){
+  const dx=travelTarget.x-target.position.x;
+  const dz=travelTarget.z-target.position.z;
+  const dist=Math.hypot(dx,dz);
 
- const walking=Math.hypot(x,z)>.08;
-
- if(!insideMarket&&walking){
-  const forward=new THREE.Vector3(
-   -Math.sin(cameraYaw),0,-Math.cos(cameraYaw)
-  );
-
-  const right=new THREE.Vector3(
-   Math.cos(cameraYaw),0,-Math.sin(cameraYaw)
-  );
-
-  const direction=new THREE.Vector3()
-   .addScaledVector(right,x)
-   .addScaledVector(forward,-z)
-   .normalize();
-
-  const speed=7*Number(sensitivity.value);
-
-  player.position.addScaledVector(direction,delta*speed);
-  player.rotation.y=Math.atan2(direction.x,direction.z);
+  if(dist<2){
+   travelTarget=null;
+   say("Destination reached.");
+  }else{
+   target.position.x+=dx/dist*speed*dt;
+   target.position.z+=dz/dist*speed*dt;
+   target.rotation.y=Math.atan2(dx,dz);
+   moving=true;
+  }
+ }else if(!ridingBus&&Math.abs(forward)+Math.abs(side)>.08){
+  const angle=lookX;
+  const dx=side*Math.cos(angle)+forward*Math.sin(angle);
+  const dz=side*Math.sin(angle)-forward*Math.cos(angle);
+  const len=Math.hypot(dx,dz)||1;
+  target.position.x+=dx/len*speed*dt;
+  target.position.z+=dz/len*speed*dt;
+  target.rotation.y=Math.atan2(dx,dz);
+  moving=true;
  }
 
- if(insideMarket){
-  player.position.x=THREE.MathUtils.clamp(player.position.x,289,311);
-  player.position.z=THREE.MathUtils.clamp(player.position.z,290,310);
- }else{
-  player.position.x=THREE.MathUtils.clamp(player.position.x,-185,185);
-  player.position.z=THREE.MathUtils.clamp(player.position.z,-185,185);
+ if(driving){
+  player.position.copy(activeCar.position);
+  player.rotation.y=activeCar.rotation.y;
  }
 
- player.userData.legs[0].rotation.x=
-  walking?Math.sin(time*10)*.55:0;
+ if(ridingBus){
+  moveBusRoute(dt);
+  player.position.copy(bus.position);
+ }
 
- player.userData.legs[1].rotation.x=
-  walking?-Math.sin(time*10)*.55:0;
+ if(!driving&&!ridingBus){
+  player.position.y=moving?
+   Math.abs(Math.sin(clock.elapsedTime*9))*.05:0;
 
- player.userData.arms[0].rotation.x=
-  walking?-Math.sin(time*10)*.3:0;
+  if(moving){
+   player.userData.legs[0].rotation.x=
+    Math.sin(clock.elapsedTime*9)*.6;
+   player.userData.legs[1].rotation.x=
+    -Math.sin(clock.elapsedTime*9)*.6;
+   player.userData.arms[0].rotation.x=
+    -Math.sin(clock.elapsedTime*9)*.4;
+   player.userData.arms[1].rotation.x=
+    Math.sin(clock.elapsedTime*9)*.4;
+  }else{
+   player.userData.legs.forEach(l=>l.rotation.x=0);
+   player.userData.arms.forEach(a=>a.rotation.x=0);
+  }
+ }
 
- player.userData.arms[1].rotation.x=
-  walking?Math.sin(time*10)*.3:0;
+ target.position.x=THREE.MathUtils.clamp(target.position.x,-185,185);
+ target.position.z=THREE.MathUtils.clamp(target.position.z,-185,185);
 
- updateNPCs(delta,time);
- updatePolice(delta);
+ for(const n of npcs){
+  n.rotation.y=Math.atan2(
+   player.position.x-n.position.x,
+   player.position.z-n.position.z
+  );
+ }
 
- const distance=insideMarket?10:12;
+ updateMarketDoor();
+ updateRain(dt);
+ checkLocation();
 
- const targetCamera=new THREE.Vector3(
-  player.position.x+Math.sin(cameraYaw)*distance,
-  player.position.y+3+cameraPitch*5,
-  player.position.z+Math.cos(cameraYaw)*distance
+ const camTarget=target.position;
+ const distance=driving||ridingBus?15:9;
+
+ camera.position.set(
+  camTarget.x-Math.sin(lookX)*distance,
+  camTarget.y+6,
+  camTarget.z-Math.cos(lookX)*distance
  );
-
- camera.position.lerp(targetCamera,.12);
-
- camera.lookAt(
-  player.position.x,
-  player.position.y+1.8,
-  player.position.z
- );
+ camera.lookAt(camTarget.x,camTarget.y+1.8,camTarget.z);
 
  renderer.render(scene,camera);
 }
-
-camera.position.set(0,8,20);
 animate();
 
-/* ---------------- RESIZE ---------------- */
-
+/* RESIZE */
 window.addEventListener("resize",()=>{
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
 
+/* EXPOSE BUTTON FUNCTIONS */
+window.openMap=openMap;
+window.closeMap=closeMap;
+window.searchPlace=searchPlace;
+window.openProfile=openProfile;
+window.openHome=openHome;
+window.closePanel=closePanel;
+window.interact=interact;
+window.drive=drive;
+window.friendly=friendly;
+window.setMode=setMode;
+window.goHome=goHome;
+window.boardBus=boardBus;
+window.openMarket=openMarket;
+window.toggleWeather=toggleWeather;
+window.setQuality=setQuality;
 </script>
 </body>
 </html>
