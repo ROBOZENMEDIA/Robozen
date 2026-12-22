@@ -7,53 +7,65 @@
 <title>ROBOZEN ENTERTAINMENT</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#020711;color:white;font-family:Arial}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020711;color:white;font-family:Arial;touch-action:none}
+#game{position:fixed;inset:0;overflow:hidden;background:#020711}
 canvas{display:block}
-#brand{position:fixed;top:10px;left:12px;color:#00eaff;font-size:19px;font-weight:900;letter-spacing:2px;text-shadow:0 0 12px #00eaff;z-index:5}
-#stats{position:fixed;top:43px;left:12px;background:#061421dd;border:1px solid #00bcd4;border-radius:10px;padding:9px;font-size:12px;z-index:5;line-height:1.7}
-#message{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#061421ed;border:1px solid #00eaff;padding:10px 16px;border-radius:12px;z-index:10;display:none;text-align:center;max-width:80%}
-#actions{position:fixed;right:12px;bottom:15px;display:grid;grid-template-columns:repeat(2,75px);gap:8px;z-index:6}
-button{background:#071a2b;color:white;border:1px solid #00dfff;border-radius:12px;padding:12px 5px;font-weight:bold;box-shadow:0 0 9px #008da5;font-size:11px}
+#brand{position:absolute;top:9px;left:12px;color:#00eaff;font-size:17px;font-weight:900;letter-spacing:2px;text-shadow:0 0 12px #00eaff;z-index:5}
+#stats{position:absolute;top:40px;left:10px;background:#061421e8;border:1px solid #00dfff;border-radius:10px;padding:8px 11px;font-size:11px;line-height:1.6;z-index:5}
+#message{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#061421ed;border:1px solid #00eaff;padding:10px 15px;border-radius:12px;z-index:30;display:none;text-align:center;font-size:12px}
+button{background:#071a2b;color:white;border:1px solid #00dfff;border-radius:12px;padding:10px 7px;font-weight:bold;font-size:10px;box-shadow:0 0 8px #008da5;touch-action:manipulation}
 button:active{background:#006b83}
-#jump{height:65px;border-radius:50%;font-size:14px}
-#joystick{position:fixed;left:22px;bottom:28px;width:115px;height:115px;border-radius:50%;border:2px solid #00c9ee;background:#07152299;z-index:7;touch-action:none}
-#stick{position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:#00cfee;box-shadow:0 0 15px #00eaff}
-#menu{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,88vw);max-height:75vh;overflow:auto;background:#061421f5;border:1px solid #00eaff;border-radius:16px;padding:18px;z-index:20;display:none;text-align:center}
-#menu h2{color:#00eaff;margin-top:0}
+#actions{position:absolute;right:12px;bottom:13px;display:grid;grid-template-columns:repeat(3,65px);gap:7px;z-index:8}
+#jump{height:60px;border-radius:50%;font-size:13px}
+#joystick{position:absolute;left:20px;bottom:25px;width:112px;height:112px;border-radius:50%;border:2px solid #00c9ee;background:#07152299;z-index:8;touch-action:none}
+#stick{position:absolute;left:33px;top:33px;width:44px;height:44px;border-radius:50%;background:#00dfff;box-shadow:0 0 15px #00eaff}
+#topButtons{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:8}
+#menu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,88vw);max-height:78vh;overflow:auto;background:#061421f5;border:1px solid #00eaff;border-radius:16px;padding:16px;z-index:40;display:none;text-align:center}
+#menu h2{color:#00eaff;font-size:19px}
+#menu p{font-size:13px;line-height:1.5}
 #menu button{width:100%;margin:5px 0;padding:12px}
 #close{background:#4b1420;border-color:#ff5470}
-#map{position:fixed;right:12px;top:12px;z-index:6}
-#hint{position:fixed;bottom:145px;left:12px;font-size:11px;color:#b9eefa;z-index:5;text-shadow:0 1px 4px black}
+#mapPanel{position:absolute;right:10px;top:55px;width:140px;max-height:70vh;overflow:auto;background:#061421ef;border:1px solid #00dfff;border-radius:10px;padding:8px;z-index:9;display:none}
+#mapPanel button{width:100%;margin:3px 0}
+#hint{position:absolute;bottom:10px;left:12px;font-size:10px;color:#b9eefa;z-index:5;text-shadow:0 1px 4px black}
 </style>
 </head>
 <body>
+<div id="game">
 <div id="brand">ROBOZEN ENTERTAINMENT</div>
 <div id="stats">
-Coins: <span id="coins">500</span><br>
-Learning: <span id="points">0</span><br>
-Hunger: <span id="hunger">100</span><br>
-Role: <span id="role">City Explorer</span>
+COINS: <span id="coins">500</span><br>
+LEARNING: <span id="points">0</span><br>
+HUNGER: <span id="hunger">100</span><br>
+ROLE: <span id="role">Explorer</span><br>
+FOOD: <span id="food">0</span>
 </div>
 <div id="message"></div>
-<button id="map" onclick="showMap()">CITY MAP</button>
-<div id="hint">WASD / arrows to move · SPACE to jump · Drag screen to look</div>
-
+<div id="topButtons">
+<button onclick="toggleMap()">MAP</button>
+<button onclick="toggleWeather()">RAIN</button>
+<button onclick="toggleDayNight()">DAY/NIGHT</button>
+<button onclick="fullScreen()">FULL</button>
+</div>
+<div id="mapPanel"></div>
+<div id="hint">WASD MOVE · SPACE JUMP · DRAG CAMERA</div>
 <div id="joystick"><div id="stick"></div></div>
 <div id="actions">
 <button onclick="interact()">INTERACT</button>
 <button id="jump" onclick="jumpPlayer()">JUMP ↑</button>
-<button onclick="eatFood()">EAT</button>
 <button onclick="toggleRun()">RUN</button>
 <button onclick="drive()">DRIVE</button>
 <button onclick="busAction()">BUS</button>
+<button onclick="eatFood()">EAT</button>
 <button onclick="openPhone()">PHONE</button>
-<button onclick="openWardrobe()">WARDROBE</button>
+<button onclick="openWardrobe()">DRESS</button>
+<button onclick="greetNPC()">GREET</button>
 </div>
-
 <div id="menu">
 <h2 id="menuTitle">ROBOZEN</h2>
 <div id="menuContent"></div>
 <button id="close" onclick="closeMenu()">CLOSE</button>
+</div>
 </div>
 
 <script type="importmap">
@@ -64,238 +76,250 @@ import * as THREE from "three";
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x071426);
-scene.fog=new THREE.Fog(0x071426,100,330);
+scene.fog=new THREE.Fog(0x071426,100,360);
 
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,700);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,800);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-document.body.appendChild(renderer.domElement);
+document.getElementById("game").appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0x9acbff,0x263044,2));
-const sun=new THREE.DirectionalLight(0xffffff,2.4);
+const hemi=new THREE.HemisphereLight(0x9acbff,0x263044,2);
+scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2);
 sun.position.set(70,110,40);
 sun.castShadow=true;
 scene.add(sun);
 
-const mat=(c,rough=.8,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
-const groundMat=mat(0x26343b);
-const roadMat=mat(0x111820);
-const cyan=mat(0x00dfff,.35,.5);
-const wallMat=mat(0x263746);
-const glassMat=new THREE.MeshStandardMaterial({color:0x5edcff,transparent:true,opacity:.35,metalness:.5});
-const obstacles=[];
-const buildings=[];
-const cars=[];
-const npcList=[];
-
-function cube(parent,x,y,z,w,h,d,material,solid=false){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
- m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
- parent.add(m);
- if(solid)obstacles.push({x,z,w,d});
- return m;
-}
-function floor(x,z,w,d,color=0x26343b){
- cube(scene,x,-.15,z,w,.3,d,mat(color),false);
-}
-floor(0,0,420,420);
-
-function road(x,z,w,d){
- cube(scene,x,.015,z,w,.08,d,roadMat);
- if(w>d){
-  for(let a=-w/2+5;a<w/2;a+=12)cube(scene,x+a,.07,z,.9,.02,.12,mat(0xd4dce1));
- }else{
-  for(let a=-d/2+5;a<d/2;a+=12)cube(scene,x,.07,z+a,.12,.02,.9,mat(0xd4dce1));
- }
-}
-road(0,0,420,12);
-road(0,55,420,10);
-road(0,-65,420,10);
-road(55,0,10,420);
-road(-65,0,10,420);
-road(145,0,10,420);
-
-function makeBuilding(name,x,z,w,d,color){
- const group=new THREE.Group();group.position.set(x,0,z);scene.add(group);
- cube(group,0,.25,0,w,.5,d,mat(0x343f49));
- const H=10;
- // Four wall sections leave a central entrance gap on the front (+z).
- const side=(w-5)/2;
- cube(group,-(w/4+1.25),H/2,d/2,side,H,.6,mat(color),false);
- cube(group,(w/4+1.25),H/2,d/2,side,H,.6,mat(color),false);
- cube(group,0,H/2,-d/2,w,H,.6,mat(color),false);
- cube(group,-w/2,H/2,0,.6,H,d,mat(color),false);
- cube(group,w/2,H/2,0,.6,H,d,mat(color),false);
- cube(group,0,H+.15,0,w+.5,.35,d+.5,mat(0x101e2a));
- // Interior details and door frame
- cube(group,-2.8,2.5,d/2,.25,5,.35,cyan);
- cube(group,2.8,2.5,d/2,.25,5,.35,cyan);
- cube(group,0,5.2,d/2,5.8,.25,.35,cyan);
- // Sliding door panels, open when player approaches
- const door1=cube(group,-1.25,2.1,d/2,2.5,4.2,.18,glassMat);
- const door2=cube(group,1.25,2.1,d/2,2.5,4.2,.18,glassMat);
- const label=cube(group,0,H+1,d/2,Math.min(w*.75,12),1.1,.25,cyan);
- buildings.push({name,x,z,w,d,door1,door2,group});
- return group;
-}
-
-const locations=[
- {name:"PHONE MARKET",x:-12,z:22,w:20,d:18,color:0x174c68},
- {name:"SCHOOL",x:75,z:-35,w:26,d:22,color:0x285d73},
- {name:"ARDUINO CENTRE",x:20,z:25,w:20,d:18,color:0x135d53},
- {name:"ROBOTICS CENTRE",x:-35,z:-10,w:22,d:20,color:0x3c286c},
- {name:"SENSORS CENTRE",x:45,z:50,w:20,d:18,color:0x5b4c19},
- {name:"SHOPPING MALL",x:-95,z:65,w:30,d:24,color:0x4b315b},
- {name:"RESTAURANT",x:-95,z:0,w:20,d:18,color:0x713c24},
- {name:"HOTEL",x:-35,z:100,w:28,d:24,color:0x344d68},
- {name:"PLAYER HOME",x:-75,z:-65,w:24,d:20,color:0x245047}
-];
-for(const b of locations)makeBuilding(b.name,b.x,b.z,b.w,b.d,b.color);
-
-// Interiors
-for(const b of buildings){
- const x=b.x,z=b.z;
- cube(scene,x,1.1,z,2.4,2.2,1.2,mat(0x52616b));
- cube(scene,x-4,1,z-3,2,2,.6,mat(0x172b39));
- cube(scene,x+4,1,z-3,2,2,.6,mat(0x172b39));
- cube(scene,x,2.5,z-6,5,.3,.5,cyan);
-}
-// Roadsides, lamps and trees
-for(let i=-180;i<=180;i+=25){
- for(const z of [-12,12,43,67]){
-  cube(scene,i,3,z,.35,6,.35,mat(0x65727d));
-  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.7,12,8),new THREE.MeshBasicMaterial({color:0x00dfff}));
-  lamp.position.set(i,6.2,z);scene.add(lamp);
- }
-}
-function tree(x,z){
- const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- cube(g,0,2,0,.8,4,.8,mat(0x68452c));
- const crown=new THREE.Mesh(new THREE.SphereGeometry(2.5,10,8),mat(0x17633e));
- crown.position.y=5;g.add(crown);
-}
-for(let i=0;i<30;i++)tree((Math.random()-.5)*360,(Math.random()-.5)*360);
-
-// Player character
-const player=new THREE.Group();scene.add(player);
-const bodyMat=mat(0x1677bb),skinMat=mat(0xe8b58c),pantsMat=mat(0x202c48);
-const torso=cube(player,0,2.1,0,1.2,1.5,.65,bodyMat);
-const head=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.05,1.05),skinMat);
-head.position.y=3.35;player.add(head);
-const eyeMat=mat(0x101820);
-cube(player,-.23,3.45,.54,.12,.13,.05,eyeMat);
-cube(player,.23,3.45,.54,.12,.13,.05,eyeMat);
-cube(player,0,3.12,.55,.28,.07,.05,mat(0x743b37));
-const legs=[];
-for(const x of [-.32,.32]){
- const leg=cube(player,x,.95,0,.42,1.3,.48,pantsMat);
- legs.push(leg);
- cube(player,x,.2,.12,.46,.35,.7,mat(0x111820));
-}
-const arms=[];
-for(const x of [-.85,.85])arms.push(cube(player,x,2.05,0,.35,1.3,.4,skinMat));
-
-// SAFE SPAWN: central open road-side area, away from buildings.
-player.position.set(0,0,25);
-let verticalVelocity=0,grounded=true;
-let coins=500,points=0,hunger=100,foodStock=0,phoneOwned=false,schoolJoined=false;
-let posterOwned=0,runMode=false,driving=false,onBus=false,delivery=false;
-let outfit="Starter Outfit";
-let friends=[];
-let currentCar=null;
-let cameraAngle=0,cameraPitch=.22;
-const keys={};
-let moveX=0,moveZ=0;
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const glass=new THREE.MeshStandardMaterial({color:0x66dfff,transparent:true,opacity:.32});
+const cyan=mat(0x00dfff,.3,.4);
+const buildings=[],npcs=[],cars=[];
 const clock=new THREE.Clock();
 
-function say(t){
- const el=document.getElementById("message");
- el.textContent=t;el.style.display="block";
- clearTimeout(say.timer);say.timer=setTimeout(()=>el.style.display="none",2600);
+function cube(parent,x,y,z,w,h,d,material){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ o.position.set(x,y,z);
+ o.castShadow=true;o.receiveShadow=true;
+ parent.add(o);
+ return o;
 }
-function updateStats(){
+cube(scene,0,-.2,0,500,.4,500,mat(0x263b3b));
+
+function road(x,z,w,d){
+ cube(scene,x,.02,z,w,.1,d,mat(0x151c25));
+ if(w>d){
+  for(let a=-w/2+5;a<w/2;a+=12)cube(scene,x+a,.09,z,.9,.025,.13,mat(0xd9e3e8));
+ }else{
+  for(let a=-d/2+5;a<d/2;a+=12)cube(scene,x,.09,z+a,.13,.025,.9,mat(0xd9e3e8));
+ }
+}
+road(0,0,450,13);
+road(0,55,450,10);
+road(0,-65,450,10);
+road(55,0,10,450);
+road(-65,0,10,450);
+road(145,0,10,450);
+
+function makeBuilding(name,x,z,w,d,color){
+ const g=new THREE.Group();
+ g.position.set(x,0,z);
+ scene.add(g);
+ cube(g,0,.15,0,w,.3,d,mat(0x26343c));
+ const h=11;
+ const side=(w-6)/2;
+ cube(g,-(3+side/2),h/2,d/2,side,h,.7,mat(color));
+ cube(g,3+side/2,h/2,d/2,side,h,.7,mat(color));
+ cube(g,0,h/2,-d/2,w,h,.7,mat(color));
+ cube(g,-w/2,h/2,0,.7,h,d,mat(color));
+ cube(g,w/2,h/2,0,.7,h,d,mat(color));
+ cube(g,0,h+.2,0,w+.5,.4,d+.5,mat(0x101b28));
+ const dl=cube(g,-1.45,2.1,d/2,2.8,4.2,.16,glass);
+ const dr=cube(g,1.45,2.1,d/2,2.8,4.2,.16,glass);
+ cube(g,-3.1,2.5,d/2,.2,5,.4,cyan);
+ cube(g,3.1,2.5,d/2,.2,5,.4,cyan);
+ cube(g,0,5.2,d/2,6.3,.25,.4,cyan);
+ cube(g,-w*.25,1.1,-d*.2,2,2,.8,mat(0x40515e));
+ cube(g,w*.25,1.1,-d*.2,2,2,.8,mat(0x40515e));
+ buildings.push({name,x,z,w,d,g,dl,dr});
+ return g;
+}
+
+const places=[
+ {name:"PHONE MARKET",x:-12,z:22,w:22,d:18,c:0x174c68},
+ {name:"SCHOOL",x:75,z:-35,w:28,d:24,c:0x285d73},
+ {name:"ARDUINO CENTRE",x:20,z:25,w:22,d:18,c:0x135d53},
+ {name:"ROBOTICS CENTRE",x:-35,z:-10,w:24,d:20,c:0x3c286c},
+ {name:"SENSORS CENTRE",x:45,z:50,w:22,d:18,c:0x5b4c19},
+ {name:"SHOPPING MALL",x:-95,z:65,w:32,d:26,c:0x4b315b},
+ {name:"RESTAURANT",x:-95,z:0,w:22,d:18,c:0x713c24},
+ {name:"HOTEL",x:-35,z:100,w:30,d:26,c:0x344d68},
+ {name:"PLAYER HOME",x:-75,z:-65,w:26,d:22,c:0x245047}
+];
+places.forEach(p=>makeBuilding(p.name,p.x,p.z,p.w,p.d,p.c));
+
+/* Home and hotel furniture */
+const home=buildings.find(b=>b.name==="PLAYER HOME");
+cube(home.g,-5,.8,-3,3,1.6,2,mat(0x644b39));
+cube(home.g,5,.8,-3,3,1.6,2,mat(0x644b39));
+cube(home.g,0,.55,-6,3,1.1,4,mat(0x334a6c));
+cube(home.g,0,1.3,-6,3.1,.25,4,mat(0x89a8c7));
+const hotel=buildings.find(b=>b.name==="HOTEL");
+for(const x of [-7,7])cube(hotel.g,x,.7,-3,3,1.4,2,mat(0x384a65));
+cube(hotel.g,0,1,-7,4,2,.8,mat(0x4b5963));
+
+/* Trees */
+function tree(x,z){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ cube(g,0,2,0,.8,4,.8,mat(0x67442a));
+ const top=new THREE.Mesh(new THREE.SphereGeometry(2.5,10,8),mat(0x17633e));
+ top.position.y=5;g.add(top);
+}
+for(let i=0;i<28;i++)tree((Math.random()-.5)*380,(Math.random()-.5)*380);
+
+/* Player */
+const player=new THREE.Group();scene.add(player);
+const playerBody=mat(0x1677bb);
+const skin=mat(0xe8b58c);
+const pants=mat(0x202c48);
+cube(player,0,2.1,0,1.2,1.5,.65,playerBody);
+const head=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.05,1.05),skin);
+head.position.y=3.35;player.add(head);
+cube(player,-.23,3.45,.54,.12,.13,.05,mat(0x101820));
+cube(player,.23,3.45,.54,.12,.13,.05,mat(0x101820));
+cube(player,0,3.12,.55,.28,.07,.05,mat(0x743b37));
+
+const legs=[],arms=[];
+for(const x of [-.32,.32]){
+ legs.push(cube(player,x,.95,0,.42,1.3,.48,pants));
+ cube(player,x,.2,.12,.46,.35,.7,mat(0x101820));
+}
+for(const x of [-.85,.85])arms.push(cube(player,x,2.05,0,.35,1.3,.4,skin));
+
+/* SAFWAN shirt logo */
+const shirtCanvas=document.createElement("canvas");
+shirtCanvas.width=512;shirtCanvas.height=256;
+const shirtContext=shirtCanvas.getContext("2d");
+const shirtTexture=new THREE.CanvasTexture(shirtCanvas);
+const logoMaterial=new THREE.MeshBasicMaterial({
+ map:shirtTexture,transparent:true,side:THREE.DoubleSide,depthWrite:false
+});
+const shirtLogo=new THREE.Mesh(new THREE.PlaneGeometry(.95,.48),logoMaterial);
+shirtLogo.position.set(0,2.15,.335);
+player.add(shirtLogo);
+
+function drawShirtLogo(color="#ffffff"){
+ shirtContext.clearRect(0,0,512,256);
+ shirtContext.fillStyle=color;
+ shirtContext.textAlign="center";
+ shirtContext.font="bold 75px Arial";
+ shirtContext.fillText("SAFWAN",256,150);
+ shirtTexture.needsUpdate=true;
+}
+drawShirtLogo();
+
+/* Safe spawn in open area */
+player.position.set(0,0,25);
+
+/* Game values */
+let coins=500,points=0,hunger=100,foodStock=0;
+let phoneOwned=false,schoolJoined=false,posterOwned=0;
+let friends=[],outfit="SAFWAN BLUE";
+let delivery=false,runMode=false,driving=false,onBus=false;
+let currentCar=null;
+let jumpVelocity=0,grounded=true;
+let cameraAngle=0,cameraPitch=.22;
+let moveX=0,moveZ=0;
+const keys={};
+
+function message(t){
+ const e=document.getElementById("message");
+ e.textContent=t;e.style.display="block";
+ clearTimeout(message.timer);
+ message.timer=setTimeout(()=>e.style.display="none",2500);
+}
+function stats(){
  document.getElementById("coins").textContent=coins;
  document.getElementById("points").textContent=points;
- document.getElementById("hunger").textContent=Math.max(0,Math.floor(hunger));
- document.getElementById("role").textContent=points>=300?"Robotics Expert":points>=150?"Junior Engineer":"City Explorer";
+ document.getElementById("hunger").textContent=Math.floor(hunger);
+ document.getElementById("food").textContent=foodStock;
+ document.getElementById("role").textContent=
+ points>=300?"Robotics Expert":points>=150?"Junior Engineer":"Explorer";
 }
-function openMenu(title,html){
+function menu(title,html){
  document.getElementById("menuTitle").textContent=title;
  document.getElementById("menuContent").innerHTML=html;
  document.getElementById("menu").style.display="block";
 }
-function closeMenu(){document.getElementById("menu").style.display="none"}
-window.closeMenu=closeMenu;
+window.closeMenu=()=>document.getElementById("menu").style.display="none";
 
-// Jump
+/* Jump: one declaration, shared by touch and keyboard */
 window.jumpPlayer=function(){
  if(grounded&&!driving&&!onBus){
-  verticalVelocity=9.5;
+  jumpVelocity=11;
   grounded=false;
+  message("JUMP!");
  }
 };
 document.addEventListener("keydown",e=>{
  keys[e.key.toLowerCase()]=true;
- if(e.code==="Space"){e.preventDefault();jumpPlayer()}
+ if(e.code==="Space"){e.preventDefault();window.jumpPlayer()}
 });
 document.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+window.toggleRun=()=>{runMode=!runMode;message(runMode?"Run enabled":"Walk enabled")};
 
+/* Building entrance and collision */
 function blocked(nx,nz){
- // Buildings have an open front entrance. Only side/back wall collision is checked.
  for(const b of buildings){
   const dx=nx-b.x,dz=nz-b.z;
-  const insideX=Math.abs(dx)<b.w/2+.8;
-  const insideZ=Math.abs(dz)<b.d/2+.8;
-  if(!insideX||!insideZ)continue;
-  const front=dz>b.d/2-.9;
-  const door=Math.abs(dx)<2.8;
-  if(front&&door)continue;
-  if(Math.abs(dx)>b.w/2-1.1||Math.abs(dz)>b.d/2-1.1)return true;
+  if(Math.abs(dx)>b.w/2+.7||Math.abs(dz)>b.d/2+.7)continue;
+  const front=dz>b.d/2-.8;
+  const doorway=Math.abs(dx)<3.2;
+  if(front&&doorway)continue;
+  if(Math.abs(dx)>b.w/2-1||Math.abs(dz)>b.d/2-1)return true;
  }
  return false;
 }
-
 function updateDoors(){
  for(const b of buildings){
   const near=player.position.distanceTo(new THREE.Vector3(b.x,0,b.z+b.d/2))<13;
-  const target=near?2.6:0;
-  b.door1.position.x=THREE.MathUtils.lerp(b.door1.position.x,-1.25-target,.15);
-  b.door2.position.x=THREE.MathUtils.lerp(b.door2.position.x,1.25+target,.15);
+  const spread=near?2.8:0;
+  b.dl.position.x=THREE.MathUtils.lerp(b.dl.position.x,-1.45-spread,.16);
+  b.dr.position.x=THREE.MathUtils.lerp(b.dr.position.x,1.45+spread,.16);
  }
 }
 
-// NPCs
-function makeNPC(x,z,name,color){
+/* NPCs */
+function npc(x,z,name,color){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  cube(g,0,2,0,1.1,1.5,.6,mat(color));
- const h=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),skinMat);h.position.y=3.15;g.add(h);
- cube(g,-.2,3.25,.47,.1,.1,.05,eyeMat);
- cube(g,.2,3.25,.47,.1,.1,.05,eyeMat);
- cube(g,-.3,.8,0,.35,1.1,.4,pantsMat);
- cube(g,.3,.8,0,.35,1.1,.4,pantsMat);
- npcList.push({g,name});
+ const h=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),skin);
+ h.position.y=3.15;g.add(h);
+ cube(g,-.2,3.25,.47,.1,.1,.05,mat(0x101820));
+ cube(g,.2,3.25,.47,.1,.1,.05,mat(0x101820));
+ cube(g,-.3,.8,0,.35,1.1,.4,pants);
+ cube(g,.3,.8,0,.35,1.1,.4,pants);
+ npcs.push({g,name});
 }
-const names=["Noah","Sara","Ryan","Shopkeeper","Principal","Arduino Teacher","Bus Conductor","Hotel Receptionist","Mia","Alex","Leo","Ava","Robotics Teacher","Sensor Teacher"];
-for(let i=0;i<names.length;i++){
- const x=(Math.random()-.5)*180,z=(Math.random()-.5)*180;
- makeNPC(x,z,names[i],i%2?0x9b54d4:0x168b80);
-}
-
-function nearestBuilding(){
- let best=null,dist=999;
+["Noah","Sara","Ryan","Shopkeeper","Principal","Arduino Teacher",
+ "Bus Conductor","Hotel Receptionist","Mia","Alex","Leo","Ava",
+ "Robotics Teacher","Sensor Teacher"].forEach((n,i)=>{
+ npc((Math.random()-.5)*160,(Math.random()-.5)*160,n,
+ i%2?0x9b54d4:0x168b80);
+});
+function nearestPlace(){
+ let best=null,d=999;
  for(const b of buildings){
-  const d=player.position.distanceTo(new THREE.Vector3(b.x,0,b.z));
-  if(d<dist){dist=d;best=b}
+  const v=player.position.distanceTo(new THREE.Vector3(b.x,0,b.z));
+  if(v<d){d=v;best=b}
  }
- return dist<20?best:null;
+ return d<23?best:null;
 }
-function interact(){
- const b=nearestBuilding();
- if(!b){say("Explore the city and find a building.");return}
+window.interact=()=>{
+ const b=nearestPlace();
+ if(!b){message("Find a nearby building.");return}
  if(b.name==="PHONE MARKET")marketMenu();
  else if(b.name==="SCHOOL")schoolMenu();
  else if(b.name==="RESTAURANT")restaurantMenu();
@@ -303,169 +327,277 @@ function interact(){
  else if(b.name==="SHOPPING MALL")mallMenu();
  else if(b.name==="PLAYER HOME")homeMenu();
  else learningMenu(b.name);
-}
-window.interact=interact;
+};
 
+/* Market */
 function marketMenu(){
- openMenu("PHONE MARKET",`
+ menu("PHONE MARKET",`
  <p>Welcome to ROBOZEN Phone Market.</p>
  <button onclick="buyPhone()">BUY PHONE · 200 COINS</button>
  <button onclick="buyFood()">BUY FOOD · 30 COINS</button>
  <button onclick="buyPoster()">BUY ROBOZEN POSTER · 80 COINS</button>
  <button onclick="startDelivery()">DELIVERY JOB · EARN 120</button>`);
 }
-window.buyPhone=()=>{if(phoneOwned)say("You already own a phone.");else if(coins>=200){coins-=200;phoneOwned=true;say("Phone purchased! Friends and calls unlocked.");updateStats()}else say("Not enough coins.")};
-window.buyFood=()=>{if(coins>=30){coins-=30;foodStock++;say("Food purchased.");updateStats()}else say("Not enough coins.")};
-window.buyPoster=()=>{if(coins>=80){coins-=80;posterOwned++;say("ROBOZEN poster purchased!");updateStats()}else say("Not enough coins.")};
-window.startDelivery=()=>{delivery=true;closeMenu();say("Delivery accepted! Go to the green delivery point at (35,80).")};
+window.buyPhone=()=>{
+ if(phoneOwned)message("You already own a phone.");
+ else if(coins>=200){coins-=200;phoneOwned=true;stats();message("Phone purchased! Friends unlocked.");}
+ else message("Not enough coins.");
+};
+window.buyFood=()=>{
+ if(coins>=30){coins-=30;foodStock++;stats();message("Food purchased.");}
+ else message("Not enough coins.");
+};
+window.buyPoster=()=>{
+ if(coins>=80){coins-=80;posterOwned++;stats();message("ROBOZEN poster purchased.");}
+ else message("Not enough coins.");
+};
+window.startDelivery=()=>{
+ delivery=true;closeMenu();message("Delivery accepted! Go to the green marker.");
+};
 
+/* School */
 function schoolMenu(){
- openMenu("ROBOZEN SCHOOL",schoolJoined?
- `<p>Welcome back, student!</p>
+ menu("ROBOZEN SCHOOL",schoolJoined?`
+ <p>Welcome back, student!</p>
  <button onclick="lesson('Arduino Basics',50)">ARDUINO BASICS +50</button>
  <button onclick="lesson('RGB LED Project',75)">RGB LED PROJECT +75</button>
  <button onclick="lesson('Ultrasonic Sensor',100)">ULTRASONIC SENSOR +100</button>
- <button onclick="lesson('Robotics Competition',100)">ROBOTICS COMPETITION +100</button>`:
- `<p>School admission fee: 300 coins.</p><button onclick="joinSchool()">JOIN SCHOOL · 300 COINS</button>`);
+ <button onclick="lesson('Robotics Competition',100)">ROBOTICS COMPETITION +100</button>
+ `:`
+ <p>Admission fee: 300 coins.</p>
+ <button onclick="joinSchool()">JOIN SCHOOL · 300 COINS</button>`);
 }
-window.joinSchool=()=>{if(coins>=300){coins-=300;schoolJoined=true;say("Admission complete! Robotics lessons unlocked.");updateStats();schoolMenu()}else say("You need 300 coins.")};
-window.lesson=(name,p)=>{points+=p;say("Completed "+name+"! +"+p+" learning points.");updateStats();closeMenu()};
-
-function learningMenu(name){
- openMenu(name,`<p>Discover robotics, electronics and sensors.</p>
- <button onclick="lesson('Robotics Discovery',30)">START LEARNING · +30 POINTS</button>`);
-}
-function restaurantMenu(){
- openMenu("RESTAURANT",`<p>Order a meal for 40 coins.</p><button onclick="buyMeal()">BUY MEAL · 40 COINS</button><button onclick="eatFood()">EAT FOOD</button>`);
-}
-window.buyMeal=()=>{if(coins>=40){coins-=40;foodStock++;updateStats();say("Meal added to your food stock.")}else say("Not enough coins.")};
-window.eatFood=()=>{if(foodStock>0){foodStock--;hunger=Math.min(100,hunger+45);updateStats();say("You ate a meal. Hunger restored.")}else say("No food. Buy food at the market or restaurant.")};
-
-function hotelMenu(){
- openMenu("ROBOZEN HOTEL",`<p>Welcome to the hotel.</p><p>Room booking: 100 coins.</p><button onclick="bookRoom()">BOOK A ROOM</button>`);
-}
-window.bookRoom=()=>{if(coins>=100){coins-=100;updateStats();say("Room booked! Enjoy your stay.")}else say("Not enough coins.")};
-
-function mallMenu(){
- openMenu("SHOPPING MALL",`<p>Visit the wardrobe to change your outfit.</p><button onclick="openWardrobe()">OPEN WARDROBE</button><button onclick="buyFood()">BUY FOOD · 30 COINS</button>`);
-}
-function homeMenu(){
- openMenu("YOUR HOME",`<p>Welcome home!</p><p>Posters owned: ${posterOwned}</p><button onclick="restAtHome()">REST</button>`);
-}
-window.restAtHome=()=>{hunger=Math.min(100,hunger+20);updateStats();say("You rested at home.")};
-
-window.openWardrobe=()=>{
- openMenu("WARDROBE",`<p>Current: ${outfit}</p>
- <button onclick="changeOutfit('Blue Explorer')">BLUE EXPLORER · 20</button>
- <button onclick="changeOutfit('Black Streetwear')">BLACK STREETWEAR · 30</button>
- <button onclick="changeOutfit('Robotics Student')">ROBOTICS STUDENT · 25</button>`);
+window.joinSchool=()=>{
+ if(coins>=300){coins-=300;schoolJoined=true;stats();message("Admission complete!");schoolMenu();}
+ else message("You need 300 coins.");
 };
-window.changeOutfit=(v)=>{if(coins>=20){coins-=20;outfit=v;bodyMat.color.set(v==="Black Streetwear"?0x222222:v==="Robotics Student"?0x16a078:0x1677bb);updateStats();say("Outfit changed: "+v)}else say("Not enough coins.")};
+window.lesson=(name,value)=>{
+ points+=value;stats();closeMenu();message("Completed "+name+"! +"+value+" points.");
+};
+function learningMenu(name){
+ menu(name,`<p>Explore robotics, electronics and sensors.</p>
+ <button onclick="lesson('Robotics Discovery',30)">START LEARNING · +30</button>`);
+}
 
+/* Food and restaurant */
+function restaurantMenu(){
+ menu("RESTAURANT",`<p>Buy a meal for 40 coins.</p>
+ <button onclick="buyMeal()">BUY MEAL · 40 COINS</button>
+ <button onclick="eatFood()">EAT FOOD</button>`);
+}
+window.buyMeal=()=>{
+ if(coins>=40){coins-=40;foodStock++;stats();message("Meal purchased.");}
+ else message("Not enough coins.");
+};
+window.eatFood=()=>{
+ if(foodStock>0){foodStock--;hunger=Math.min(100,hunger+45);stats();message("Hunger restored.");}
+ else message("No food. Visit a shop or restaurant.");
+};
+
+/* Hotel and home */
+function hotelMenu(){
+ menu("ROBOZEN HOTEL",`<p>Welcome to the hotel lobby.</p>
+ <button onclick="bookRoom()">BOOK ROOM · 100 COINS</button>`);
+}
+window.bookRoom=()=>{
+ if(coins>=100){coins-=100;stats();message("Room booked!");}
+ else message("Not enough coins.");
+};
+function homeMenu(){
+ menu("YOUR HOME",`<p>Welcome home!</p><p>Posters owned: ${posterOwned}</p>
+ <button onclick="restHome()">REST AT HOME</button>`);
+}
+window.restHome=()=>{
+ hunger=Math.min(100,hunger+20);stats();message("You rested at home.");
+};
+function mallMenu(){
+ menu("SHOPPING MALL",`<p>Welcome to the mall.</p>
+ <button onclick="openWardrobe()">OPEN SAFWAN CLOTHING STORE</button>
+ <button onclick="buyFood()">BUY FOOD · 30 COINS</button>`);
+};
+
+/* SAFWAN Fashion Store */
+window.openWardrobe=function(){
+ menu("SAFWAN FASHION STORE",`
+ <p>Choose your SAFWAN outfit.</p>
+ <button onclick="changeOutfit('SAFWAN BLACK',0x171717,'#ffffff')">BLACK STREETWEAR · 20</button>
+ <button onclick="changeOutfit('SAFWAN BLUE',0x0878d1,'#ffffff')">BLUE EXPLORER · 20</button>
+ <button onclick="changeOutfit('SAFWAN WHITE',0xf0f0f0,'#111111')">WHITE PREMIUM · 20</button>
+ <button onclick="changeOutfit('SAFWAN SPORT',0xc51e35,'#ffffff')">RED SPORT · 20</button>
+ <button onclick="changeOutfit('SAFWAN CYBER',0x5221a8,'#00ffff')">PURPLE CYBER · 20</button>
+ <button onclick="changeOutfit('SAFWAN GREEN',0x176b45,'#ffffff')">GREEN STREET · 20</button>
+ `);
+};
+window.changeOutfit=function(name,color,logoColor){
+ if(coins<20){message("Not enough coins.");return}
+ coins-=20;
+ outfit=name;
+ playerBody.color.setHex(color);
+ drawShirtLogo(logoColor);
+ stats();
+ message(name+" equipped!");
+};
 window.openPhone=()=>{
- if(!phoneOwned){say("Buy a phone at the Phone Market first.");return}
- openMenu("PHONE",`<p>Friends and contacts</p>
+ if(!phoneOwned){message("Buy a phone at Phone Market first.");return}
+ const list=friends.map(f=>`<p>${f} <button onclick="callFriend('${f}')">CALL</button></p>`).join("");
+ menu("PHONE",`<p>Friends and contacts</p>
  <button onclick="addFriend('Noah')">ADD NOAH</button>
  <button onclick="addFriend('Sara')">ADD SARA</button>
- <button onclick="addFriend('Ryan')">ADD RYAN</button>
- <div id="friendList">${friends.map(f=>"<p>"+f+" · <button onclick=\\"callFriend('"+f+"')\\">CALL</button></p>").join("")}</div>`);
+ <button onclick="addFriend('Ryan')">ADD RYAN</button>${list}`);
 };
-window.addFriend=(n)=>{if(!friends.includes(n))friends.push(n);say(n+" added as a friend.");openPhone()};
-window.callFriend=(n)=>say("Calling "+n+"... (in-game phone simulation)");
-
-window.showMap=()=>{
- openMenu("CITY MAP",locations.map(b=>`<button onclick="travelTo(${b.x},${b.z},'${b.name}')">${b.name}</button>`).join(""));
+window.addFriend=n=>{
+ if(!friends.includes(n))friends.push(n);
+ message(n+" added as a friend.");openPhone();
 };
-window.travelTo=(x,z,n)=>{closeMenu();player.position.set(x,0,z+ bSafeOffset());say("Travelling to "+n)};
-function bSafeOffset(){return 17}
+window.callFriend=n=>message("Calling "+n+" — game simulation.");
 
-// Delivery point
-const deliveryMarker=new THREE.Mesh(new THREE.CylinderGeometry(2,2,.2,20),new THREE.MeshBasicMaterial({color:0x00ff88}));
-deliveryMarker.position.set(35,.2,80);scene.add(deliveryMarker);
+/* Map */
+window.toggleMap=()=>{
+ const p=document.getElementById("mapPanel");
+ if(p.style.display==="block"){p.style.display="none";return}
+ p.innerHTML=places.map(b=>`<button onclick="travelTo(${b.x},${b.z},'${b.name}')">${b.name}</button>`).join("");
+ p.style.display="block";
+};
+window.travelTo=(x,z,n)=>{
+ document.getElementById("mapPanel").style.display="none";
+ player.position.set(x,0,z+17);
+ message("Destination selected: "+n);
+};
 
-// Cars
+/* Cars */
 function makeCar(x,z,color){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  cube(g,0,1,0,4,1.1,6,mat(color,.3,.6));
- cube(g,0,1.9,-.2,3.2,1.1,3.2,glassMat);
- for(const xx of [-1.7,1.7])for(const zz of [-2,2])
-  {const w=new THREE.Mesh(new THREE.CylinderGeometry(.65,.65,.35,16),mat(0x111111));w.rotation.z=Math.PI/2;w.position.set(xx,.65,zz);g.add(w)}
- cars.push(g);return g;
+ cube(g,0,1.9,-.2,3.2,1.1,3.2,glass);
+ for(const xx of [-1.7,1.7])for(const zz of [-2,2]){
+  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.65,.65,.35,16),mat(0x111111));
+  wheel.rotation.z=Math.PI/2;wheel.position.set(xx,.65,zz);g.add(wheel);
+ }
+ cars.push(g);
 }
 makeCar(12,5,0x00aaff);
 makeCar(-25,35,0xffc400);
 makeCar(55,-10,0x222222);
 
-function drive(){
- if(driving){driving=false;currentCar=null;say("You exited the car.");return}
+window.drive=()=>{
+ if(driving){driving=false;currentCar=null;message("Exited car.");return}
  let nearest=null,d=999;
- for(const c of cars){const dist=player.position.distanceTo(c.position);if(dist<d){d=dist;nearest=c}}
- if(nearest&&d<12){driving=true;currentCar=nearest;say("Driving mode. Use movement controls.");}
- else say("Go near a car to drive.");
-}
-window.drive=drive;
-
-// Bus
-const bus=new THREE.Group();scene.add(bus);bus.position.set(15,0,35);
-cube(bus,0,2,0,5,3,12,mat(0x087b9e));
-cube(bus,0,3.1,0,4.7,.3,11.5,glassMat);
-for(let i=0;i<5;i++)cube(bus,-1.4,1.3,-4.5+i*2,1.1,1,.8,mat(0x1a2835));
-function busAction(){
- if(!onBus&&player.position.distanceTo(bus.position)<15){onBus=true;say("You boarded the bus. Choose a destination on the map.");}
- else if(onBus){onBus=false;player.position.set(bus.position.x+5,0,bus.position.z);say("You left the bus.");}
- else say("Find the public bus at the bus stop.");
-}
-window.busAction=busAction;
-
-// NPC greeting
-window.greet=function(){
- let near=null,d=999;
- for(const n of npcList){const v=player.position.distanceTo(n.g.position);if(v<d){d=v;near=n}}
- if(near&&d<10)say(near.name+": Hello! Welcome to ROBOZEN City!");
- else say("No one nearby.");
+ for(const c of cars){const v=player.position.distanceTo(c.position);if(v<d){d=v;nearest=c}}
+ if(nearest&&d<12){driving=true;currentCar=nearest;message("Driving mode enabled.");}
+ else message("Walk near a car first.");
 };
 
-// Touch joystick
-const joy=document.getElementById("joystick"),stick=document.getElementById("stick");
+/* Bus */
+const bus=new THREE.Group();scene.add(bus);bus.position.set(15,0,35);
+cube(bus,0,2,0,5,3,12,mat(0x087b9e));
+cube(bus,0,3.1,0,4.7,.3,11.5,glass);
+for(let i=0;i<5;i++)cube(bus,-1.4,1.3,-4.5+i*2,1.1,1,.8,mat(0x1a2835));
+window.busAction=()=>{
+ if(!onBus&&player.position.distanceTo(bus.position)<15){
+  onBus=true;message("Boarded the bus. Select a map destination.");
+ }else if(onBus){
+  onBus=false;player.position.set(bus.position.x+6,0,bus.position.z);
+  message("Exited the bus.");
+ }else message("Find the bus at the bus stop.");
+};
+
+/* NPC greeting */
+window.greetNPC=()=>{
+ let best=null,d=999;
+ for(const n of npcs){const v=player.position.distanceTo(n.g.position);if(v<d){d=v;best=n}}
+ if(best&&d<12)message(best.name+": Hello! Welcome to ROBOZEN City!");
+ else message("No one nearby.");
+};
+
+/* Delivery marker */
+const marker=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,.2,20),new THREE.MeshBasicMaterial({color:0x00ff88}));
+marker.position.set(35,.2,80);scene.add(marker);
+
+/* Touch joystick */
+const joystick=document.getElementById("joystick");
+const stick=document.getElementById("stick");
 let joyActive=false;
-joy.addEventListener("pointerdown",e=>{joyActive=true;joy.setPointerCapture(e.pointerId);moveJoy(e)});
-joy.addEventListener("pointermove",e=>{if(joyActive)moveJoy(e)});
-joy.addEventListener("pointerup",()=>{joyActive=false;moveX=moveZ=0;stick.style.left="34px";stick.style.top="34px"});
+joystick.addEventListener("pointerdown",e=>{
+ joyActive=true;joystick.setPointerCapture(e.pointerId);moveJoy(e);
+});
+joystick.addEventListener("pointermove",e=>{if(joyActive)moveJoy(e)});
+joystick.addEventListener("pointerup",()=>{
+ joyActive=false;moveX=moveZ=0;stick.style.left="33px";stick.style.top="33px";
+});
+joystick.addEventListener("pointercancel",()=>{
+ joyActive=false;moveX=moveZ=0;
+});
 function moveJoy(e){
- const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
- let dx=e.clientX-cx,dy=e.clientY-cy;
- const len=Math.hypot(dx,dy),max=35;if(len>max){dx*=max/len;dy*=max/len}
- stick.style.left=(34+dx)+"px";stick.style.top=(34+dy)+"px";
+ const r=joystick.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2);
+ let dy=e.clientY-(r.top+r.height/2);
+ const length=Math.hypot(dx,dy),max=35;
+ if(length>max){dx*=max/length;dy*=max/length}
+ stick.style.left=(33+dx)+"px";
+ stick.style.top=(33+dy)+"px";
  moveX=dx/max;moveZ=dy/max;
 }
 
-// Camera finger drag
+/* Drag camera */
 let dragging=false,lastX=0,lastY=0;
-renderer.domElement.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY});
+renderer.domElement.addEventListener("pointerdown",e=>{
+ dragging=true;lastX=e.clientX;lastY=e.clientY;
+});
 renderer.domElement.addEventListener("pointermove",e=>{
  if(!dragging)return;
  cameraAngle-=(e.clientX-lastX)*.006;
- cameraPitch=THREE.MathUtils.clamp(cameraPitch+(e.clientY-lastY)*.003,-.15,.75);
+ cameraPitch=THREE.MathUtils.clamp(cameraPitch+(e.clientY-lastY)*.003,-.1,.7);
  lastX=e.clientX;lastY=e.clientY;
 });
 renderer.domElement.addEventListener("pointerup",()=>dragging=false);
 renderer.domElement.addEventListener("pointercancel",()=>dragging=false);
 
-window.toggleRun=()=>{runMode=!runMode;say(runMode?"Running enabled":"Walking enabled")};
+/* Rain */
+const rainGeometry=new THREE.BufferGeometry();
+const rainCount=700;
+const rainPositions=new Float32Array(rainCount*3);
+for(let i=0;i<rainCount;i++){
+ rainPositions[i*3]=(Math.random()-.5)*180;
+ rainPositions[i*3+1]=Math.random()*70;
+ rainPositions[i*3+2]=(Math.random()-.5)*180;
+}
+rainGeometry.setAttribute("position",new THREE.BufferAttribute(rainPositions,3));
+const rain=new THREE.Points(rainGeometry,new THREE.PointsMaterial({color:0x8bdcff,size:.16}));
+rain.visible=false;scene.add(rain);
+let rainEnabled=false;
+window.toggleWeather=()=>{
+ rainEnabled=!rainEnabled;rain.visible=rainEnabled;
+ message(rainEnabled?"Rain enabled":"Rain stopped");
+};
 
+/* Day and night */
+let night=false;
+window.toggleDayNight=()=>{
+ night=!night;
+ scene.background.set(night?0x020516:0x071426);
+ scene.fog.color.set(night?0x020516:0x071426);
+ sun.intensity=night?.35:2;
+ hemi.intensity=night?.55:2;
+ message(night?"Night mode":"Day mode");
+};
+
+/* Movement and jump physics */
 function updatePlayer(dt){
- let forward=(keys.w||keys.arrowup)?1:0;
- let backward=(keys.s||keys.arrowdown)?1:0;
- let left=(keys.a||keys.arrowleft)?1:0;
- let right=(keys.d||keys.arrowright)?1:0;
- let mx=right-left+moveX,mz=backward-forward+moveZ;
- const len=Math.hypot(mx,mz);
- if(len>1){mx/=len;mz/=len}
- if(!driving&&!onBus&&len>.05){
+ const forward=(keys.w||keys.arrowup)?1:0;
+ const backward=(keys.s||keys.arrowdown)?1:0;
+ const left=(keys.a||keys.arrowleft)?1:0;
+ const right=(keys.d||keys.arrowright)?1:0;
+ let mx=right-left+moveX;
+ let mz=backward-forward+moveZ;
+ const length=Math.hypot(mx,mz);
+ if(length>1){mx/=length;mz/=length}
+
+ if(!driving&&!onBus&&length>.04){
   const speed=runMode?13:7;
   const dx=(mx*Math.cos(cameraAngle)+mz*Math.sin(cameraAngle))*speed*dt;
   const dz=(mz*Math.cos(cameraAngle)-mx*Math.sin(cameraAngle))*speed*dt;
-  const nx=player.position.x+dx,nz=player.position.z+dz;
+  const nx=player.position.x+dx;
+  const nz=player.position.z+dz;
   if(!blocked(nx,player.position.z))player.position.x=nx;
   if(!blocked(player.position.x,nz))player.position.z=nz;
   player.rotation.y=Math.atan2(dx,dz);
@@ -477,11 +609,18 @@ function updatePlayer(dt){
   legs.forEach(l=>l.rotation.x=THREE.MathUtils.lerp(l.rotation.x,0,.2));
   arms.forEach(a=>a.rotation.x=THREE.MathUtils.lerp(a.rotation.x,0,.2));
  }
+
+ // Jump height and gravity
  if(!grounded){
-  verticalVelocity-=24*dt;
-  player.position.y+=verticalVelocity*dt;
-  if(player.position.y<=0){player.position.y=0;verticalVelocity=0;grounded=true}
+  jumpVelocity-=24*dt;
+  player.position.y+=jumpVelocity*dt;
+  if(player.position.y<=0){
+   player.position.y=0;
+   jumpVelocity=0;
+   grounded=true;
+  }
  }
+
  if(driving&&currentCar){
   currentCar.position.x=player.position.x;
   currentCar.position.z=player.position.z;
@@ -493,34 +632,49 @@ function updatePlayer(dt){
  }
 }
 
+/* Main loop */
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.04);
  updatePlayer(dt);
  updateDoors();
- if(delivery&&player.position.distanceTo(deliveryMarker.position)<9){
-  delivery=false;coins+=120;updateStats();say("Delivery completed! +120 coins.");
+
+ if(delivery&&player.position.distanceTo(marker.position)<9){
+  delivery=false;coins+=120;stats();message("Delivery completed! +120 coins.");
  }
- const target=new THREE.Vector3(player.position.x,player.position.y+2,player.position.z);
- const dist=15;
+ if(rainEnabled){
+  const a=rainGeometry.attributes.position.array;
+  for(let i=0;i<rainCount;i++){
+   a[i*3+1]-=35*dt;
+   if(a[i*3+1]<0)a[i*3+1]=65;
+  }
+  rainGeometry.attributes.position.needsUpdate=true;
+ }
+ const distance=15;
  camera.position.set(
-  player.position.x+Math.sin(cameraAngle)*Math.cos(cameraPitch)*dist,
-  player.position.y+6+Math.sin(cameraPitch)*dist,
-  player.position.z+Math.cos(cameraAngle)*Math.cos(cameraPitch)*dist
+  player.position.x+Math.sin(cameraAngle)*Math.cos(cameraPitch)*distance,
+  player.position.y+6+Math.sin(cameraPitch)*distance,
+  player.position.z+Math.cos(cameraAngle)*Math.cos(cameraPitch)*distance
  );
- camera.lookAt(target);
+ camera.lookAt(player.position.x,player.position.y+2,player.position.z);
  renderer.render(scene,camera);
 }
 animate();
 
-setInterval(()=>{hunger=Math.max(0,hunger-2);updateStats();},30000);
-
+/* Fullscreen and responsive */
+window.fullScreen=()=>{
+ const el=document.getElementById("game");
+ if(!document.fullscreenElement)el.requestFullscreen?.();
+ else document.exitFullscreen?.();
+};
 window.addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
-updateStats();
-say("Welcome to ROBOZEN City! You spawned in the open area.");
+setInterval(()=>{hunger=Math.max(0,hunger-2);stats()},30000);
+stats();
+message("Welcome to ROBOZEN City!");
 </script>
 </body>
 </html>
